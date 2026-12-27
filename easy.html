@@ -252,7 +252,7 @@ function select(c,update=true){
  video.removeAttribute('src');video.load()
  if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}
  $('play').hidden=false
- video.poster='/cover/'+c.id;video.setAttribute('aria-label',c.title)
+ video.poster='/cover/'+c.id+'?v=2';video.setAttribute('aria-label',c.title)
  const emphasis=document.createElement('em')
  emphasis.textContent=c.display[1]
  $('title').replaceChildren(c.display[0]+' ',emphasis)
@@ -301,7 +301,7 @@ $('all').onclick=()=>{
  if(!$('shelf').childElementCount){
   for(const c of clips){
    const b=document.createElement('button'),img=document.createElement('img'),t=document.createElement('span')
-   img.src='/cover/'+c.id;img.alt='';img.loading='lazy'
+   img.src='/cover/'+c.id+'?v=2';img.alt='';img.loading='lazy'
    t.textContent=c.topic+' · '+duration(c);t.style.color=c.accent;b.dataset.id=c.id
    b.append(img,t,c.display.join(" "));b.onclick=()=>{$('chooser').close();select(c)}
    $('shelf').append(b)

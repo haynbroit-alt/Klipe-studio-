@@ -21,7 +21,7 @@ def install(app, library):
     for uid, meta in editorial.items():
         a = library[uid]
         entry = dict(a, **meta, url="/videos/" + meta["slug"],
-                     media="/media/" + uid + ".mp4", poster="/cover/" + uid,
+                     media="/media/" + uid + ".mp4", poster="/cover/" + uid + "?v=2",
                      transcript=" ".join(c[2] for c in a["cues"]),
                      duration="%d:%02d" % divmod(int(a["length"]), 60),
                      upload="2026-12-27T01:02:42Z" if uid in list(library)[:10] else "2026-12-27T01:26:06Z")

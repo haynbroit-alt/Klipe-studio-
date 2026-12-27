@@ -403,7 +403,7 @@ function backup(){
 refresh();quote()
 function thumbnail(a){
  let img=new Image()
- img.src=a.cover?'/cover/'+a.id:a.image;img.alt=''
+ img.src=a.cover?'/cover/'+a.id+'?v=2':a.image;img.alt=''
  return img
 }
 function selection(){
