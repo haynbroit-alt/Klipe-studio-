@@ -82,12 +82,15 @@ export class Delivery {
    if(Date.now()>job.due+3600000){
     await env.DB.prepare("UPDATE jobs SET status='failed',note='Créneau dépassé',payload=NULL WHERE id=? AND status='scheduled'").bind(id).run()
    }else{
+    let code="indisponible"
     try{
      const res=await fetch('https://klipe-studio.onrender.com/api/dispatch',{
-      method:'POST',redirect:'error',headers:{Authorization:'Bearer '+env.SERVICE,'Content-Type':'application/json'},
+      method:'POST',redirect:'manual',headers:{Authorization:'Bearer '+env.SERVICE,'Content-Type':'application/json'},
       body:JSON.stringify({id})})
+     code=String(res.status)
      await res.text()
-    }catch{}
+    }catch(error){code=error.name}
+    await env.DB.prepare("UPDATE jobs SET note=? WHERE id=? AND status='scheduled'").bind("Nouvel essai automatique · serveur "+code,id).run()
    }
    job=await read()
   }
