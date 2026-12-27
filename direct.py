@@ -113,19 +113,25 @@ def enqueue(owner,data,library,permanent):
     return {'ids':[r['id'] for r in rows]}
 
 
+def workspace():
+    from google_login import current
+    user=current(VAULT)
+    if user:
+        return digest('google',user['subject'])
+    key=request.cookies.get(COOKIE,'')
+    return digest(key) if re.fullmatch('[a-zA-Z0-9_-]{43}',key) else None
+
+
+def save_account(owner,a):
+    aid=digest(owner,a['platform'],a['uid'])
+    queue('connect',owner=owner,id=aid,platform=a['platform'],
+          label=seal(owner,'label/'+aid,a['label']),vault=seal(owner,'account/'+aid,a))
+    return aid
+
+
 def install_direct(app,library,permanent,output):
-    @app.get('/google-return')
-    def callback():
-        return ("""<!doctype html><html lang="fr"><meta charset="utf-8">
-        <title>Retour Klipe</title><p>Retourne dans l’onglet Klipe pour continuer.</p>
-        <script>
-        const args=new URLSearchParams(location.search)
-        history.replaceState(null,'','/google-return')
-        if(window.opener){
-          opener.postMessage({code:args.get('code'),state:args.get('state')},location.origin)
-          window.close()
-        }
-        </script></html>""",200,{'Cache-Control':'no-store','Referrer-Policy':'no-referrer'})
+    from google_login import install_google
+    install_google(app,VAULT,workspace,save_account)
 
     @app.post('/api/dispatch')
     def internal():
@@ -150,7 +156,7 @@ def install_direct(app,library,permanent,output):
         key=request.cookies.get(COOKIE,'')
         if not re.fullmatch('[a-zA-Z0-9_-]{43}',key):
             key=secrets.token_urlsafe(32)
-        owner=digest(key)
+        owner=workspace() or digest(key)
         op=data.get('op')
         try:
             if op=='list':
@@ -160,11 +166,9 @@ def install_direct(app,library,permanent,output):
             else:
                 throttle(owner)
                 if op=='connect':
-                    a=connect(*(str(data.get(k,'')).strip() for k in ('platform','secret','target','client','code')))
-                    aid=digest(owner,a['platform'],a['uid'])
-                    queue('connect',owner=owner,id=aid,platform=a['platform'],
-                          label=seal(owner,'label/'+aid,a['label']),vault=seal(owner,'account/'+aid,a))
-                    result={'id':aid}
+                    require(data.get('platform')!='youtube','Utilise le bouton YouTube.')
+                    a=connect(*(str(data.get(k,'')).strip() for k in ('platform','secret','target')))
+                    result={'id':save_account(owner,a)}
                 elif op=='enqueue':
                     result=enqueue(owner,data,library,permanent)
                 elif op in ('cancel','unlink'):
@@ -173,7 +177,7 @@ def install_direct(app,library,permanent,output):
                 else:
                     abort(400)
             response=jsonify(result)
-            response.set_cookie(COOKIE,key,secure=True,httponly=True,samesite='Strict',max_age=31536000,path='/')
+            response.set_cookie(COOKIE,key,secure=True,httponly=True,samesite='Lax',max_age=31536000,path='/')
             return response
         except Refused as exc:
             return {'error':str(exc)},400

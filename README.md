@@ -4,19 +4,27 @@ Application Flask, Gunicorn et FFmpeg déployée sur Render. En local, lancer `d
 ## Fonctionnement
 Vingt clips verticaux d’au moins une minute sont fournis, avec les couvertures et les crédits. La sélection du jour alterne les sujets de la bibliothèque. Les mêmes extraits peuvent revenir. « Autre sélection » affiche trois autres suggestions.
 
+## Connexion Google
+
+Pour activer « Continuer avec Google » une seule fois pour le studio, ouvrir [Google Auth Platform](https://console.cloud.google.com/auth/clients) et créer un client Web pour Klipe. Déclarer l’adresse de retour exacte `https://klipe-studio.onrender.com/google-return`. En mode test, ajouter les comptes de test autorisés. Définir la variable privée Render `GOOGLE_OAUTH_JSON` avec le contenu du JSON Web, ou définir `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`. Redéployer sans changer KLIPE_VAULT. Ne jamais déposer ces identifiants dans le dépôt. Activer YouTube Data API v3 pour l’option YouTube. L’autorisation et la vérification Google peuvent être requises selon les utilisateurs et les permissions.
+
+La connexion au studio demande openid et email. Le serveur vérifie l’identité Google et utilise l’identifiant stable du compte pour retrouver les réseaux et le planning. La session chiffrée expire au bout de 30 jours. Les favoris, les mesures et les missions restent locaux. L’espace invité est indépendant. Aucune fusion automatique entre les appareils et les comptes. La déconnexion ferme la session sur l’appareil, sans annuler les envois. Déconnecter chaque réseau pour annuler ses envois en attente.
+
+Relier une chaîne YouTube est une action séparée, avec des droits de lecture et d’envoi, sans publication lors de la connexion. Si le client du studio n’est pas encore configuré, la connexion au studio reste en attente et les utilisateurs qui ont déjà un client Google Web peuvent utiliser leur fichier JSON personnel pour YouTube uniquement. L’accès Google personnel ne peut pas servir à authentifier quelqu’un sur le studio.
+
 ## Envoyer aux réseaux
 Sur les appareils compatibles, le bouton Partager prépare le MP4 en mémoire puis appelle Web Share. Le choix de l’application et la confirmation de l’envoi dépendent du téléphone. Vérifier la légende et les crédits dans l’application de destination.
 
 ### Publication directe sans abonnement intermédiaire
 
-Ouvrir /#reseaux, choisir son réseau et suivre le guide associé. Une connexion est nécessaire par compte. Les accès doivent être obtenus auprès des plateformes. Ne jamais saisir de mot de passe principal. Sur un appareil privé, conserver le cookie sécurisé pour retrouver les comptes et les tâches. Déconnecter les comptes avant d’effacer les cookies et révoquer les jetons sur les plateformes. Supprimer le cookie seul ne supprime pas les tâches.
+Ouvrir /#reseaux, choisir son réseau et suivre le guide associé. Une connexion est nécessaire par compte. Les accès doivent être obtenus auprès des plateformes. Ne jamais saisir de mot de passe principal. En mode invité, conserver le cookie sécurisé sur un appareil privé pour retrouver les comptes et les tâches. Déconnecter les comptes avant d’effacer les cookies et révoquer les jetons sur les plateformes. Supprimer le cookie seul ne supprime pas les tâches.
 
 | Destination | Accès et comportement |
 | --- | --- |
 | Bluesky | Mot de passe d’application dédié. Publication vidéo. |
 | Telegram | Bot administrateur disposant du droit de publier dans une chaîne. |
 | Discord | Webhook de salon. Les mentions automatiques sont désactivées. |
-| YouTube | Client OAuth Web personnel, YouTube Data API v3 et URL de retour indiquée dans le studio. Les projets non audités peuvent rester en privé. |
+| YouTube | Choisir « Relier ma chaîne YouTube » après activation du client du studio. Les projets non audités peuvent rester en privé. |
 | Instagram, Facebook, Threads | Jetons du réseau avec autorisation de publier. Instagram professionnel via Instagram Login et Facebook via une Page. |
 | LinkedIn | Profil personnel avec openid, profile et w_member_social. La version d’API peut être ajustée avec LINKEDIN_VERSION. |
 | Pinterest | Tableau numérique, autorisations de lecture et création d’épingles. |
@@ -29,9 +37,9 @@ Sur un clip permanent, sélectionner les comptes, relire la légende, vérifier 
 
 La bibliothèque fonctionne sans configuration privée. Pour les envois directs, appliquer queue.sql dans Cloudflare D1, déployer queue.mjs en module avec une liaison D1 DB et une liaison Durable Object TIMER sur la classe Delivery créée via une migration SQLite. Le secret SERVICE du Worker et KLIPE_QUEUE_AUTH de Render doivent partager une valeur aléatoire forte. KLIPE_QUEUE_URL désigne l’URL HTTPS du Worker. KLIPE_VAULT est une clé Fernet distincte uniquement sur Render. Ne jamais conserver les valeurs dans le dépôt. Conserver cette clé lors des redéploiements. Adapter le domaine du studio dans providers.py et queue.mjs en cas de migration.
 
-Le serveur chiffre les accès, libellés de comptes et consignes de publication avant stockage dans D1. L'accès à l'espace est associé à un cookie aléatoire HttpOnly, SameSite Strict et Secure. Les identifiants des tâches, les horaires, le réseau, le clip et les résultats sont stockés en clair dans la base privée. Le navigateur n’a pas à rester ouvert. Une alarme appelle le serveur à l’échéance. Le démarrage de Render gratuit peut retarder l’envoi. Une tâche non démarrée dans l’heure expire. Une tâche revendiquée ne sera pas rejouée en cas d’incertitude. L’historique terminé de plus de 30 jours est purgé à l’occasion des alarmes. Les limites du service gratuit et les délais de traitement s’appliquent. Les anciens envois d’un autre service ne sont ni transférés ni annulés.
+Le serveur chiffre les accès, libellés de comptes et consignes de publication avant stockage dans D1. L'accès à l'espace est associé à un cookie aléatoire HttpOnly, SameSite Lax et Secure. Les identifiants des tâches, les horaires, le réseau, le clip et les résultats sont stockés en clair dans la base privée. Le navigateur n’a pas à rester ouvert. Une alarme appelle le serveur à l’échéance. Le démarrage de Render gratuit peut retarder l’envoi. Une tâche non démarrée dans l’heure expire. Une tâche revendiquée ne sera pas rejouée en cas d’incertitude. L’historique terminé de plus de 30 jours est purgé à l’occasion des alarmes. Les limites du service gratuit et les délais de traitement s’appliquent. Les anciens envois d’un autre service ne sont ni transférés ni annulés.
 
-Lancer les tests avec `python -m unittest -v test_studio test_direct`. Les adaptateurs utilisent des réponses simulées pendant ces tests.
+Lancer les tests avec `python -m unittest -v test_studio test_direct test_google`. Les adaptateurs utilisent des réponses simulées pendant ces tests.
 
 La première visite puis une visite après six heures lancent une recherche de nouvelles émissions françaises sur PeerTube, limitée à la chaîne preferences_systemes avec téléchargement et licence Attribution. Le choix du passage se fonde sur les transcriptions et la ponctuation. De nouveaux montages peuvent apparaître lors d'une visite suivante. Les chaînes de l'onglet Explorer sont uniquement proposées pour repérage. Les nouveaux rendus hors catalogue initial sont temporaires. Un seul processus avec un montage à la fois. Ne pas augmenter le nombre de workers sans déplacer la file dans un stockage partagé.
 

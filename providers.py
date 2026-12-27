@@ -51,17 +51,16 @@ def trusted(url, *domains):
     return url
 
 
-def google(account, code=None):
-    data = dict(client_id=account['client'], client_secret=account['secret'])
-    if code:
-        data.update(grant_type='authorization_code',code=code,redirect_uri=CALLBACK)
-    else:
-        data.update(grant_type='refresh_token',refresh_token=account['refresh'])
-    result = api('POST','https://oauth2.googleapis.com/token',data=data)
-    if code:
-        require(result.get('refresh_token'), 'Autorise l’accès hors connexion dans Google.')
-        account['refresh'] = result['refresh_token']
-    return result['access_token']
+def google(account):
+    # Older accounts have their own client, stored inside the encrypted vault.
+    secret=account.get('secret')
+    if not secret:
+        from google_login import credentials
+        client,secret=credentials()
+        require(client==account['client'] and secret,'Reconnecte ta chaîne YouTube.')
+    data=dict(client_id=account['client'],client_secret=secret,
+              grant_type='refresh_token',refresh_token=account['refresh'])
+    return api('POST','https://oauth2.googleapis.com/token',data=data)['access_token']
 
 
 def telegram(token):
@@ -74,8 +73,8 @@ def bluesky(handle, password):
                json={'identifier':handle,'password':password})
 
 
-def connect(platform, secret, target, client='', code=''):
-    require(platform in PLATFORMS and secret and secret.isascii() and all(32 < ord(c) < 127 for c in secret))
+def connect(platform, secret, target):
+    require(platform in PLATFORMS-{'youtube'} and secret and secret.isascii() and all(32 < ord(c) < 127 for c in secret))
     account = dict(platform=platform,secret=secret)
     if platform == 'telegram':
         base = telegram(secret)
@@ -91,13 +90,6 @@ def connect(platform, secret, target, client='', code=''):
                 'Colle le lien du webhook Discord de ton salon.')
         result = api('GET',secret)
         uid, label = result['id'],result['name']
-    elif platform == 'youtube':
-        require(client.endswith('.apps.googleusercontent.com') and code)
-        account['client']=client
-        token = google(account,code)
-        channels = api('GET',YT+'/channels',token,params={'part':'snippet','mine':'true'})['items']
-        require(len(channels)==1,'Sélectionne une seule chaîne YouTube dans Google.')
-        uid, label = channels[0]['id'],channels[0]['snippet']['title']
     elif platform in ('instagram','threads','facebook'):
         root = dict(instagram=IG,threads=THREADS,facebook=GRAPH)[platform]
         field = 'name' if platform=='facebook' else 'username'
@@ -153,7 +145,7 @@ def container_post(a, url, caption):
 
 
 def deliver(a, post, clip, path):
-    platform,uid,token = a['platform'],a['uid'],a['secret']
+    platform,uid,token = a['platform'],a['uid'],a.get('secret')
     caption, title = post['caption'], post['title']
     url = ORIGIN+'/media/'+clip['id']+'.mp4'
     if platform in ('instagram','threads'):

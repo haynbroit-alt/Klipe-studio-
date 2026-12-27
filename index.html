@@ -163,11 +163,23 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 #guide input{font-size:12px}#connectState{color:var(--accent)}#provider{font-weight:bold}
 #linked b{max-width:65%;font-size:14px}#outcome small,#historyRows small{letter-spacing:.7px}
 #connections button:disabled{opacity:.55}
+#googleEnter,#googleTop{background:white;color:#1f1f1f;font-weight:600;gap:8px;white-space:nowrap;min-height:40px}
+#googleTop{padding:9px 13px}#googleEnter,#youtubeEnter{width:100%;margin:4px 0}
+.accountBlock{border-radius:16px;background:#24242d;padding:15px;margin-top:16px}
+#googleAccount{overflow-wrap:anywhere;min-width:0}#authNotice{color:var(--accent);font-size:14px}
+#authNotice:not(:empty){margin:12px 0}#googlePending{color:#e4e0fa;font-size:14px}
+#connections #googleHelp{background:none;margin:10px 0 0;padding:0;font-size:13px}
+#googleHelp input{font-size:13px}#youtubeEnter{border-color:#464651;background:#15151a}
+#connections .accountBlock p{font-size:13px}
+@media(min-width:801px) and (max-width:1250px){.bar{gap:9px}nav{gap:3px}nav svg,#network svg,#total svg{display:none}nav button{padding-inline:6px}}
+@media(max-width:980px){#googleTop span{display:none}#googleTop{padding:9px}}
+@media(max-width:420px){#total span{display:none}.brand{font-size:21px}.brand svg{width:29px}#googleTop{min-height:34px;padding:7px}.bar{gap:5px}}
 </style></head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="googleLogo" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.63 6.63 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36z"/></symbol></svg>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#c5fc78"/><path d="M10 9h6v22h-6zM17 18l8-9h7L22 20l10 11h-8l-7-9z" fill="#101014"/></svg>Klipe</div>
 <nav><button class="selected" data-page="Studio"><i data-icon="grid"></i>Studio</button><button data-page="Favoris"><i data-icon="pin"></i>Favoris <em id="saved"></em></button><button data-page="Explorer"><i data-icon="compass"></i>Explorer</button><button data-page="Audience" id="growthButton" disabled>Audience</button></nav>
-<button id="network" onclick="accountsUI()"><i data-icon="share"></i>Réseaux</button><button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button></div></header>
+<button id="network" onclick="accountsUI()"><i data-icon="share"></i>Réseaux</button><button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button><button id="googleTop" hidden><svg width="19" height="19" aria-hidden="true"><use href="#googleLogo"/></svg><span id="topText">Connexion</span></button></div></header>
 <main><section id="hero">
 <svg id="wave" viewBox="0 0 700 340" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="lead"><div class="label"><i data-icon="stars"></i>Sélection du jour</div>
@@ -202,7 +214,19 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 <dialog id="detail"><div class="row"><small id="topic"></small><button onclick="detail.close()">Fermer ×</button></div><div id="trio"></div><div id="layout"><div><video controls playsinline id="movie"></video><p id="state"></p></div><div><h2 id="heading"></h2><p id="by"></p><div class="actions"><button class="primary" id="produce"></button><button id="native" hidden></button></div>
 <p id="shareNote" role="status"></p><h3>Légende</h3><textarea rows="6" id="copytext" aria-label="Légende"></textarea><div class="actions"><button id="copy">Copier</button><button id="rewrite">✦ Améliorer avec l’IA locale</button></div><p id="ai"></p><details><summary>Transcription automatique</summary><p id="words"></p></details></div></div></dialog>
 <dialog id="connections" aria-labelledby="netTitle"><div class="row"><h2 id="netTitle">Mes réseaux</h2><button onclick="connections.close()">Fermer ×</button></div>
-<p>Publie directement depuis Klipe, sans abonnement intermédiaire. Tes accès sont chiffrés. Ce navigateur est la clé de ton espace.</p>
+<div class="accountBlock">
+<div class="row"><b id="googleAccount" hidden></b><button id="googleLeave" hidden>Se déconnecter</button></div>
+<button id="googleEnter" class="googleBtn" hidden><svg width="20" height="20" aria-hidden="true"><use href="#googleLogo"/></svg>Continuer avec Google</button>
+<p id="accountHint"></p><div id="authNotice" role="status"></div>
+<div id="googlePending" hidden>La connexion Google attend l’activation du studio.</div>
+<button id="youtubeEnter" hidden><svg width="21" height="16" viewBox="0 0 21 16" aria-hidden="true"><rect width="21" height="16" rx="5" fill="#ff0033"/><path fill="white" d="M8 4v8l7-4z"/></svg>Relier ma chaîne YouTube</button>
+<details id="googleHelp" hidden><summary>Activation par le propriétaire</summary>
+<p>Une seule configuration pour tout le studio. Crée un client Google OAuth « Application Web » et ajoute cette adresse de retour.</p>
+<input aria-label="Adresse de retour Google" value="https://klipe-studio.onrender.com/google-return" readonly onclick="this.select()">
+<p>Enregistre le contenu du fichier JSON du client dans la variable privée GOOGLE_OAUTH_JSON de Render. Redéploie Klipe. Pour la publication, active aussi YouTube Data API v3.</p>
+<a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Cloud ↗</a>
+</details></div>
+
 <div id="linked"></div>
 <button id="resume" class="primary" hidden>Choisir les destinations →</button>
 <details id="addPanel"><summary>＋ Connecter un compte</summary>
@@ -210,7 +234,7 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 <label>Réseau<select id="provider"></select></label>
 <div id="guide"></div>
 <label id="identity"><span id="targetLabel"></span><input id="accountTarget" autocomplete="off" spellcheck="false"></label>
-<label><span id="accessLabel"></span><input type="password" id="secret" autocomplete="off" spellcheck="false" required></label>
+<label id="accessWrap"><span id="accessLabel"></span><input type="password" id="secret" autocomplete="off" spellcheck="false" required></label>
 <button class="primary" id="loginBtn">Connecter</button>
 </form>
 </details>
@@ -219,7 +243,7 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 <div id="historyRows"></div>
 <details><summary>Autres réseaux et confidentialité</summary>
 <p>Sur un téléphone compatible, ouvre un clip puis choisis « Partager » pour passer à une application installée. Certaines applis demandent de recopier la légende.</p>
-<p>Utilise uniquement un appareil privé. Un cookie sécurisé donne accès à ton espace. Avant de le supprimer, déconnecte tes comptes ici pour annuler les envois en attente. Révoque aussi les accès chez le fournisseur. Les autorisations peuvent expirer.</p></details>
+<p>Le mode invité et le compte Google ont des plannings séparés. Se déconnecter ne supprime pas les envois programmés. En mode invité, conserve le cookie de cet appareil pour retrouver ton planning. Les favoris, missions et mesures d’audience restent dans ce navigateur. Révoque aussi les accès chez le fournisseur. Les autorisations peuvent expirer.</p></details>
 </dialog>
 <dialog id="publish"><div class="row"><h2>Publication</h2><button id="closePost" onclick="publish.close()">Fermer ×</button></div>
 <div id="summary"></div>
@@ -530,7 +554,7 @@ const setup={
  linkedin:['LinkedIn','', 'Jeton LinkedIn','Active les droits openid, profile et w_member_social pour publier sur ton profil personnel.','https://www.linkedin.com/developers/apps'],
  pinterest:['Pinterest','Identifiant numérique du tableau','Jeton Pinterest','Utilise un jeton autorisé à lire le tableau et à créer des épingles vidéo avec boards:read et pins:write.','https://developers.pinterest.com/apps/'],
  reddit:['Reddit · lien vers la vidéo','Communauté sans r/','Jeton utilisateur Reddit','Avec un accès API approuvé pour identity et submit, Klipe publie le lien de la page vidéo avec son titre. Vérifie les règles de la communauté.','https://www.reddit.com/prefs/apps/'],
- youtube:['YouTube Shorts','Identifiant client Google','Secret client OAuth','Dans Google Cloud, active YouTube Data API v3 et crée un client OAuth « Application Web ». Enregistre l’adresse de retour ci-dessous. Les projets non validés peuvent être limités aux vidéos privées.','https://console.cloud.google.com/apis/credentials'],
+ youtube:['YouTube Shorts','','','Autorise Klipe à afficher ta chaîne et envoyer des vidéos. Les projets non validés peuvent être limités aux vidéos privées.',''],
  instagram:['Instagram Reels','','Jeton Instagram Login','Utilise un compte pro et un jeton Instagram Login autorisé pour instagram_business_basic et instagram_business_content_publish.','https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/'],
  tiktok:['TikTok · envoi vers la boîte de réception','','Jeton utilisateur TikTok','Ton application TikTok doit autoriser user.info.basic et video.upload. Klipe envoie la vidéo. Ajoute la légende et confirme dans TikTok.','https://developers.tiktok.com/doc/content-posting-api-get-started/'],
  facebook:['Facebook Reels','','Jeton de Page Facebook','Utilise une Page avec les permissions pages_manage_posts et pages_read_engagement.','https://developers.facebook.com/docs/pages-api/'],
@@ -556,12 +580,19 @@ function configureProvider(){
  targetLabel.textContent=field;identity.hidden=!field;accountTarget.required=!!field
  accessLabel.textContent=key;accountTarget.value='';secret.value=''
  guide.replaceChildren(node('p',desc))
- const help=node('a','Ouvrir '+name.split(' · ')[0]+' ↗');help.href=href;help.target='_blank';help.rel='noopener noreferrer';guide.append(help)
- if(provider.value==='youtube'){
-  const url=node('input','');url.readOnly=true;url.value=location.origin+'/google-return';url.setAttribute('aria-label','Adresse de retour Google')
-  url.onclick=()=>url.select();guide.append(url)
+ const yt=provider.value==='youtube'
+ accessWrap.hidden=yt;secret.required=!yt
+ loginBtn.textContent=yt?'Relier ma chaîne YouTube':'Connecter'
+ if(yt){
+  if(!googleState.ready){
+   guide.append(node('p','La connexion du studio attend son activation. Si tu as déjà un client Google personnel, choisis son fichier JSON à usage privé.'))
+   const file=node('input','');file.type='file';file.accept='.json';file.id='personalGoogle';file.required=true;file.setAttribute('aria-label','Client Google personnel')
+   guide.append(file)
+  }
+  return
  }
- loginBtn.textContent=provider.value==='youtube'?'Continuer avec Google':'Connecter'
+ const help=node('a','Ouvrir '+name.split(' · ')[0]+' ↗');help.href=href;help.target='_blank';help.rel='noopener noreferrer';guide.append(help)
+
 }
 provider.onchange=configureProvider;configureProvider()
 const accountName=a=>networks[a.platform]+' · '+a.label
@@ -605,7 +636,7 @@ function drawAccounts(){
   })
   box.append(node('b',accountName(a)),remove);linked.append(box)
  }
- addPanel.open=!connected.length
+ addPanel.open=!connected.length&&!googleState.ready
  resume.hidden=!active||!connected.length
  const future=timeline.filter(j=>j.status==='scheduled').reverse()
  const old=timeline.filter(j=>j.status!=='scheduled')
@@ -615,37 +646,83 @@ function drawAccounts(){
 async function accountsUI(){
  if(!connections.open)connections.showModal()
  secret.value='';connectState.textContent='Chargement…';loginBtn.disabled=reloadQueue.disabled=true
- try{await refreshDirect();drawAccounts();connectState.textContent=''}
+ try{await identityReady;await refreshDirect();drawAccounts();connectState.textContent=''
+  if(provider.value==='youtube')configureProvider()
+ }
  catch(e){connectState.textContent=e.message}
  finally{loginBtn.disabled=reloadQueue.disabled=false}
 }
 reloadQueue.onclick=accountsUI
 connections.onclose=()=>{secret.value=''}
 resume.onclick=()=>{connections.close();if(active)composer(active)}
-function googleLogin(client){
- const state=crypto.randomUUID()
- const params=new URLSearchParams({response_type:'code',client_id:client,redirect_uri:location.origin+'/google-return',
-  scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
-  state,access_type:'offline',prompt:'consent select_account'})
- const popup=window.open('https://accounts.google.com/o/oauth2/v2/auth?'+params,'_blank','popup,width=520,height=690')
- return new Promise((resolve,reject)=>{
-  if(!popup)return reject(Error('Autorise la fenêtre Google.'))
-  function clear(){clearInterval(timer);window.removeEventListener('message',receive)}
-  function receive(e){
-   if(e.origin!==location.origin||e.source!==popup||e.data?.state!==state)return
-   clear();if(e.data.code)resolve(e.data.code);else reject(Error('Autorisation Google refusée.'))
-  }
-  window.addEventListener('message',receive)
-  const timer=setInterval(()=>{if(popup.closed||!connections.open){clear();reject(Error('Connexion Google annulée.'))}},800)
- })
+let googleState={ready:false,email:null}
+const googleFeedback={
+ connected:'Connexion réussie. Tes réseaux et ton planning sont liés à ton compte Google.',
+ youtube:'Chaîne YouTube connectée.',channel_error:'Impossible de relier la chaîne. Vérifie les autorisations YouTube et réessaie.',
+ expired:'Cette demande a expiré. Relance la connexion depuis Klipe.',
+ failed:'Google n’a pas confirmé la connexion. Réessaie depuis le studio.',
+ cancelled:'Connexion annulée. Ton espace reste inchangé.'
 }
+const authResult=new URLSearchParams(location.search).get('google')
+if(authResult)history.replaceState(null,'','/'+location.hash)
+async function loadIdentity(){
+ const r=await fetch('/api/google',{cache:'no-store'})
+ if(!r.ok)throw Error('Connexion Google indisponible.')
+ googleState=await r.json()
+ const signed=!!googleState.email
+ googleTop.hidden=!googleState.ready&&!signed
+ topText.textContent=signed?'Mon compte':'Connexion'
+ googleTop.title=signed?'Mon compte Google':'Continuer avec Google'
+ googleTop.setAttribute('aria-label',googleTop.title)
+ googleEnter.hidden=signed||!googleState.ready
+ googleLeave.hidden=!signed
+ googleAccount.textContent=googleState.email||''
+ googleAccount.hidden=!signed
+ googlePending.hidden=googleState.ready
+ googleHelp.hidden=googleState.ready
+ youtubeEnter.hidden=!googleState.ready
+ accountHint.textContent=signed?'Tes réseaux et ton planning sont accessibles sur tes autres appareils avec ce compte.':'Mode invité · Tes réseaux et ton planning sont liés à ce navigateur.'
+ if(!signed&&googleState.ready)accountHint.textContent+=' Connecte-toi pour ouvrir ton espace Google séparé.'
+}
+async function googleAction(action,options={}){
+ const buttons=[googleTop,googleEnter,googleLeave,youtubeEnter,loginBtn]
+ buttons.forEach(b=>b.disabled=true)
+ authNotice.textContent='Connexion en cours…'
+ try{
+  const res=await fetch('/api/google/'+action,{method:'POST',headers:{'X-Klipe':'studio','Content-Type':'application/json'},
+   body:JSON.stringify(options),cache:'no-store',redirect:'error'})
+  const result=await res.json()
+  if(!res.ok)throw Error(result.error||'Essaie à nouveau.')
+  if(action==='logout'){location.replace('/?google=logout#reseaux');return}
+  if(new URL(result.url).origin!=='https://accounts.google.com')throw Error('Adresse de connexion non reconnue.')
+  if(active)sessionStorage.setItem('klipeBack',JSON.stringify({clip:active.id,caption:copytext.value,at:Date.now()}))
+  location.assign(result.url)
+ }catch(e){
+  if(connections.open)authNotice.textContent=e.message;else tell(e.message)
+  buttons.forEach(b=>b.disabled=false)
+ }
+}
+googleTop.onclick=()=>googleState.email?accountsUI():googleAction('signin')
+googleEnter.onclick=()=>googleAction('signin')
+googleLeave.onclick=()=>googleAction('logout')
+youtubeEnter.onclick=()=>googleAction('youtube')
+const identityReady=loadIdentity().catch(()=>{authNotice.textContent='Connexion Google momentanément indisponible.'})
 connectForm.onsubmit=async e=>{
  e.preventDefault()
  const platform=provider.value,target=accountTarget.value.trim()
  const data={platform,secret:secret.value.trim(),target}
  secret.value='';loginBtn.disabled=provider.disabled=true;connectState.textContent='Vérification en cours…'
  try{
-  if(platform==='youtube'){data.client=target;data.code=await googleLogin(target)}
+  if(platform==='youtube'){
+   let params={}
+   if(!googleState.ready){
+    try{
+     const web=JSON.parse(await $('personalGoogle').files[0].text()).web
+     params={client:web.client_id,secret:web.client_secret}
+    }catch{throw Error('Sélectionne le fichier JSON du client Google de type Web.')}
+   }
+   await googleAction('youtube',params);return
+  }
   if(!connections.open)return
   await directCall('connect',data)
   await refreshDirect();drawAccounts();accountTarget.value='';connectState.textContent='Compte connecté.'
@@ -804,10 +881,22 @@ statsForm.onsubmit=e=>{
 }
 eraseStat.onclick=()=>{measurements.delete(recordKey());storePlan('klipeStats',measurements);showStats()}
 
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function init(){
  try{
   items=(await (await fetch('/api/library')).json()).items
-  growthButton.disabled=false;selection();display();const target=items.find(a=>location.hash==="#clip-"+a.id);if(target)inspect(target);else if(location.hash==="#reseaux")accountsUI();else if(location.hash==="#audience")openGrowth()
+  growthButton.disabled=false;selection();display()
+  if(authResult){
+   await identityReady
+   authNotice.textContent=authResult==='logout'?'Déconnexion réussie.':googleFeedback[authResult]||''
+   try{
+    const draft=JSON.parse(sessionStorage.getItem('klipeBack'))
+    sessionStorage.removeItem('klipeBack')
+    const clip=items.find(a=>a.id===draft?.clip)
+    if(clip&&Date.now()-draft.at<600000){inspect(clip);movie.pause();copytext.value=draft.caption}
+   }catch{}
+  }
+  const target=items.find(a=>location.hash==="#clip-"+a.id);if(target)inspect(target);else if(location.hash==="#reseaux")accountsUI();else if(location.hash==="#audience")openGrowth()
  }catch(err){console.error(err);grid.replaceChildren(node('button','Réessayer le chargement',init))}
 }
 init()

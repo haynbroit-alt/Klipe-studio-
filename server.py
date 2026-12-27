@@ -53,7 +53,7 @@ def wake():
 @app.after_request
 def headers(r):
  r.headers['X-Content-Type-Options']='nosniff'
- r.headers['Referrer-Policy']='strict-origin-when-cross-origin'
+ r.headers.setdefault('Referrer-Policy','strict-origin-when-cross-origin')
  r.headers['X-Frame-Options']='DENY'
  if request.path.startswith('/api/'):r.headers['Cache-Control']='no-store'
  return r
