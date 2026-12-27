@@ -119,3 +119,6 @@ def bundle():
  except Exception:
   data.close()
   raise
+
+from direct import install_direct
+install_direct(app,library,editorial,output)

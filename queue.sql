@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ owner TEXT NOT NULL, id TEXT NOT NULL, platform TEXT NOT NULL, label TEXT NOT NULL,
+ vault TEXT NOT NULL, PRIMARY KEY(owner,id)
+);
+CREATE TABLE IF NOT EXISTS jobs (
+ id TEXT PRIMARY KEY, owner TEXT NOT NULL, account TEXT NOT NULL, clip TEXT NOT NULL,
+ due INTEGER NOT NULL, changed INTEGER NOT NULL, status TEXT NOT NULL, payload TEXT,
+ note TEXT NOT NULL DEFAULT '', link TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS due_jobs ON jobs(status,due);
+CREATE INDEX IF NOT EXISTS my_jobs ON jobs(owner,due DESC);
+CREATE INDEX IF NOT EXISTS retention ON jobs(changed);

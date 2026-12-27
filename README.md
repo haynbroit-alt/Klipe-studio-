@@ -7,9 +7,31 @@ Vingt clips verticaux d’au moins une minute sont fournis, avec les couvertures
 ## Envoyer aux réseaux
 Sur les appareils compatibles, le bouton Partager prépare le MP4 en mémoire puis appelle Web Share. Le choix de l’application et la confirmation de l’envoi dépendent du téléphone. Vérifier la légende et les crédits dans l’application de destination.
 
-Le bouton Réseaux donne accès à la publication et à la programmation via l’[API v2 de Zernio](https://docs.zernio.com/quickstart). Relier ses comptes chez ce fournisseur puis créer une clé limitée à la lecture des comptes et à la gestion des publications. La saisir dans Klipe, jamais dans le dépôt. La clé reste dans la mémoire de l’onglet. Les appels sont envoyés directement du navigateur à api.zernio.com. Aucun secret n’est transmis au serveur Klipe. Le fournisseur reçoit les URL publiques des vidéos à la confirmation. Le compte Zernio doit avoir accès aux plateformes choisies. [Tarifs et limites du fournisseur](https://docs.zernio.com/pricing/social).
+### Publication directe sans abonnement intermédiaire
 
-Les destinations configurées sont Instagram Reels, Facebook Reels, TikTok, YouTube Shorts, LinkedIn, Threads, Pinterest, Reddit, Telegram et Bluesky. Les droits, les types de comptes, les plafonds et la validation finale varient. X est exclu des envois directs payants. Confirmer l’aperçu, les conditions commerciales éventuelles, la visibilité et les droits. Les dates sont converties de l’heure de l’appareil vers UTC. Les fonctions de programmation sont exécutées par le fournisseur. En cas d’incertitude, vérifier le tableau de bord Zernio avant de renvoyer. Les vidéos temporaires peuvent disparaître lors d’un redémarrage du serveur.
+Ouvrir /#reseaux, choisir son réseau et suivre le guide associé. Une connexion est nécessaire par compte. Les accès doivent être obtenus auprès des plateformes. Ne jamais saisir de mot de passe principal. Sur un appareil privé, conserver le cookie sécurisé pour retrouver les comptes et les tâches. Déconnecter les comptes avant d’effacer les cookies et révoquer les jetons sur les plateformes. Supprimer le cookie seul ne supprime pas les tâches.
+
+| Destination | Accès et comportement |
+| --- | --- |
+| Bluesky | Mot de passe d’application dédié. Publication vidéo. |
+| Telegram | Bot administrateur disposant du droit de publier dans une chaîne. |
+| Discord | Webhook de salon. Les mentions automatiques sont désactivées. |
+| YouTube | Client OAuth Web personnel, YouTube Data API v3 et URL de retour indiquée dans le studio. Les projets non audités peuvent rester en privé. |
+| Instagram, Facebook, Threads | Jetons du réseau avec autorisation de publier. Instagram professionnel via Instagram Login et Facebook via une Page. |
+| LinkedIn | Profil personnel avec openid, profile et w_member_social. La version d’API peut être ajustée avec LINKEDIN_VERSION. |
+| Pinterest | Tableau numérique, autorisations de lecture et création d’épingles. |
+| TikTok | Envoi à la boîte de réception. Recopier la légende et confirmer dans l’application. |
+| Reddit | Lien vers la page vidéo publique. Compte autorisé, règles du subreddit et restrictions de l’API applicables. |
+
+Sur un clip permanent, sélectionner les comptes, relire la légende, vérifier les droits et confirmer. Une légende courte commune est proposée avec Bluesky. Programmation possible de 1 minute à 30 jours. Les quotas, validations, types de compte et tarifs éventuels des plateformes s’appliquent. Les jetons peuvent expirer avant envoi. Google utilise un jeton de renouvellement. Pour les autres, reconnecter le compte si besoin. La réception par un réseau ne garantit pas la mise en ligne. En cas de doute vérifier sur le réseau avant tout nouvel envoi.
+
+### Infrastructure
+
+La bibliothèque fonctionne sans configuration privée. Pour les envois directs, appliquer queue.sql dans Cloudflare D1, déployer queue.mjs en module avec une liaison D1 DB et une liaison Durable Object TIMER sur la classe Delivery créée via une migration SQLite. Le secret SERVICE du Worker et KLIPE_QUEUE_AUTH de Render doivent partager une valeur aléatoire forte. KLIPE_QUEUE_URL désigne l’URL HTTPS du Worker. KLIPE_VAULT est une clé Fernet distincte uniquement sur Render. Ne jamais conserver les valeurs dans le dépôt. Conserver cette clé lors des redéploiements. Adapter le domaine du studio dans providers.py et queue.mjs en cas de migration.
+
+Le serveur chiffre les accès, libellés de comptes et consignes de publication avant stockage dans D1. L'accès à l'espace est associé à un cookie aléatoire HttpOnly, SameSite Strict et Secure. Les identifiants des tâches, les horaires, le réseau, le clip et les résultats sont stockés en clair dans la base privée. Le navigateur n’a pas à rester ouvert. Une alarme appelle le serveur à l’échéance. Le démarrage de Render gratuit peut retarder l’envoi. Une tâche non démarrée dans l’heure expire. Une tâche revendiquée ne sera pas rejouée en cas d’incertitude. L’historique terminé de plus de 30 jours est purgé à l’occasion des alarmes. Les limites du service gratuit et les délais de traitement s’appliquent. Les anciens envois d’un autre service ne sont ni transférés ni annulés.
+
+Lancer les tests avec `python -m unittest -v test_studio test_direct`. Les adaptateurs utilisent des réponses simulées pendant ces tests.
 
 La première visite puis une visite après six heures lancent une recherche de nouvelles émissions françaises sur PeerTube, limitée à la chaîne preferences_systemes avec téléchargement et licence Attribution. Le choix du passage se fonde sur les transcriptions et la ponctuation. De nouveaux montages peuvent apparaître lors d'une visite suivante. Les chaînes de l'onglet Explorer sont uniquement proposées pour repérage. Les nouveaux rendus hors catalogue initial sont temporaires. Un seul processus avec un montage à la fois. Ne pas augmenter le nombre de workers sans déplacer la file dans un stockage partagé.
 
@@ -59,6 +81,6 @@ Les vidéos et couvertures sont des adaptations verticales d'émissions parlées
 - [Une époque de transformations économiques - De 1848 à 1870, épisode 7](https://skeptikon.fr/videos/watch/027f195e-52cf-4a0a-a6be-8a179aacc574) — Histony · 1811.72 à 1885.49 s · Comment le luxe français a conquis le monde
 
 ## Audience et référencement
-Le plan accessible à /#audience alterne quatre séries sur vingt jours. Le studio propose le premier clip non coché. Une confirmation de publication ou programmation par Zernio coche le clip. Vérifier les envois programmés et décocher manuellement si nécessaire. Les relevés à 48 h sont saisis dans le navigateur par clip et par plateforme. Le taux de chaque série correspond au total d’abonnés attribués divisé par le total des vues renseignées, multiplié par mille. Une comparaison reste indicative.
+Le plan accessible à /#audience alterne quatre séries sur vingt jours. Le studio propose le premier clip non coché. Une confirmation de publication ou programmation par Klipe coche le clip. Vérifier les envois programmés et décocher manuellement si nécessaire. Les relevés à 48 h sont saisis dans le navigateur par clip et par plateforme. Le taux de chaque série correspond au total d’abonnés attribués divisé par le total des vues renseignées, multiplié par mille. Une comparaison reste indicative.
 
 La galerie /videos et ses pages sont rendues côté serveur. Les épisodes durables sont déclarés dans editorial.json. Les montages temporaires sont exclus du plan, de la galerie, du flux /flux.xml et de /sitemap.xml. Le suivi local donne la priorité aux séries au prochain affichage. Le flux RSS permet de suivre le catalogue dans un lecteur externe. Pour changer de domaine, ajuster ORIGIN dans audience.py et le lien canonique dans index.html. Le référencement effectif dépend des moteurs de recherche.

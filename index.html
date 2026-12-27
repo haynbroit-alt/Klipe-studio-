@@ -155,6 +155,14 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 #ranking strong{color:var(--accent)}#growth label{min-width:min(165px,100%)}#growth footer{margin:8px 0}
 @media(max-width:1120px){nav svg{display:none}.bar{gap:9px}nav button{padding-inline:6px}}
 @media(max-width:420px){#featured{gap:11px;padding:12px}#featured img{width:72px}#featured h3{font-size:17px}#featured button{padding:10px}nav button{font-size:12px;padding-inline:3px}}
+#connections,#publish{width:min(96vw,590px)}#connections details{margin:18px 0;padding:16px;background:#111117;border-radius:14px}
+#connections summary{font-weight:bold;color:white}#linked,#historyRows{white-space:normal;overflow-wrap:anywhere}
+#historyRows>div,#linked>div,#outcome>div{border-top:1px solid #393944;padding:12px 0}
+#historyRows p,#outcome p{margin:4px 0}#historyRows button,#linked button{font-size:13px;padding:8px 11px}
+#connections #resume{width:100%;margin-top:12px}#guide{font-size:14px;color:#c1bfce;overflow-wrap:anywhere}
+#guide input{font-size:12px}#connectState{color:var(--accent)}#provider{font-weight:bold}
+#linked b{max-width:65%;font-size:14px}#outcome small,#historyRows small{letter-spacing:.7px}
+#connections button:disabled{opacity:.55}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#c5fc78"/><path d="M10 9h6v22h-6zM17 18l8-9h7L22 20l10 11h-8l-7-9z" fill="#101014"/></svg>Klipe</div>
@@ -189,19 +197,29 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 <div class="row"><button class="primary">Enregistrer</button><button id="eraseStat" type="button">Effacer ce relevé</button></div></form>
 <div id="ranking" role="status"></div></details>
 <h3 id="progressTitle"></h3><div id="program"></div>
-<footer>Le plan avance après confirmation « Publié » ou « Programmé » par Zernio. Coche les autres envois toi-même. Le suivi est enregistré sur cet appareil.</footer>
+<footer>Le plan avance après confirmation « Publié » ou « Programmé » par Klipe. Coche les autres envois toi-même. Le suivi est enregistré sur cet appareil.</footer>
 </dialog>
 <dialog id="detail"><div class="row"><small id="topic"></small><button onclick="detail.close()">Fermer ×</button></div><div id="trio"></div><div id="layout"><div><video controls playsinline id="movie"></video><p id="state"></p></div><div><h2 id="heading"></h2><p id="by"></p><div class="actions"><button class="primary" id="produce"></button><button id="native" hidden></button></div>
 <p id="shareNote" role="status"></p><h3>Légende</h3><textarea rows="6" id="copytext" aria-label="Légende"></textarea><div class="actions"><button id="copy">Copier</button><button id="rewrite">✦ Améliorer avec l’IA locale</button></div><p id="ai"></p><details><summary>Transcription automatique</summary><p id="words"></p></details></div></div></dialog>
-<dialog id="connections"><div class="row"><h2>Mes réseaux</h2><button onclick="connections.close()">Fermer ×</button></div>
-<p>Sur téléphone, « Partager » envoie la vidéo à une appli compatible sans l’enregistrer. Pour publier ou programmer depuis le studio, connecte tes comptes via Zernio.</p>
-<details><summary>10 réseaux pris en charge</summary><p>Instagram Reels, TikTok, YouTube Shorts, Facebook Reels, LinkedIn, Threads, Pinterest, Reddit, Telegram et Bluesky. Les options dépendent du type de compte et de ses autorisations.</p></details><div id="links"><a href="https://zernio.com/dashboard" target="_blank" rel="noopener">1. Relier mes réseaux sur Zernio ↗</a><a href="https://zernio.com/dashboard/api-keys" target="_blank" rel="noopener">2. Créer une clé de publication ↗</a></div>
-<p>Jusqu’à deux comptes inclus selon <a href="https://docs.zernio.com/pricing/social" target="_blank" rel="noopener">le tarif de Zernio</a>. Au-delà, le fournisseur peut facturer. X est exclu des envois directs pour éviter les frais par appel.</p>
-<form id="connectForm"><label>Clé API Zernio<input type="password" id="secret" autocomplete="off" spellcheck="false" required placeholder="Colle ta clé ici"></label>
-<button class="primary" id="loginBtn">Afficher mes comptes</button></form>
-<p>La clé est envoyée uniquement à Zernio. Elle reste en mémoire dans cet onglet jusqu’au rechargement ou à la déconnexion.</p>
-<div id="connectState" role="status"></div><p id="linked"></p>
-<div class="actions"><button id="unlink" hidden>Déconnecter Klipe</button><button id="resume" class="primary" hidden>Continuer</button></div>
+<dialog id="connections" aria-labelledby="netTitle"><div class="row"><h2 id="netTitle">Mes réseaux</h2><button onclick="connections.close()">Fermer ×</button></div>
+<p>Publie directement depuis Klipe, sans abonnement intermédiaire. Tes accès sont chiffrés. Ce navigateur est la clé de ton espace.</p>
+<div id="linked"></div>
+<button id="resume" class="primary" hidden>Choisir les destinations →</button>
+<details id="addPanel"><summary>＋ Connecter un compte</summary>
+<form id="connectForm">
+<label>Réseau<select id="provider"></select></label>
+<div id="guide"></div>
+<label id="identity"><span id="targetLabel"></span><input id="accountTarget" autocomplete="off" spellcheck="false"></label>
+<label><span id="accessLabel"></span><input type="password" id="secret" autocomplete="off" spellcheck="false" required></label>
+<button class="primary" id="loginBtn">Connecter</button>
+</form>
+</details>
+<div id="connectState" role="status"></div>
+<div class="row"><h3>Planning et historique</h3><button id="reloadQueue">Actualiser</button></div>
+<div id="historyRows"></div>
+<details><summary>Autres réseaux et confidentialité</summary>
+<p>Sur un téléphone compatible, ouvre un clip puis choisis « Partager » pour passer à une application installée. Certaines applis demandent de recopier la légende.</p>
+<p>Utilise uniquement un appareil privé. Un cookie sécurisé donne accès à ton espace. Avant de le supprimer, déconnecte tes comptes ici pour annuler les envois en attente. Révoque aussi les accès chez le fournisseur. Les autorisations peuvent expirer.</p></details>
 </dialog>
 <dialog id="publish"><div class="row"><h2>Publication</h2><button id="closePost" onclick="publish.close()">Fermer ×</button></div>
 <div id="summary"></div>
@@ -479,7 +497,7 @@ async function run(a){
   display();inspect(a);poll(a)
  }catch{tell('Serveur temporairement indisponible. Réessaie.')}
 }
-// The credential is scoped to the current document. No key is sent to Klipe.
+
 const networks={instagram:'Instagram Reels',facebook:'Facebook Reels',youtube:'YouTube Shorts',tiktok:'TikTok',linkedin:'LinkedIn',threads:'Threads',telegram:'Telegram',bluesky:'Bluesky',pinterest:'Pinterest',reddit:'Reddit'}
 let sharedFile=null,shareGeneration=0
 async function prepareShare(a){
@@ -508,202 +526,213 @@ native.onclick=async()=>{
  }catch(err){if(err.name!=='AbortError')shareNote.textContent='Cette appli ne peut pas recevoir la vidéo. Essaie une autre destination.'}
 }
 
-let apiKey='',connected=[],sendSource=null,limits=new Map(),busy=false,postingKey='',lastPayload='',pollSerial=0
-const apiRoot='https://api.zernio.com/v2/'
-async function socialAPI(endpoint,{body,key=apiKey,id}={}){
- const headers={Authorization:'Bearer '+key}
- const params={method:body?'POST':'GET',headers,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(35000)}
- if(body){headers['Content-Type']='application/json';headers['Idempotency-Key']=id;params.body=body}
- const response=await fetch(apiRoot+endpoint,params)
- if(!response.ok){
-  const messages={401:'Clé non reconnue. Vérifie la clé Zernio.',402:'Quota gratuit dépassé ou accès payant. Aucun achat lancé par Klipe.',403:'Autorisation insuffisante. Vérifie les droits de la clé et des comptes.',409:'Demande déjà en cours. Vérifie le tableau de bord Zernio.',413:'Vidéo trop volumineuse pour cette destination.',422:'Le réseau a refusé les paramètres. Vérifie la légende et la destination.',429:'Limite de requêtes atteinte. Vérifie ton compte Zernio.'}
-  throw Error(messages[response.status]||'Réponse Zernio '+response.status+'. Vérifie ton tableau de bord avant de réessayer.')
+const setup={
+ linkedin:['LinkedIn','', 'Jeton LinkedIn','Active les droits openid, profile et w_member_social pour publier sur ton profil personnel.','https://www.linkedin.com/developers/apps'],
+ pinterest:['Pinterest','Identifiant numérique du tableau','Jeton Pinterest','Utilise un jeton autorisé à lire le tableau et à créer des épingles vidéo avec boards:read et pins:write.','https://developers.pinterest.com/apps/'],
+ reddit:['Reddit · lien vers la vidéo','Communauté sans r/','Jeton utilisateur Reddit','Avec un accès API approuvé pour identity et submit, Klipe publie le lien de la page vidéo avec son titre. Vérifie les règles de la communauté.','https://www.reddit.com/prefs/apps/'],
+ youtube:['YouTube Shorts','Identifiant client Google','Secret client OAuth','Dans Google Cloud, active YouTube Data API v3 et crée un client OAuth « Application Web ». Enregistre l’adresse de retour ci-dessous. Les projets non validés peuvent être limités aux vidéos privées.','https://console.cloud.google.com/apis/credentials'],
+ instagram:['Instagram Reels','','Jeton Instagram Login','Utilise un compte pro et un jeton Instagram Login autorisé pour instagram_business_basic et instagram_business_content_publish.','https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/'],
+ tiktok:['TikTok · envoi vers la boîte de réception','','Jeton utilisateur TikTok','Ton application TikTok doit autoriser user.info.basic et video.upload. Klipe envoie la vidéo. Ajoute la légende et confirme dans TikTok.','https://developers.tiktok.com/doc/content-posting-api-get-started/'],
+ facebook:['Facebook Reels','','Jeton de Page Facebook','Utilise une Page avec les permissions pages_manage_posts et pages_read_engagement.','https://developers.facebook.com/docs/pages-api/'],
+ threads:['Threads','','Jeton Threads','L’application Threads doit autoriser threads_basic et threads_content_publish.','https://developers.facebook.com/docs/threads/'],
+ bluesky:['Bluesky','Identifiant, par exemple @nom.bsky.social','Mot de passe d’application','Crée un mot de passe dédié à Klipe dans les paramètres Bluesky. N’utilise jamais ton mot de passe principal.','https://bsky.app/settings/app-passwords'],
+ telegram:['Telegram','Chaîne, par exemple @machaine','Jeton du bot','Crée un bot avec BotFather et autorise-le à publier comme administrateur de ta chaîne.','https://t.me/BotFather'],
+ discord:['Discord','','URL du webhook Discord','Dans les paramètres de ton salon, ouvre Intégrations puis Webhooks. Crée un webhook et copie son adresse.','https://support.discord.com/hc/fr/articles/228383668'],
+ mastodon:['Mastodon.social','','Jeton d’accès','Crée une application sur mastodon.social avec read:accounts, write:media et write:statuses.','https://mastodon.social/settings/applications']
+}
+Object.entries(setup).forEach(([key,opt])=>{networks[key]=opt[0];provider.add(new Option(opt[0],key))})
+provider.value='bluesky'
+const statuses={scheduled:'Programmé',sending:'Envoi en cours',accepted:'Transmis · traitement à vérifier',draft:'À terminer dans TikTok',published:'Publié',unknown:'À vérifier',failed:'Échec',cancelled:'Annulé'}
+let connected=[],timeline=[],sendSource=null,busy=false,postKey='',previous='',pollId=0
+async function directCall(op,params={}){
+ const res=await fetch('/api/direct',{method:'POST',headers:{'X-Klipe':'studio','Content-Type':'application/json'},
+ body:JSON.stringify({op,...params}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(45000)})
+ const result=await res.json().catch(()=>({}))
+ if(!res.ok)throw Error(result.error||'Service momentanément indisponible.')
+ return result
+}
+function configureProvider(){
+ const [name,field,key,desc,href]=setup[provider.value]
+ targetLabel.textContent=field;identity.hidden=!field;accountTarget.required=!!field
+ accessLabel.textContent=key;accountTarget.value='';secret.value=''
+ guide.replaceChildren(node('p',desc))
+ const help=node('a','Ouvrir '+name.split(' · ')[0]+' ↗');help.href=href;help.target='_blank';help.rel='noopener noreferrer';guide.append(help)
+ if(provider.value==='youtube'){
+  const url=node('input','');url.readOnly=true;url.value=location.origin+'/google-return';url.setAttribute('aria-label','Adresse de retour Google')
+  url.onclick=()=>url.select();guide.append(url)
  }
- return response.json()
+ loginBtn.textContent=provider.value==='youtube'?'Continuer avec Google':'Connecter'
 }
-function accountsUI(){
- secret.value='';connectState.textContent=''
- linked.textContent=connected.map(labelAccount).join('\n')
- unlink.hidden=!apiKey;resume.hidden=!active||!connected.length
+provider.onchange=configureProvider;configureProvider()
+const accountName=a=>networks[a.platform]+' · '+a.label
+async function refreshDirect(){
+ const result=await directCall('list')
+ connected=result.accounts;timeline=result.jobs
+}
+function jobCard(j,allow){
+ const a=connected.find(x=>x.id===j.account),clip=items.find(x=>x.id===j.clip)
+ const row=node('div',''),date=new Date(j.due).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})
+ row.append(node('small',statuses[j.status]+' · '+date),node('p',a?accountName(a):'Compte déconnecté'),node('b',clip?.headline||'Clip'))
+ if(j.note)row.append(node('p',j.note))
+ if(j.link&&/^https:\/\//.test(j.link)){
+  const link=node('a','Voir sur le réseau ↗');link.href=j.link;link.target='_blank';link.rel='noopener noreferrer';row.append(link)
+ }
+ if(j.status==='scheduled'&&allow){
+  const btn=node('button','Annuler l’envoi',async()=>{
+   btn.disabled=true
+   try{
+    await directCall('cancel',{id:j.id});await refreshDirect()
+    if(clip&&!timeline.some(t=>t.clip===clip.id&&['scheduled','sending','accepted','published'].includes(t.status)))mark(clip,false)
+    drawAccounts();connectState.textContent='Envoi annulé.'
+   }catch(e){connectState.textContent=e.message;btn.disabled=false}
+  });row.append(btn)
+ }
+ return row
+}
+function drawAccounts(){
+ linked.replaceChildren()
+ for(const a of connected){
+  const box=node('div','');box.className='row'
+  const remove=node('button','Déconnecter',async()=>{
+   if(!confirm('Déconnecter '+accountName(a)+' et annuler ses envois en attente ?'))return
+   remove.disabled=true
+   try{
+    const pending=timeline.filter(j=>j.account===a.id&&j.status==='scheduled')
+    await directCall('unlink',{id:a.id});await refreshDirect()
+    for(const j of pending)if(!timeline.some(t=>t.clip===j.clip&&['scheduled','sending','accepted','published'].includes(t.status)))mark(items.find(i=>i.id===j.clip),false)
+    drawAccounts();connectState.textContent='Compte retiré. Tu peux aussi révoquer son accès sur le réseau.'
+   }catch(e){remove.disabled=false;connectState.textContent=e.message}
+  })
+  box.append(node('b',accountName(a)),remove);linked.append(box)
+ }
+ addPanel.open=!connected.length
+ resume.hidden=!active||!connected.length
+ const future=timeline.filter(j=>j.status==='scheduled').reverse()
+ const old=timeline.filter(j=>j.status!=='scheduled')
+ historyRows.replaceChildren(...[...future,...old].map(j=>jobCard(j,true)))
+ if(!timeline.length)historyRows.textContent='Aucun envoi pour le moment.'
+}
+async function accountsUI(){
  if(!connections.open)connections.showModal()
+ secret.value='';connectState.textContent='Chargement…';loginBtn.disabled=reloadQueue.disabled=true
+ try{await refreshDirect();drawAccounts();connectState.textContent=''}
+ catch(e){connectState.textContent=e.message}
+ finally{loginBtn.disabled=reloadQueue.disabled=false}
 }
+reloadQueue.onclick=accountsUI
 connections.onclose=()=>{secret.value=''}
-const labelAccount=a=>networks[a.platform]+' · '+(a.username||a.displayName||a.id)
-unlink.onclick=()=>{
- connected=[];apiKey='';limits.clear();pollSerial++;accountsUI();connectState.textContent='Clé effacée de cet onglet.'
+resume.onclick=()=>{connections.close();if(active)composer(active)}
+function googleLogin(client){
+ const state=crypto.randomUUID()
+ const params=new URLSearchParams({response_type:'code',client_id:client,redirect_uri:location.origin+'/google-return',
+  scope:'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
+  state,access_type:'offline',prompt:'consent select_account'})
+ const popup=window.open('https://accounts.google.com/o/oauth2/v2/auth?'+params,'_blank','popup,width=520,height=690')
+ return new Promise((resolve,reject)=>{
+  if(!popup)return reject(Error('Autorise la fenêtre Google.'))
+  function clear(){clearInterval(timer);window.removeEventListener('message',receive)}
+  function receive(e){
+   if(e.origin!==location.origin||e.source!==popup||e.data?.state!==state)return
+   clear();if(e.data.code)resolve(e.data.code);else reject(Error('Autorisation Google refusée.'))
+  }
+  window.addEventListener('message',receive)
+  const timer=setInterval(()=>{if(popup.closed||!connections.open){clear();reject(Error('Connexion Google annulée.'))}},800)
+ })
 }
 connectForm.onsubmit=async e=>{
  e.preventDefault()
- const key=secret.value.trim();secret.value=''
- if(!key)return
- loginBtn.disabled=true;connectState.textContent='Vérification des comptes…'
+ const platform=provider.value,target=accountTarget.value.trim()
+ const data={platform,secret:secret.value.trim(),target}
+ secret.value='';loginBtn.disabled=provider.disabled=true;connectState.textContent='Vérification en cours…'
  try{
-  const result=await socialAPI('accounts?limit=100&excludeHidden=true',{key})
+  if(platform==='youtube'){data.client=target;data.code=await googleLogin(target)}
   if(!connections.open)return
-  if(!Array.isArray(result.data))throw Error('Liste des comptes indisponible.')
-  connected=result.data.filter(a=>Object.hasOwn(networks,a.platform)&&a.id&&a.isActive&&!a.needsReconnection&&a.isEnabled!==false&&a.platformStatus!=='restricted'&&!a.parkedAt&&a.status!=='disconnected')
-  apiKey=key;limits.clear();accountsUI()
-  connectState.textContent=connected.length?'Comptes disponibles':'Aucun compte vidéo compatible actif. Relie tes comptes dans le tableau de bord Zernio puis réessaie.'
- }catch(err){connectState.textContent='Connexion impossible. '+err.message}
- finally{loginBtn.disabled=false}
+  await directCall('connect',data)
+  await refreshDirect();drawAccounts();accountTarget.value='';connectState.textContent='Compte connecté.'
+ }catch(err){connectState.textContent=err.message}
+ finally{loginBtn.disabled=provider.disabled=false}
 }
-resume.onclick=()=>{connections.close();if(active)composer(active)}
-function composer(a){
+async function composer(a){
  movie.pause()
+ if(!a.day){shareNote.textContent='Clip temporaire. Utilise le partage mobile pour ce montage.';return}
+ produce.disabled=true
+ try{await refreshDirect()}catch(e){shareNote.textContent=e.message;return}
+ finally{produce.disabled=false}
+ if(active!==a)return
  if(!connected.length){accountsUI();return}
- sendSource=a;pollSerial++;limits.clear();outcome.textContent='';verify.hidden=true;postForm.hidden=false
+ sendSource=a;pollId++;outcome.textContent='';verify.hidden=true;postForm.hidden=false
  postForm.reset();postCaption.value=copytext.value.trim()
- summary.replaceChildren();let img=thumbnail(a);img.className='mini';summary.append(img,node('span',a.title+' · '+fmt(a.length)))
+ summary.replaceChildren();let img=thumbnail(a);img.className='mini';summary.append(img,node('span',a.headline+' · '+fmt(a.length)))
  destinations.replaceChildren()
  for(const acct of connected){
   const label=node('label','');label.className='destination'
-  const box=node('input','');box.type='checkbox';box.value=acct.id
+  const box=node('input','');box.type='checkbox';box.value=acct.id;box.checked=connected.length===1
   box.onchange=configure
-  label.append(box,node('span',labelAccount(acct)));destinations.append(label)
+  label.append(box,node('span',accountName(acct)));destinations.append(label)
  }
  configure();publish.showModal()
 }
-const chosen=()=>Array.from(destinations.querySelectorAll(':checked'),x=>connected.find(a=>a.id===x.value))
-function optionField(text,id,choices,root=special){
- const label=node('label',text),select=node('select','')
- select.id=id;select.required=true
- for(const [key,name] of choices)select.add(new Option(name,key))
- label.append(select);root.append(label);return select
+const chosen=()=>connected.filter(a=>Array.from(destinations.querySelectorAll(':checked')).some(x=>x.value===a.id))
+function field(label,id,options){
+ const l=node('label',label),s=node('select','')
+ s.id=id;s.required=true;for(const [k,v] of options)s.add(new Option(v,k))
+ l.append(s);special.append(l)
 }
-function requiredField(text,id,pattern){
- const label=node('label',text),input=node('input','')
- input.id=id;input.required=true;input.pattern=pattern;label.append(input);special.append(label)
-}
-let configSeq=0
-async function configure(){
- const sequence=++configSeq
- special.replaceChildren();consent.checked=false;outcome.textContent=''
- const dest=chosen(),has=p=>dest.some(a=>a.platform===p)
+function configure(){
+ const has=p=>chosen().some(a=>a.platform===p)
+ special.replaceChildren();consent.checked=false
  if(has('youtube')){
-  optionField('Visibilité YouTube','ytVis',[['public','Publique'],['unlisted','Non répertoriée'],['private','Privée']])
-  optionField('Cette vidéo est-elle destinée aux enfants ?','kids',[['','Choisir'],['no','Non'],['yes','Oui']])
+  field('Visibilité YouTube','ytVis',[['private','Privée'],['public','Publique'],['unlisted','Non répertoriée']])
+  field('Vidéo destinée aux enfants ?','kids',[['','Choisir'],['no','Non'],['yes','Oui']])
  }
- if(has('reddit'))requiredField('Communauté Reddit, sans r/','subforum','[a-zA-Z0-9_]{2,21}')
- if(has('pinterest'))requiredField('Identifiant du tableau Pinterest','board','[0-9]+')
- if(sendSource.headline){
-  const full=caption(sendSource),short=caption(sendSource,undefined,true)
-  if(has('bluesky')&&postCaption.value===full)postCaption.value=short
-  if(!has('bluesky')&&postCaption.value===short)postCaption.value=full
- }
- if(has('bluesky')&&Array.from(postCaption.value).length>300){
-  special.append(node('p','Sur Bluesky, raccourcis la légende à 300 caractères en conservant les crédits.'))
- }
- if(has('tiktok')){
-  special.append(node('p','En publiant sur TikTok, tu acceptes ses conditions d’utilisation de la musique et dois signaler tout partenariat.'))
- }
+ if(has('reddit'))special.append(node('p','Reddit partage uniquement le titre et le lien de la page avec ses crédits.'))
+ if(has('tiktok'))special.append(node('p','TikTok reçoit un brouillon vidéo. Copie la légende avec les crédits et termine dans TikTok.'),node('button','Copier la légende',e=>{e.preventDefault();duplicate(postCaption,e.currentTarget)}))
+ const full=caption(sendSource),short=caption(sendSource,undefined,true)
+ if(has('bluesky')&&postCaption.value===full)postCaption.value=short
+ if(!has('bluesky')&&postCaption.value===short)postCaption.value=full
  syncConsent()
- for(const acct of dest.filter(a=>a.platform==='tiktok')){
-  const block=node('section','');block.append(node('p','Vérification de '+labelAccount(acct)+'…'));special.append(block)
-  try{
-   const info=await socialAPI('accounts/'+encodeURIComponent(acct.id)+'/publishing-limits?mediaType=video')
-   if(sequence!==configSeq)return
-   if(!info.canPostMore||!info.privacyLevels?.length||info.postingLimits?.maxVideoDurationSec<sendSource.length)throw Error('Ce compte TikTok ne permet pas cet envoi actuellement.')
-   block.replaceChildren()
-   const names={PUBLIC_TO_EVERYONE:'Tout le monde',SELF_ONLY:'Moi uniquement',MUTUAL_FOLLOW_FRIENDS:'Amis',FOLLOWER_OF_CREATOR:'Abonnés'}
-   const privacy=optionField('Visibilité TikTok · '+(info.creator?.nickname||acct.username),'privacy'+acct.id,[['','Choisis la visibilité'],...info.privacyLevels.map(p=>[p.value,names[p.value]||p.label])],block)
-   const ads=optionField('Contenu commercial','ad'+acct.id,[['none','Sans promotion'],['brand_organic','Ma marque'],['brand_content','Partenariat rémunéré']],block)
-   const interactions={}
-   for(const [key,param,text] of [['allow_comment','allowComment','Commentaires'],['allow_duet','allowDuet','Duo'],['allow_stitch','allowStitch','Collage']]){
-    const label=node('label','');label.className='agree'
-    const box=node('input','');box.type='checkbox';box.disabled=!info.postingLimits?.interactionSettings?.[key]?.enabled
-    label.append(box,node('span',text));block.append(label);interactions[param]=box
-   }
-   limits.set(acct.id,{privacy,ads,interactions,sequence})
-  }catch(err){block.textContent=err.message}
-  syncConsent()
- }
 }
 function syncConsent(){
  const dest=chosen(),later=$('when').value==='later'
  dateBox.hidden=!later;postDate.required=later
- send.textContent=(later?'Programmer':'Publier maintenant')+(dest.length?' · '+dest.length+' compte'+(dest.length>1?'s':''):'')
- audience.textContent=dest.length?'Comptes choisis · '+dest.map(labelAccount).join(', ')+'. Publication potentiellement publique selon les réglages de chaque réseau.':'Coche les comptes qui doivent recevoir ce clip.'
- send.disabled=busy||!consent.checked||!dest.length||dest.some(a=>a.platform==='tiktok'&&limits.get(a.id)?.sequence!==configSeq)
+ send.textContent=later?'Programmer les envois':'Envoyer maintenant'
+ audience.textContent=dest.length?'Destinations · '+dest.map(accountName).join(', ')+'. Envoi public selon les réglages.':'Sélectionne les comptes à utiliser.'
+ send.disabled=busy||!consent.checked||!dest.length
 }
 postForm.oninput=e=>{if(e.target!==consent)consent.checked=false;syncConsent()}
 postForm.onchange=syncConsent
-function destination(acct){
- const platform=acct.platform,options={},target={platform,accountId:acct.id}
- if(platform==='youtube')Object.assign(options,{title:(sendSource.headline||sendSource.title).slice(0,100),visibility:$('ytVis').value,madeForKids:$('kids').value==='yes'})
- if(platform==='facebook')Object.assign(options,{contentType:'reel',title:(sendSource.headline||sendSource.title)})
- if(platform==='pinterest')Object.assign(options,{title:(sendSource.headline||sendSource.title),boardId:$('board').value})
- if(platform==='reddit')Object.assign(options,{title:(sendSource.headline||sendSource.title),subreddit:$('subforum').value})
- if(platform==='tiktok'){
-  const {privacy,ads,interactions}=limits.get(acct.id)
-  if(ads.value==='brand_content'&&privacy.value==='SELF_ONLY')throw Error('Un partenariat TikTok ne peut pas être privé.')
-  Object.assign(options,{privacyLevel:privacy.value,expressConsentGiven:consent.checked,contentPreviewConfirmed:consent.checked})
-  if(ads.value!=='none')options.commercialContentType=ads.value
-  for(const [name,input] of Object.entries(interactions))options[name]=input.checked&&!input.disabled
- }
- if(Object.keys(options).length)target.platformOptions=options
- return target
-}
 publish.oncancel=e=>{if(busy)e.preventDefault()}
-publish.onclose=()=>{pollSerial++;configSeq++}
-function showReport(post){
- if(['published','scheduled'].includes(post.status))mark(sendSource,true)
- const states={published:'Publié',partial:'Publication partielle',failed:'Échec',cancelled:'Annulé',scheduled:'Programmé',pending:'En attente',processing:'En cours',uploading:'Traitement vidéo',draft:'Brouillon'}
- outcome.textContent=states[post.status]||'Demande reçue, confirmation en attente.'
- for(const leg of post.platforms||[]){
-  const p=node('p',(networks[leg.platform]||leg.platform)+' · '+(states[leg.status]||'Statut à vérifier'))
-  if(leg.status==='published'&&/^https:\/\//.test(leg.platformPostUrl||'')){
-   const link=node('a',' Voir ↗');link.href=leg.platformPostUrl;link.target='_blank';link.rel='noopener noreferrer';p.append(link)
-  }
-  outcome.append(p)
- }
- for(const warning of post.warnings||[])outcome.append(node('p',warning))
- const link=node('a','Vérifier sur Zernio ↗');link.href='https://zernio.com/dashboard';link.target='_blank';link.rel='noopener';outcome.append(link)
-}
-function follow(post){
- const seq=++pollSerial
- showReport(post)
- if(!post.id)return
- const refreshPost=async attempts=>{
-  if(seq!==pollSerial)return
-  verify.disabled=true
-  try{
-   const current=await socialAPI('posts/'+encodeURIComponent(post.id))
-   if(seq!==pollSerial)return
-   showReport(current)
-   if(attempts>0&&['pending','processing','uploading'].includes(current.status))setTimeout(()=>refreshPost(attempts-1),5000)
-  }catch{if(seq===pollSerial)outcome.append(node('p','Statut non confirmé. Consulte Zernio avant de renvoyer.'))}
-  finally{verify.disabled=false}
- }
- verify.hidden=false;verify.onclick=()=>refreshPost(0)
- if(!['scheduled','published','failed'].includes(post.status))setTimeout(()=>refreshPost(10),3500)
+publish.onclose=()=>{pollId++}
+async function track(ids,scheduled,serial,tries=0){
+ if(serial!==pollId)return
+ try{
+  await refreshDirect()
+  if(serial!==pollId)return
+  const rows=timeline.filter(j=>ids.includes(j.id))
+  outcome.replaceChildren(...rows.map(j=>jobCard(j,false)))
+  if(!rows.length)outcome.textContent='Actualise le planning pour vérifier le statut.'
+  if(rows.length===ids.length&&rows.every(j=>j.status==='published'||(j.status==='scheduled'&&scheduled&&connected.find(a=>a.id===j.account)?.platform!=='tiktok')))mark(sendSource,true)
+  if(!scheduled&&tries<16&&rows.some(j=>['sending','scheduled'].includes(j.status)))setTimeout(()=>track(ids,false,serial,tries+1),4000)
+ }catch{outcome.textContent='Vérifie le planning avant de renvoyer.'}
 }
 postForm.onsubmit=async e=>{
  e.preventDefault()
  if(busy||send.disabled||!consent.checked||!postForm.reportValidity())return
+ const later=$('when').value==='later',due=later?new Date(postDate.value).getTime():null
+ if(later&&(!due||due<Date.now()+60000)){outcome.textContent='Choisis une heure dans au moins une minute.';return}
+ const payload={clip:sendSource.id,caption:postCaption.value.trim(),accounts:chosen().map(a=>a.id),consent:true,due}
+ if($('ytVis'))Object.assign(payload,{visibility:$('ytVis').value,kids:$('kids').value==='yes'})
+ const sig=JSON.stringify(payload)
+ if(sig!==previous){postKey=crypto.randomUUID();previous=sig}
+ busy=closePost.disabled=true;syncConsent();outcome.textContent='Enregistrement sécurisé…';postForm.hidden=true
  try{
-  const content=postCaption.value.trim()
-  if(!content.includes(sendSource.source)||!content.includes(sendSource.author)||!content.includes('creativecommons.org'))throw Error('Conserve le nom de l’auteur, le lien source et la licence dans la légende.')
-  const platforms=chosen().map(destination)
-  if(!platforms.length)return
-  if(platforms.some(t=>t.platform==='bluesky')&&Array.from(content).length>300)throw Error('Limite Bluesky de 300 caractères dépassée.')
-  if(platforms.some(t=>t.platform==='threads')&&Array.from(content).length>500)throw Error('Limite Threads de 500 caractères dépassée.')
-  const payload={content,platforms,mediaItems:[{type:'video',url:location.origin+'/media/'+sendSource.id+'.mp4'}]}
-  if($('when').value==='later'){
-   const date=new Date(postDate.value)
-   if(!Number.isFinite(date.getTime())||date.getTime()<Date.now()+120000)throw Error('Sélectionne une date dans au moins deux minutes.')
-   payload.scheduledFor=date.toISOString()
-  }else payload.publishNow=true
-  const body=JSON.stringify(payload)
-  if(body!==lastPayload){postingKey=crypto.randomUUID();lastPayload=body}
-  busy=true;closePost.disabled=true;syncConsent();postForm.hidden=true;outcome.textContent='Envoi à Zernio…'
-  const post=await socialAPI('posts',{body,id:postingKey})
-  follow(post)
- }catch(err){
-  postForm.hidden=false;consent.checked=false
-  outcome.textContent=busy?'Publication non confirmée. '+err.message+' Vérifie Zernio avant de réessayer.':err.message
- }finally{busy=false;closePost.disabled=false;syncConsent()}
+  const {ids}=await directCall('enqueue',{...payload,key:postKey})
+  const serial=++pollId
+  verify.hidden=false;verify.onclick=()=>track(ids,later,serial,16)
+  await track(ids,later,serial)
+ }catch(err){postForm.hidden=false;consent.checked=false;outcome.textContent=err.message+' Vérifie le planning avant de réessayer.'}
+ finally{busy=closePost.disabled=false;syncConsent()}
 }
-
 const scheduleList=()=>items.filter(a=>a.day&&a.status==='ready').sort((a,b)=>a.day-b.day)
 const completed=new Set(local('klipeDone')),measurements=new Map(local('klipeStats'))
 function storePlan(key,values){
