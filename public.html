@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title><meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ canonical }}"><link rel="alternate" type="application/rss+xml" href="/flux.xml" title="Klipe en vidéo">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}"><meta property="og:image" content="{{ cover }}">
+<meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Klipe">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{{ 'video.other' if video else 'website' }}">
+{% if video %}<meta property="og:video" content="{{ origin+video.media }}"><meta property="og:video:type" content="video/mp4">{% endif %}
+<script type="application/ld+json">{{ schema|tojson }}</script>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,1150px);background:#0d0d12;color:#f8f8fb;font:16px/1.5 system-ui,sans-serif;--lime:#c5fc78}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--lime)}header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #2c2b36}.logo{font-size:28px;letter-spacing:-1.6px;font-weight:800}.logo b{display:inline-grid;place-content:center;background:var(--lime);color:#101014;border-radius:11px;width:36px;height:36px;font-size:26px;margin-right:8px}
+button,.next,nav a{font:600 14px system-ui;border:1px solid #383741;border-radius:12px;background:#1a1921;color:white;padding:11px 15px;cursor:pointer}
+button:hover,nav a:hover{border-color:var(--lime)}button[aria-pressed=true],.next,.next:hover{background:var(--lime);color:#12141d}
+.intro{padding:42px 0 16px}.intro h1{font-size:clamp(34px,5.3vw,68px);margin:0 0 24px}h1,h2{letter-spacing:-.045em;line-height:1.04}h1{font-size:clamp(32px,3.8vw,54px);margin:15px 0}h2{font-size:clamp(22px,3vw,31px);margin:0}span,small,p a{color:var(--lime)}
+small{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:12px}p,footer,summary{color:#bbb9c9}summary{cursor:pointer}details{margin-top:16px}section{margin:35px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}.card{font-weight:650;font-size:15px;line-height:1.3}.card img{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid #373441;object-fit:cover}.card:hover img{border-color:var(--lime)}.card small{display:block;margin:11px 0 5px}
+.watch{display:grid;grid-template-columns: min(41%,40vh) 1fr;gap:6%;max-width:980px;margin:32px auto;align-items:center}video{display:block;width:100%;border-radius:18px;aspect-ratio:9/16;background:black}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 12px}.source,footer{font-size:14px}.source{margin-top:23px}
+footer{padding:24px 0 50px;border-top:1px solid #2d2c37}footer details{margin:0;max-width:100%;overflow-wrap:anywhere}#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:14px;color:#0c0c10;padding:14px;background:var(--lime);width:max-content;max-width:90%;font-size:14px}
+@media(max-width:780px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.watch{display:block;margin-top:16px}video{width:min(100%,29dvh);margin:0 auto 18px}.intro{padding-top:28px}nav{justify-content:start;gap:8px}nav a{font-size:12px;padding:9px}section{margin:24px 0 42px}.row button{padding:8px 11px}.actions{margin-top:15px}header{padding:12px 0}}
+@media(max-width:550px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.card{font-size:14px}.row{gap:9px}.logo{font-size:24px}.row h2{font-size:21px}}
+</style></head>
+<body>
+<header><a href="/videos" class="logo"><b>K</b>Klipe</a><button id="share">Partager</button></header>
+<main>
+{% if video %}
+{% set after=groups[video.series][0] %}
+<article class="watch">
+<video controls playsinline preload="metadata" poster="{{ video.poster }}" src="{{ video.media }}" aria-label="{{ video.headline }}"></video>
+<div>
+<small>{{ video.series }} · Épisode {{ video.episode }} · {{ video.duration }}</small>
+<h1>{{ video.headline }}</h1>
+<div class="actions"><button data-series="{{ video.series }}">+ Suivre la série</button>
+<a class="next" href="{{ after.url }}">{{ 'Revoir le début' if after.episode==1 else 'Épisode suivant' }} →</a></div>
+<p>{{ video.post }}</p>
+<p class="source">Extrait adapté de <a href="{{ video.source }}">{{ video.name }}</a> par {{ video.author }}. Recadrage, montage et sous-titres sous <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>
+<details><summary>Lire la transcription automatique</summary><p>{{ video.transcript }}</p></details>
+</div></article>
+{% else %}
+<div class="intro"><h1>Une minute pour <span>comprendre.</span></h1>
+<nav>{% for name, entries in groups.items() %}<a href="#{{ entries[0].slug }}">{{ name }}</a>{% endfor %}</nav></div>
+{% endif %}
+<div id="series">
+{% for name, entries in groups.items() %}
+<section id="{{ entries[0].slug }}" data-name="{{ name }}"><div class="row"><h2>{{ name }}</h2>
+{% if video %}<a href="/videos">Toutes les séries →</a>{% else %}<button data-series="{{ name }}">+ Suivre</button>{% endif %}</div>
+<div class="cards">{% for a in entries %}<a href="{{ a.url }}" class="card">
+<img src="{{ a.poster }}" alt="" width="720" style="height:auto" loading="{{ 'eager' if a.day <= 4 else 'lazy' }}">
+<small>Ép. {{ a.episode }} · {{ a.duration }}</small>{{ a.headline }}</a>{% endfor %}</div>
+</section>
+{% endfor %}
+</div></main>
+<footer><a href="/videos">Klipe · Toutes les vidéos</a><details><summary>S’abonner par RSS</summary><p>Ajoute ce lien à ton lecteur RSS pour recevoir les nouveaux épisodes du catalogue.</p><a href="/flux.xml">{{ origin }}/flux.xml</a></details></footer>
+<div role="status" id="notice" hidden></div>
+<script>
+const note=document.querySelector('#notice'),root=document.querySelector('#series')
+document.querySelector('video')?.addEventListener('ended',()=>{
+ const actions=document.querySelector('.actions')
+ if(actions.getBoundingClientRect().bottom>innerHeight)actions.scrollIntoView({block:'center'})
+})
+let timer,following=[]
+function say(msg){clearTimeout(timer);note.hidden=false;note.textContent=msg;timer=setTimeout(()=>note.hidden=true,4200)}
+try{following=JSON.parse(localStorage.klipeSeries||'[]')}catch{}
+if(!Array.isArray(following))following=[]
+for(const section of [...root.children].reverse())if(following.includes(section.dataset.name))root.prepend(section)
+for(const button of document.querySelectorAll('[data-series]')){
+ const name=button.dataset.series,label=button.textContent
+ function refresh(){
+  const yes=following.includes(name)
+  button.textContent=yes?'✓ Suivie':label;button.setAttribute('aria-pressed',yes)
+  button.setAttribute('aria-label',(yes?'Ne plus suivre ':'Suivre ')+name)
+ }
+ refresh()
+ button.onclick=()=>{
+  const add=!following.includes(name),next=add?[...following,name]:following.filter(x=>x!==name)
+  try{localStorage.klipeSeries=JSON.stringify(next)}catch{return say('Stockage local indisponible. Utilise le flux RSS en bas de page.')}
+  following=next;refresh()
+  say(add?'Cette série apparaîtra en priorité sur cet appareil.':'Série retirée de ton suivi.')
+ }
+}
+document.querySelector('#share').onclick=async()=>{
+ const url=location.href.split('#')[0]
+ try{if(navigator.share)return await navigator.share({title:document.title,url})
+ await navigator.clipboard.writeText(url);say('Lien copié')}
+ catch(e){if(e.name!=='AbortError')prompt('Copie ce lien',url)}
+}
+</script></body></html>

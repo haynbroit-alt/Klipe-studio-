@@ -1,3 +1,4 @@
+from audience import install, editorial
 import time,threading,logging,json,datetime,zipfile,tempfile
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -7,6 +8,7 @@ from engine import render,discover,srt
 app=Flask(__name__,static_folder=None)
 app.config['MAX_CONTENT_LENGTH']=1024
 library={a['id']:a for a in json.loads(Path('catalog.json').read_text())}
+install(app,library)
 pool=ThreadPoolExecutor(max_workers=1)
 mutex=threading.RLock()
 pending={}
@@ -63,7 +65,7 @@ def health():return {'ok':True,'sources':len(library),'ready':sum(status(k)=='re
 def catalog():
  wake()
  with mutex:
-  return {'items':[{**{k:v for k,v in a.items() if k not in ('video','audio','cues')},'text':' '.join(c[2] for c in a['cues']),'status':status(uid),'cover':cover(uid).exists(),'credits':credits(a)} for uid,a in library.items()]}
+  return {'items':[{**{k:v for k,v in a.items() if k not in ('video','audio','cues')},**editorial.get(uid,{}),'text':' '.join(c[2] for c in a['cues']),'status':status(uid),'cover':cover(uid).exists(),'credits':credits(a)} for uid,a in library.items()]}
 @app.route('/api/clip/<uid>',methods=['GET','POST'])
 def clip(uid):
  if uid not in library:abort(404)

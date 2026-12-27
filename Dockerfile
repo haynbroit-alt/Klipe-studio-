@@ -4,6 +4,6 @@ RUN pip install --no-cache-dir Flask==3.1.3 gunicorn==23.0.0
 WORKDIR /app
 COPY clips ./clips
 COPY covers ./covers
-COPY engine.py server.py catalog.json index.html ./
+COPY engine.py server.py catalog.json index.html audience.py editorial.json public.html ./
 USER 10001
 CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-10000} -w 1 --threads 4 --timeout 90 server:app"]

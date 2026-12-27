@@ -1,0 +1,262 @@
+{
+  "a43785d0-11ce-4a60-9536-6bf7aaf9044f": {
+    "slug": "algorithme-tiktok",
+    "headline": "Algorithme TikTok, pourquoi tes abonnements passent après tes envies",
+    "tags": [
+      "TikTok",
+      "Algorithme",
+      "PourToi"
+    ],
+    "series": "Nos écrans et nous",
+    "cta": "Abonne-toi pour décoder tes réseaux.",
+    "episode": 1,
+    "day": 1
+  },
+  "31cf94b5-7bc9-423b-aeaf-51b6e9009eee": {
+    "slug": "notifications-rouges",
+    "headline": "Pourquoi les notifications de ton téléphone sont-elles rouges ?",
+    "tags": [
+      "Notifications",
+      "Design",
+      "Attention"
+    ],
+    "series": "Nos écrans et nous",
+    "cta": "Abonne-toi pour décoder tes réseaux.",
+    "episode": 2,
+    "day": 5
+  },
+  "31cf94b5-7bc9-423b-aeaf-51b6e9009eee-2": {
+    "slug": "demander-des-likes",
+    "headline": "Pourquoi tout le monde te demande de liker ?",
+    "tags": [
+      "ReseauxSociaux",
+      "Likes",
+      "CultureWeb"
+    ],
+    "series": "Nos écrans et nous",
+    "cta": "Abonne-toi pour décoder tes réseaux.",
+    "episode": 3,
+    "day": 9
+  },
+  "3cad3b85-84b6-4689-ba03-5efd23bb274e-3": {
+    "slug": "smartphone-fascination",
+    "headline": "Pourquoi ton smartphone te fascine autant",
+    "tags": [
+      "Smartphone",
+      "Psychologie",
+      "Numerique"
+    ],
+    "series": "Nos écrans et nous",
+    "cta": "Abonne-toi pour décoder tes réseaux.",
+    "episode": 4,
+    "day": 13
+  },
+  "7cb3da72-5673-4d31-98b4-4b0e853ee818": {
+    "slug": "fausses-informations",
+    "headline": "Peut-on freiner les fausses informations à la source ?",
+    "tags": [
+      "Desinformation",
+      "Medias",
+      "Algorithmes"
+    ],
+    "series": "Nos écrans et nous",
+    "cta": "Abonne-toi pour décoder tes réseaux.",
+    "episode": 5,
+    "day": 17
+  },
+  "2c7b946b-90be-4744-b923-0710490a668a": {
+    "slug": "generosite-egoisme",
+    "headline": "Peut-on être généreux par égoïsme ?",
+    "tags": [
+      "Psychologie",
+      "Philosophie",
+      "Altruisme"
+    ],
+    "series": "Nos choix au quotidien",
+    "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
+    "episode": 1,
+    "day": 2
+  },
+  "98263f52-29aa-4914-819c-e49c6ac14b67": {
+    "slug": "dilemme-du-prisonnier",
+    "headline": "Dilemme du prisonnier, pourquoi coopérer entre rivaux ?",
+    "tags": [
+      "Strategie",
+      "TheorieDesJeux",
+      "Cooperation"
+    ],
+    "series": "Nos choix au quotidien",
+    "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
+    "episode": 2,
+    "day": 6
+  },
+  "75e2806c-73ca-419b-8f57-3cdc8dd96f12": {
+    "slug": "train-avion-prix",
+    "headline": "Pourquoi le train coûte parfois plus cher que l’avion",
+    "tags": [
+      "PouvoirDAchat",
+      "Train",
+      "Climat"
+    ],
+    "series": "Nos choix au quotidien",
+    "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
+    "episode": 3,
+    "day": 10
+  },
+  "3cad3b85-84b6-4689-ba03-5efd23bb274e": {
+    "slug": "tout-numeriser",
+    "headline": "Faut-il vraiment tout numériser ?",
+    "tags": [
+      "Numerique",
+      "Societe",
+      "SobrieteNumerique"
+    ],
+    "series": "Nos choix au quotidien",
+    "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
+    "episode": 4,
+    "day": 14
+  },
+  "1536abde-5db9-4315-86d7-96bba8e7f8a9": {
+    "slug": "formulaires-etat",
+    "headline": "Pourquoi les formulaires de l’État ressemblent à des Lego",
+    "tags": [
+      "ServicesPublics",
+      "Accessibilite",
+      "Design"
+    ],
+    "series": "Nos choix au quotidien",
+    "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
+    "episode": 5,
+    "day": 18
+  },
+  "3fe83938-fda8-4add-9812-fc6c80a9868d": {
+    "slug": "jeu-video-graphismes",
+    "headline": "Jeux vidéo, moins de pixels pour plus de créativité ?",
+    "tags": [
+      "JeuxVideo",
+      "Graphismes",
+      "JeuxIndependants"
+    ],
+    "series": "Coulisses de la tech",
+    "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
+    "episode": 1,
+    "day": 3
+  },
+  "3fe83938-fda8-4add-9812-fc6c80a9868d-2": {
+    "slug": "cout-du-realisme-jeux-video",
+    "headline": "Le coût caché du réalisme dans les jeux vidéo",
+    "tags": [
+      "JeuxVideo",
+      "Gaming",
+      "Studios"
+    ],
+    "series": "Coulisses de la tech",
+    "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
+    "episode": 2,
+    "day": 7
+  },
+  "c670c207-ff0f-48e0-9cab-b2dfb8dec7eb": {
+    "slug": "alternatives-figma",
+    "headline": "Quelles alternatives libres à Figma pour les designers ?",
+    "tags": [
+      "Figma",
+      "Penpot",
+      "LogicielLibre"
+    ],
+    "series": "Coulisses de la tech",
+    "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
+    "episode": 3,
+    "day": 11
+  },
+  "86ad90c4-8edb-4c0f-ac58-168d8fe7190f": {
+    "slug": "creation-wallabag",
+    "headline": "Wallabag, comment une appli maison a trouvé son public",
+    "tags": [
+      "Entrepreneuriat",
+      "Wallabag",
+      "LogicielLibre"
+    ],
+    "series": "Coulisses de la tech",
+    "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
+    "episode": 4,
+    "day": 15
+  },
+  "5bae4700-e60e-47d1-a767-7cdd715234d3": {
+    "slug": "assistant-ia-vocal",
+    "headline": "Assistant IA de poche, que perd-on sans clavier ?",
+    "tags": [
+      "IntelligenceArtificielle",
+      "AssistantVocal",
+      "Design"
+    ],
+    "series": "Coulisses de la tech",
+    "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
+    "episode": 5,
+    "day": 19
+  },
+  "e1b6b254-4895-4db0-a0e4-9457e0b7aa32": {
+    "slug": "titanic-reedition",
+    "headline": "Titanic, pourquoi réécrire une partie de son histoire ?",
+    "tags": [
+      "Titanic",
+      "Histoire",
+      "Livres"
+    ],
+    "series": "Histoires inattendues",
+    "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
+    "episode": 1,
+    "day": 4
+  },
+  "027f195e-52cf-4a0a-a6be-8a179aacc574": {
+    "slug": "luxe-francais",
+    "headline": "Comment le luxe français a conquis le monde au XIXᵉ siècle",
+    "tags": [
+      "Histoire",
+      "LuxeFrance",
+      "Economie"
+    ],
+    "series": "Histoires inattendues",
+    "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
+    "episode": 2,
+    "day": 8
+  },
+  "0692e303-09eb-49d1-a992-8cb0699e93bb": {
+    "slug": "compression-gif-1995",
+    "headline": "Comment réduire la taille d’un GIF en 1995 ?",
+    "tags": [
+      "GIF",
+      "HistoireDuWeb",
+      "RetroTech"
+    ],
+    "series": "Histoires inattendues",
+    "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
+    "episode": 3,
+    "day": 12
+  },
+  "31cf94b5-7bc9-423b-aeaf-51b6e9009eee-3": {
+    "slug": "fil-actualite-papier",
+    "headline": "Avant les réseaux sociaux, un fil d’actualité sur papier ?",
+    "tags": [
+      "HistoireDuWeb",
+      "SiliconValley",
+      "ReseauxSociaux"
+    ],
+    "series": "Histoires inattendues",
+    "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
+    "episode": 4,
+    "day": 16
+  },
+  "0b150e32-ae18-4a6a-a0f3-b9720bb97648": {
+    "slug": "souris-ecran-tactile",
+    "headline": "Un écran tactile sur une souris, utile ou gadget ?",
+    "tags": [
+      "Gadgets",
+      "Technologie",
+      "Insolite"
+    ],
+    "series": "Histoires inattendues",
+    "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
+    "episode": 5,
+    "day": 20
+  }
+}

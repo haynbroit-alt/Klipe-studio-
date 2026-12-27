@@ -37,3 +37,25 @@ class Studio(unittest.TestCase):
      self.assertIn(a['source'],z.read('Sources.txt').decode())
   self.assertEqual(self.app.get('/pack?id=unknown').status_code,400)
   self.assertEqual(self.app.post('/api/clip/'+self.items[0]['id']).status_code,403)
+ def test_discovery(self):
+  from xml.etree import ElementTree as ET
+  import re
+  gallery=self.app.get('/videos').get_data(as_text=True)
+  sitemap=ET.fromstring(self.app.get('/sitemap.xml').data)
+  rss=ET.fromstring(self.app.get('/flux.xml').data)
+  self.assertEqual(len(rss.findall('channel/item')),20)
+  self.assertEqual(len(sitemap.findall('.//{*}video')),20)
+  self.assertIn(b'/sitemap.xml',self.app.get('/robots.txt').data)
+  self.assertEqual(sorted(a['day'] for a in self.items),list(range(1,21)))
+  self.assertEqual(self.app.get('/videos/missing').status_code,404)
+  for a in self.items:
+   path='/videos/'+a['slug']
+   self.assertIn('href="'+path+'"',gallery)
+   page=self.app.get(path).get_data(as_text=True)
+   schema=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',page).group(1))
+   self.assertEqual(schema['@type'],'VideoObject')
+   self.assertEqual(schema['transcript'],a['text'])
+   self.assertTrue(schema['contentUrl'].endswith('/media/'+a['id']+'.mp4'))
+   self.assertIn(a['source'],page)
+   self.assertIn('Abonne-toi',a['cta'])
+   self.assertEqual(len(a['tags']),3)

@@ -57,3 +57,8 @@ Les vidéos et couvertures sont des adaptations verticales d'émissions parlées
 - [💡 Vers un Numérique Démocratique : La Solution à la désinformation climatique ? (ft. @lereveilleur)](https://skeptikon.fr/videos/watch/7cb3da72-5673-4d31-98b4-4b0e853ee818) — ApresLabiere · 203.37 à 273.00 s · Les fausses infos se combattent-elles à la source ?
 
 - [Une époque de transformations économiques - De 1848 à 1870, épisode 7](https://skeptikon.fr/videos/watch/027f195e-52cf-4a0a-a6be-8a179aacc574) — Histony · 1811.72 à 1885.49 s · Comment le luxe français a conquis le monde
+
+## Audience et référencement
+Le plan accessible à /#audience alterne quatre séries sur vingt jours. Le studio propose le premier clip non coché. Une confirmation de publication ou programmation par Zernio coche le clip. Vérifier les envois programmés et décocher manuellement si nécessaire. Les relevés à 48 h sont saisis dans le navigateur par clip et par plateforme. Le taux de chaque série correspond au total d’abonnés attribués divisé par le total des vues renseignées, multiplié par mille. Une comparaison reste indicative.
+
+La galerie /videos et ses pages sont rendues côté serveur. Les épisodes durables sont déclarés dans editorial.json. Les montages temporaires sont exclus du plan, de la galerie, du flux /flux.xml et de /sitemap.xml. Le suivi local donne la priorité aux séries au prochain affichage. Le flux RSS permet de suivre le catalogue dans un lecteur externe. Pour changer de domaine, ajuster ORIGIN dans audience.py et le lien canonique dans index.html. Le référencement effectif dépend des moteurs de recherche.
