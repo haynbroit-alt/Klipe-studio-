@@ -1,1 +1,1167 @@
-[{"id": "31cf94b5-7bc9-423b-aeaf-51b6e9009eee", "title": "Qui a inventé le bouton « J’aime » ?", "topic": "Design", "name": "Concevoir, ce n'est pas coder – L'Edito de Karl", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/31cf94b5-7bc9-423b-aeaf-51b6e9009eee", "duration": 552, "start": 20.72, "length": 63.08, "image": "https://pt-storage.designersethiques.org/thumbnails/eb0108bd-f466-4e1d-be65-795182dab6a7.png", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/f253ddbf-83ce-4e69-90e5-33f0e64ea657-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/8f111531-397f-48cd-94a4-1e2ca78235fa-0-fragmented.mp4", "cues": [[0.06, 4.16, "Alors avant de répondre à cette question, je te propose de rembobiner un tout petit"], [4.16, 7.68, "peu en arrière dans ce que tu viens de dire, parce qu'à l'instant tu as demandé à"], [7.68, 12.52, "nos nouveaux auditeurs de liker, de commenter, de s'abonner, de partager."], [12.98, 16.36, "C'est une formule qu'on entend partout sur Internet, au point que c'est un peu devenu"], [16.36, 22.28, "le salade tomate-oignon des émissions web, trois gestes qui n'existaient pas il y a encore"], [22.28, 26.38, "20 ans et qui en fait, entre temps, sont devenus des normes parce qu'en fait, il y a des gens"], [26.38, 30.9, "quelque part qui les ont inventés, qui les ont dessinés, qui les ont testés pour qu'on"], [30.9, 32.24, "les fasse exactement comme ça."], [33.06, 34.54, "Eh bien c'est ça, la conception numérique."], [34.54, 39.02, "D'habitude, quand on parle de numérique, notamment dans les médias, on parle d'algorithme,"], [39.16, 43.0, "on parle de cloud, on parle de datacenter, bref, on parle de la technique et souvent"], [43.0, 44.84, "de son côté un peu mystérieux."], [46.06, 50.56, "Nous, on va parler de ce qui se passe entre nous, donc les humains, et justement cette"], [50.56, 55.08, "technique, cette machine, c'est-à-dire les écrans, les boutons, les interfaces, et puis"], [55.08, 59.48, "surtout des choix qu'il y a derrière ces écrans, parce qu'en fait, rien de ce qui"], [59.48, 63.08, "ne s'affiche sur nos téléphones ou nos ordinateurs n'est là par hasard."]]}, {"id": "5bae4700-e60e-47d1-a767-7cdd715234d3", "title": "Les IA de poche vont-elles effacer les boutons ?", "topic": "Intelligence artificielle", "name": "Les IA deviennent aussi mignonnes qu'un tamagotchi – L'actu du mois", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/5bae4700-e60e-47d1-a767-7cdd715234d3", "duration": 427, "start": 65.02, "length": 68.48, "image": "https://pt-storage.designersethiques.org/thumbnails/4baa2f7e-5008-4054-8cf7-70f768531212.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/5bae4700-e60e-47d1-a767-7cdd715234d3/893ba04f-c7dc-4a41-9c23-43d9e41a4220-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/5bae4700-e60e-47d1-a767-7cdd715234d3/c5e64848-fa9a-475a-9729-c0b56d915475-0-fragmented.mp4", "cues": [[0.06, 7.56, "Moi, s'il y a un point qui m'a marqué en particulier, c'est quand même le fait que l'interface s'épure à l'extrême avec cet outil-là."], [7.7, 13.88, "Alors, on n'en est pas encore au stade qu'a été proposé par une autre entreprise ces derniers mois, qui était Friends."], [14.22, 18.5, "On a vu des pubs partout dans le métro, avec le collier, où là, il n'y avait carrément plus d'écran."], [18.6, 21.72, "Là, il semble y avoir un écran, mais ça se résume à l'écran."], [22.16, 25.66, "C'est tout petit et donc il n'y a pas de bouton, il n'y a pas de clavier."], [26.0, 30.48, "Il n'y a rien du tout qui permet d'avoir une interaction autre que vocale, a priori."], [31.08, 33.0, "Et ça, c'est quand même assez caractéristique."], [33.14, 37.92, "Alors, d'une certaine manière, ça va exactement à l'opposé de ce que décrivait Thomas dans le monde du jeu vidéo,"], [38.06, 39.92, "où on va avoir tendance à mettre toujours plus de réalisme."], [39.92, 46.24, "En fait, dans les interfaces, dans les IHM, on va avoir à l'inverse tendance à simplifier de plus en plus,"], [46.34, 48.26, "à enlever les claviers, les souris."], [48.46, 53.44, "Moi, je me souviens, à une époque, on avait des pédaliers pour quand on faisait de la dictée vocale sur les ordinateurs."], [53.54, 57.24, "Alors oui, ça date un peu, je vous vois rigoler, mais ça existait."], [57.4, 60.14, "Et donc, en fait, comme dans les voitures, on utilisait tout normalement."], [60.94, 68.48, "Non, mais en tout cas, ce que ça montre, c'est qu'en fait, on simplifie de plus en plus les interfaces et les interactions qu'on va avoir."]]}, {"id": "c670c207-ff0f-48e0-9cab-b2dfb8dec7eb", "title": "Un numérique plus démocratique ?", "topic": "Logiciels libres", "name": "UX, logiciels libres et démocratie : Pour un numérique populaire [Communauté Design & Libre]", "author": "Vidéos de l'association Designers Ethiques", "source": "https://peertube.designersethiques.org/videos/watch/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb", "duration": 3669, "start": 2153.94, "length": 73.0, "image": "https://pt-storage.designersethiques.org/thumbnails/7fa4187f-4730-4c54-ba56-5db01511cd22.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb/703380e9-90de-47e8-89cc-1feabc140d20-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb/d85e898e-256e-47d5-9151-6f101fd0945b-0-fragmented.mp4", "cues": [[0, 4.02, "Il y a Joanna qui demande, peut-être plus en lien avec la question de plus de libres"], [4.02, 11.02, "dans le design, est-ce que vous avez une stack d'outils libres à recommander ?"], [11.88, 20.14, "Il y a Penpot qui se développe petit à petit. En tout cas, si tu parles plutôt des outils de conception"], [20.76, 27.02, "du UX UI, qui est assez différent de Figma. Mais en tout cas, c'est cool d'avoir le choix entre"], [27.02, 33.28, "les deux et de pouvoir tester. Après, en termes d'outils libres, ça va être plus des outils"], [33.28, 39.64, "autour du métier principal, qui s'exerce quand même beaucoup sur Figma, d'un côté. Mais ça peut être,"], [40.32, 46.72, "j'utilise Locast, qui est un outil de retranscription textuelle, qui est hébergé par Framasoft."], [47.4, 51.24, "Et du coup, pendant des interviews, je peux brancher Locast pour avoir derrière une"], [51.24, 55.5, "retranscription texte. Et les données sont envoyées que dans les serveurs de Framasoft,"], [55.58, 58.8, "et traitées que dans les serveurs de Framasoft. Donc, il y a aussi des petits outils comme ça,"], [59.18, 65.18, "en hébergeant Nextcloud aussi dans ma boîte. Donc voilà, les outils qui entourent la"], [65.18, 73.0, "démarche de design. Il y a plein de choses. Toi, Clémence, frère, rien d'autre ?"]]}, {"id": "3fe83938-fda8-4add-9812-fc6c80a9868d", "title": "Pourquoi la 3D des années 90 revient-elle ?", "topic": "Jeux vidéo", "name": "Pourquoi la 3D des années 90 revient dans le jeu vidéo – La Chronique Anti Système", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/3fe83938-fda8-4add-9812-fc6c80a9868d", "duration": 483, "start": 90.74, "length": 66.46, "image": "https://pt-storage.designersethiques.org/thumbnails/06dd1f85-ad5a-4aff-b978-12b10eeb1e63.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/9b231615-6446-4ad4-86a2-18bc8a489064-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/1d97371a-c98b-4691-8e0f-a9c09447a521-0-fragmented.mp4", "cues": [[0, 4.1, "On pourrait croire que cette tendance joue sur ta corde nostalgique, mais ça va beaucoup plus loin, non ?"], [4.1, 6.28, "Oui, effectivement, merci pour cette super relance."], [7.72, 10.62, "Parce qu'aujourd'hui, le modèle dominant, c'est quoi ?"], [10.62, 14.94, "C'est des gros studios qui produisent des jeux avec un réalisme très poussé,"], [15.44, 18.5, "des open world toujours plus grands avec des millions de petits détails"], [18.5, 20.08, "et une flopée de quêtes annexes."], [20.54, 25.04, "Mais c'est aussi, on l'a vu ces dernières années, des conditions de production violentes"], [25.04, 27.48, "pour les travailleurs et travailleuses du numérique"], [27.48, 30.2, "qui subissent des pressions énormes pour finir les jeux à temps."], [31.14, 35.44, "Et c'est aussi beaucoup de sous-traitance à des petites mains dans d'autres pays"], [35.44, 38.36, "pour poser dans des décors des milliers de petits objets"], [38.36, 41.1, "que le joueur ou la joueuse ne verra qu'un instant."], [42.0, 43.98, "Et ces jeux nous en mettent plein la vue,"], [44.94, 46.74, "et en vrai on aime ça, enfin moi j'aime bien,"], [47.2, 52.16, "mais aussi ils perdent trop souvent en intensité, en gameplay, en scénario,"], [52.34, 54.3, "en émotion et en fait en créativité."], [55.46, 59.28, "Et donc face aux gros studios, certains studios indépendants"], [59.28, 61.54, "cherchent à remettre du sens dans ce qu'ils font."], [62.1, 66.46, "Et ça passe par la remise en question de ce qui serait beau ou considéré comme un jeu de qualité."]]}, {"id": "1536abde-5db9-4315-86d7-96bba8e7f8a9", "title": "Les impôts changent d’interface", "topic": "Services publics", "name": "L'État redesign l'interface des impôts – L'actu du mois", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/1536abde-5db9-4315-86d7-96bba8e7f8a9", "duration": 657, "start": 146.92000000000002, "length": 72.92, "image": "https://pt-storage.designersethiques.org/thumbnails/978c2936-cb60-4e7e-9c07-c14076dabff8.png", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/1536abde-5db9-4315-86d7-96bba8e7f8a9/cdc12b6b-ebbd-4f6b-aa28-0a3e606acac3-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/1536abde-5db9-4315-86d7-96bba8e7f8a9/24b7feba-8971-443b-a14c-ef33df79ae4d-0-fragmented.mp4", "cues": [[0, 4.52, "On peut à la rigueur juste changer la couleur de la brique, mais il va falloir choisir à chaque fois"], [5.0, 10.96, "la longueur de la brique, par exemple, et ce que vous voulez en faire. Et puis, comme toutes ces"], [10.96, 15.52, "petites briques, il y a un aspect de graphisme visuel, celui qu'on voit quand on l'utilise. Et"], [15.52, 18.88, "puis derrière, il y a aussi tout le code qui va avec. Donc, à chaque fois que vous mettez une"], [18.88, 22.8, "brique, par exemple, pour construire un formulaire, il y a le bon champ qui vous permet de saisir"], [22.8, 27.28, "quelque chose. Et puis derrière, il va y avoir les contrôles techniques qui vont faire que vous"], [27.28, 31.88, "saisissez bien un chiffre, si vous devez saisir un chiffre, et que ça vous affiche une erreur si"], [32.48, 38.7, "vous tapez une lettre ou comme ça. Donc, il y a cet aspect à chaque fois du côté interface graphique,"], [38.82, 45.14, "et puis de l'autre côté, l'aspect technique avec le code. Et en plus, il y a toute la couche sur"], [45.14, 50.08, "l'accessibilité. Donc, c'est faire en sorte que toutes ces petites briques soient accessibles à tout"], [50.08, 55.26, "le monde et qu'on puisse comprendre que le libellé est bien lié au champ, par exemple, et que"], [55.9, 60.38, "quelqu'un qui utilise une synthèse vocale va pouvoir se retrouver dans le formulaire."], [60.54, 65.42, "Et ce que tu décris là, c'est un peu la base de ce qu'on attend d'une expérience. Et je pense que"], [65.42, 69.68, "s'il y a des personnes qui nous regardent qui sont très tech-friendly et qui ont plein d'apps sur"], [69.68, 72.92, "leur téléphone, c'est ce qu'on a l'habitude d'expérimenter depuis un certain nombre d'années."]]}, {"id": "0692e303-09eb-49d1-a992-8cb0699e93bb", "title": "Comment les écrans captent ton attention", "topic": "Psychologie", "name": "De l'ergonomie à la captologie - Avec Nolwenn Maudet | Préférences Systèmes #1", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/0692e303-09eb-49d1-a992-8cb0699e93bb", "duration": 2489, "start": 2193.98, "length": 66.14, "image": "https://pt-storage.designersethiques.org/thumbnails/4b7f7587-c06a-4342-9c1e-b1ec9698bfcc.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0692e303-09eb-49d1-a992-8cb0699e93bb/25955d8a-07ab-42c4-87bf-51b1ecf92283-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0692e303-09eb-49d1-a992-8cb0699e93bb/60b07e1b-c78f-4811-be13-b421750bf44b-0-fragmented.mp4", "cues": [[0, 1.68, "Comment je vais faire ?"], [2.62, 5.58, "Et alors, je te propose qu'on change les rôles."], [5.7, 9.84, "Et maintenant, c'est toi qui essayes de nous coller sur une culture numérique."], [10.2, 13.14, "Ouais, je vais vous coller avec une colle qu'on m'a faite moi-même."], [15.4, 18.84, "Parce qu'en ce moment, je travaille sur l'histoire du web en France."], [18.9, 21.84, "Et donc, on fait des entretiens avec des gens qui faisaient du web dans les années 90."], [21.84, 28.46, "Et lors du dernier entretien, il nous a parlé de la personne en question, l'intégrateur,"], [28.56, 33.24, "parce qu'il s'appelait comme ça à l'époque, nous a expliqué comment il faisait de l'éco-conception."], [33.36, 36.72, "Donc, comment on faisait de l'éco-conception en 95 ?"], [37.18, 40.9, "À votre avis, c'était quoi les choses sur lesquelles il jouait, par exemple, sur les images ?"], [40.9, 42.12, "Ah bah, la compression JPEG."], [42.96, 44.58, "C'était même avant les JPEG."], [45.06, 46.42, "Avant les JPEG ?"], [46.42, 47.12, "Sur les GIF, oui."], [47.12, 48.6, "Sur le nombre de couleurs dans le GIF."], [48.7, 49.64, "Ouais, exactement."], [50.68, 53.56, "Si tu pouvais en choisir 64, 32, 16."], [53.66, 53.86, "C'est ça."], [54.12, 54.38, "Ah ouais."], [54.76, 55.46, "Et comme ça, tu faisais…"], [55.46, 58.42, "Et tu vois, tu descends jusqu'à ce que l'image soit plus trop lisible."], [58.78, 60.1, "Enfin, tu vois, genre, tu dis…"], [60.28, 61.8, "Si ça permettait de…"], [61.8, 65.82, "Ce qu'il nous a dit dans l'entretien, c'est que ça permettait d'avoir les GIF sur 4 bits au lieu de sur 8 bits."], [65.96, 66.14, "Ouais."]]}, {"id": "0b150e32-ae18-4a6a-a0f3-b9720bb97648", "title": "Un écran sur une souris, pour quoi faire ?", "topic": "Technologie", "name": "Écran sur souris et retour vers le futur - La chronique Erreur Système", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/0b150e32-ae18-4a6a-a0f3-b9720bb97648", "duration": 367, "start": 243.02, "length": 67.44, "image": "https://pt-storage.designersethiques.org/thumbnails/df62ca4b-9a7b-4121-ab0b-87382c607cfe.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0b150e32-ae18-4a6a-a0f3-b9720bb97648/671461da-213e-4c54-bb91-ee2c17234aa6-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0b150e32-ae18-4a6a-a0f3-b9720bb97648/743f6c1a-bf87-488b-8c7b-60cff95a7d7d-0-fragmented.mp4", "cues": [[0, 7.38, "Juste pour l'IA ? Déchets électroniques physiques juste pour l'IA, pour les data centers, mais pas forcément pour les devices qui vont venir encrasser ?"], [7.38, 10.32, "C'est plutôt côté data center."], [10.4, 11.66, "Côté data center, ok, très bien."], [11.66, 17.2, "Si je ne me trompe pas, en plus de tout le reste du numérique, il y a déjà des données là-dessus."], [17.7, 21.94, "Vous pouvez faire aussi le tour de la Terre par an en mettant plein de containers."], [22.12, 23.24, "Ça en fait des tours de Terre."], [23.42, 24.32, "Ça en fait des tours de Terre."], [24.9, 31.4, "Et le problème, si vous cliquez sur vider la corbeille, ça ne fait pas ce petit bruit de papier frossé, mais plutôt,"], [31.58, 35.48, "on a broyé, brûlé, détruit aux acides, enfoui ou anthroposé dans de grosses décharges tout notre bordel,"], [35.54, 37.88, "parce qu'on n'est pas capable de les réutiliser ou de les faire durer."], [38.98, 39.34, "Wow."], [41.0, 42.12, "Erreur, idée de merde."], [42.72, 46.26, "Alors, on finit par un produit qu'on m'a envoyé, qu'Aurélien m'a envoyé, avec qui on travaille,"], [46.34, 48.3, "et qui aurait dû se retrouver plus vite dans une corbeille."], [49.12, 54.64, "J'ai nommé le bug jingle qui arrive, on ne sait pas pourquoi."], [55.14, 56.58, "Parce que c'est la chronique Erreur Système."], [56.7, 57.86, "C'est la chronique Erreur Système."], [58.66, 62.28, "Évidemment, c'était prévu avec la prochaine slide que tu peux mettre."], [62.28, 67.44, "J'ai nommé la souris d'ordinateur avec un écran tactile sur le côté."]]}, {"id": "3cad3b85-84b6-4689-ba03-5efd23bb274e", "title": "Où va le numérique ?", "topic": "Société", "name": "Mais où va donc le numérique ? – La chronique de Marie-Cécile", "author": "Préférences Systèmes", "source": "https://peertube.designersethiques.org/videos/watch/3cad3b85-84b6-4689-ba03-5efd23bb274e", "duration": 850, "start": 555.98, "length": 66.62, "image": "https://pt-storage.designersethiques.org/thumbnails/f3d49a0a-899c-4aa9-99b0-0d040e032564.jpg", "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3cad3b85-84b6-4689-ba03-5efd23bb274e/fa5bf950-44e3-4666-a433-0fb1adca4739-480-fragmented.mp4", "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3cad3b85-84b6-4689-ba03-5efd23bb274e/58233ed4-2465-496c-b5a1-6e537b5373c4-0-fragmented.mp4", "cues": [[0, 1.68, "Pourquoi est-ce qu'on se laisse"], [1.68, 3.72, "plonger comme ça dans sa magie ?"], [3.72, 4.66, "C'est la question, vraiment."], [4.94, 8.38, "Qu'est-ce qu'on peut faire du coup ?"], [8.38, 9.98, "J'espère pouvoir vous amener"], [9.98, 11.74, "quelques maigres réponses."], [12.54, 13.96, "Heureusement, il y a plein de choses"], [13.96, 15.78, "quand même qui se passent. Déjà, nos étudiantes"], [15.78, 17.46, "et nos étudiants, à la fin de leur rapport,"], [17.86, 20.2, "nous n'avons pas numérisé. Elles citent"], [20.2, 21.76, "Abraham Maslow, bien sûr."], [22.48, 23.7, "J'imagine qu'il est tentant,"], [23.78, 25.78, "si le seul outil dont vous disposez"], [25.78, 27.86, "est un marteau, de tout considérer comme"], [27.86, 29.86, "un clou. Je dirais que la première chose,"], [30.1, 31.66, "c'est à nous de ne pas se laisser"], [33.22, 33.9, "diriger par"], [33.9, 34.84, "le marteau du numérique"], [34.84, 37.3, "et de ne pas taper n'importe quoi."], [38.12, 39.42, "Ça ne peut pas être notre seul outil."], [40.18, 41.72, "On pourrait peut-être commencer par"], [41.72, 43.94, "déterminer pourquoi une solution"], [43.94, 45.8, "numérique semble"], [45.8, 47.8, "nécessaire avant de se demander"], [47.8, 49.76, "comment on va la construire. Ce n'est pas parce"], [49.76, 51.46, "qu'on peut le faire qu'on doit le faire."], [51.62, 52.6, "On connaît bien cet adage."], [53.38, 55.26, "Il y a des outils qui existent, notamment"], [55.26, 56.92, "l'association des designers éthiques,"], [57.16, 59.28, "dont quelques-uns d'entre nous font partie."], [59.42, 60.22, "Un peu d'autopromo."], [60.54, 63.6, "On propose un guide qui s'appelle"], [63.6, 64.82, "« Quand faut-il numériser ? »."], [64.82, 66.62, "C'est peut-être déjà une bonne question à se poser."]]}]
+[
+ {
+  "id": "31cf94b5-7bc9-423b-aeaf-51b6e9009eee",
+  "title": "Pourquoi les notifications sont-elles rouges ?",
+  "topic": "Design",
+  "name": "Concevoir, ce n'est pas coder – L'Edito de Karl",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/31cf94b5-7bc9-423b-aeaf-51b6e9009eee",
+  "duration": 552,
+  "start": 93.54,
+  "length": 64.84,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/eb0108bd-f466-4e1d-be65-795182dab6a7.png",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/f253ddbf-83ce-4e69-90e5-33f0e64ea657-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/8f111531-397f-48cd-94a4-1e2ca78235fa-0-fragmented.mp4",
+  "cues": [
+   [
+    0.1,
+    2.06,
+    "Le code, finalement, c'est la toute fin de l'histoire."
+   ],
+   [
+    2.26,
+    3.92,
+    "Avant le code, en fait, il y a mille décisions."
+   ],
+   [
+    4.48,
+    8.54,
+    "Si on prend par exemple les pastilles des notifications qu'on reçoit sur nos smartphones,"
+   ],
+   [
+    8.78,
+    12.26,
+    "elles sont rouges, pas vertes, pas grises, eh bien ça, c'est quelqu'un qui l'a choisi,"
+   ],
+   [
+    12.36,
+    12.8,
+    "c'est un choix."
+   ],
+   [
+    13.26,
+    19.18,
+    "Pareil, le geste de tirer nos écrans vers le bas pour rafraîchir nos files d'actualité,"
+   ],
+   [
+    19.18,
+    22.64,
+    "c'est aussi quelque chose qui est un choix de conception."
+   ],
+   [
+    23.56,
+    25.88,
+    "D'ailleurs, c'est celui des machines à sous, il a été breveté."
+   ],
+   [
+    26.7,
+    31.4,
+    "Début 2000, il y a un des pionniers du numérique qui est assez connu, justement des anciens"
+   ],
+   [
+    31.4,
+    36.26,
+    "du numérique qui s'appelle Lawrence Lessig qui a écrit « Code is law ». Ce que voulait"
+   ],
+   [
+    36.26,
+    40.26,
+    "dire Lessig, c'est qu'en fait, ce qui est écrit dans le code d'une app ou d'un"
+   ],
+   [
+    40.26,
+    44.56,
+    "site web, c'est normatif, c'est-à-dire que ça fait foi et rien d'autre ne fait"
+   ],
+   [
+    44.56,
+    44.74,
+    "foi."
+   ],
+   [
+    45.4,
+    50.42,
+    "Nous, dans cette émission, on va un peu s'inscrire en faux avec cette vision techniciste, pour"
+   ],
+   [
+    50.42,
+    51.48,
+    "le dire comme ça, du numérique."
+   ],
+   [
+    52.0,
+    55.16,
+    "Certes, le code, c'est important, mais concevoir, ce n'est pas coder, en tout cas, ce n'est"
+   ],
+   [
+    55.16,
+    55.74,
+    "pas que coder."
+   ],
+   [
+    55.86,
+    56.98,
+    "Coder, c'est un geste technique."
+   ],
+   [
+    57.22,
+    60.9,
+    "Concevoir, c'est une volonté, qu'elle soit économique, qu'elle soit intellectuelle,"
+   ],
+   [
+    61.2,
+    64.54,
+    "qu'elle soit sociale, voire, et peut-être c'est le plus important, politique."
+   ]
+  ],
+  "post": "Tirer pour actualiser, reconnaître une pastille rouge… Ces gestes ont été pensés par quelqu’un. Lequel fais-tu sans réfléchir ?"
+ },
+ {
+  "id": "5bae4700-e60e-47d1-a767-7cdd715234d3",
+  "title": "Une IA sans clavier ni bouton ?",
+  "topic": "Intelligence artificielle",
+  "name": "Les IA deviennent aussi mignonnes qu'un tamagotchi – L'actu du mois",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/5bae4700-e60e-47d1-a767-7cdd715234d3",
+  "duration": 427,
+  "start": 65.02,
+  "length": 68.48,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/4baa2f7e-5008-4054-8cf7-70f768531212.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/5bae4700-e60e-47d1-a767-7cdd715234d3/893ba04f-c7dc-4a41-9c23-43d9e41a4220-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/5bae4700-e60e-47d1-a767-7cdd715234d3/c5e64848-fa9a-475a-9729-c0b56d915475-0-fragmented.mp4",
+  "cues": [
+   [
+    0.06,
+    7.56,
+    "Moi, s'il y a un point qui m'a marqué en particulier, c'est quand même le fait que l'interface s'épure à l'extrême avec cet outil-là."
+   ],
+   [
+    7.7,
+    13.88,
+    "Alors, on n'en est pas encore au stade qu'a été proposé par une autre entreprise ces derniers mois, qui était Friends."
+   ],
+   [
+    14.22,
+    18.5,
+    "On a vu des pubs partout dans le métro, avec le collier, où là, il n'y avait carrément plus d'écran."
+   ],
+   [
+    18.6,
+    21.72,
+    "Là, il semble y avoir un écran, mais ça se résume à l'écran."
+   ],
+   [
+    22.16,
+    25.66,
+    "C'est tout petit et donc il n'y a pas de bouton, il n'y a pas de clavier."
+   ],
+   [
+    26.0,
+    30.48,
+    "Il n'y a rien du tout qui permet d'avoir une interaction autre que vocale, a priori."
+   ],
+   [
+    31.08,
+    33.0,
+    "Et ça, c'est quand même assez caractéristique."
+   ],
+   [
+    33.14,
+    37.92,
+    "Alors, d'une certaine manière, ça va exactement à l'opposé de ce que décrivait Thomas dans le monde du jeu vidéo,"
+   ],
+   [
+    38.06,
+    39.92,
+    "où on va avoir tendance à mettre toujours plus de réalisme."
+   ],
+   [
+    39.92,
+    46.24,
+    "En fait, dans les interfaces, dans les IHM, on va avoir à l'inverse tendance à simplifier de plus en plus,"
+   ],
+   [
+    46.34,
+    48.26,
+    "à enlever les claviers, les souris."
+   ],
+   [
+    48.46,
+    53.44,
+    "Moi, je me souviens, à une époque, on avait des pédaliers pour quand on faisait de la dictée vocale sur les ordinateurs."
+   ],
+   [
+    53.54,
+    57.24,
+    "Alors oui, ça date un peu, je vous vois rigoler, mais ça existait."
+   ],
+   [
+    57.4,
+    60.14,
+    "Et donc, en fait, comme dans les voitures, on utilisait tout normalement."
+   ],
+   [
+    60.94,
+    68.48,
+    "Non, mais en tout cas, ce que ça montre, c'est qu'en fait, on simplifie de plus en plus les interfaces et les interactions qu'on va avoir."
+   ]
+  ],
+  "post": "De la souris à la commande vocale, les interfaces disparaissent peu à peu. Que perds-tu quand il ne reste que la voix ?"
+ },
+ {
+  "id": "3fe83938-fda8-4add-9812-fc6c80a9868d",
+  "title": "Un beau jeu a-t-il besoin de millions de pixels ?",
+  "topic": "Jeux vidéo",
+  "name": "Pourquoi la 3D des années 90 revient dans le jeu vidéo – La Chronique Anti Système",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/3fe83938-fda8-4add-9812-fc6c80a9868d",
+  "duration": 483,
+  "start": 157.76,
+  "length": 62.2,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/06dd1f85-ad5a-4aff-b978-12b10eeb1e63.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/9b231615-6446-4ad4-86a2-18bc8a489064-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/1d97371a-c98b-4691-8e0f-a9c09447a521-0-fragmented.mp4",
+  "cues": [
+   [
+    0.1,
+    4.16,
+    "Dans ce retour à ce qu'on pourrait qualifier d'une 3D un peu old school,"
+   ],
+   [
+    4.8,
+    9.1,
+    "c'est en fait une manière pour elle et eux de remettre l'accent et donc l'argent"
+   ],
+   [
+    9.1,
+    11.9,
+    "sur ce qui fait l'essence d'un jeu."
+   ],
+   [
+    12.48,
+    15.14,
+    "Ses mécaniques, ses interactions, son message."
+   ],
+   [
+    15.8,
+    18.22,
+    "Voilà, vous pouvez jouer à ces jeux, vous verrez qu'il n'y a pas besoin de voir"
+   ],
+   [
+    18.22,
+    21.58,
+    "les pores du visage d'un personnage pour avoir sa petite claque."
+   ],
+   [
+    22.54,
+    24.64,
+    "Et en mettant la définition graphique au second plan,"
+   ],
+   [
+    25.1,
+    28.24,
+    "les concepteurs et conceptrices peuvent changer plus facilement"
+   ],
+   [
+    28.24,
+    32.76,
+    "la direction d'un jeu que si des milliers d'heures avaient été engagées sur les graphismes."
+   ],
+   [
+    33.56,
+    38.2,
+    "Et en fait, déprioriser cette définition ne veut pas dire baisser les ambitions"
+   ],
+   [
+    38.2,
+    39.64,
+    "en termes de direction artistique."
+   ],
+   [
+    39.96,
+    42.98,
+    "Bien au contraire, on peut avoir un jeu très beau avec moins de pixels"
+   ],
+   [
+    42.98,
+    44.06,
+    "ou moins de polygones."
+   ],
+   [
+    44.8,
+    49.0,
+    "Mais en fait, ce que j'aime là-dedans, c'est que cette esthétique"
+   ],
+   [
+    49.0,
+    52.18,
+    "pourrait être juste une esthétique, mais elle est surtout une manière"
+   ],
+   [
+    52.18,
+    57.4,
+    "de remettre au centre la créativité, de même des meilleures conditions"
+   ],
+   [
+    57.4,
+    60.68,
+    "de travail, même si un choix artistique comme celui-ci"
+   ],
+   [
+    60.68,
+    61.96,
+    "ne fait clairement pas tout, on s'entend bien."
+   ]
+  ],
+  "post": "Moins de polygones peut laisser plus de place à la créativité. Quel jeu t’a marqué par sa direction artistique ?"
+ },
+ {
+  "id": "0692e303-09eb-49d1-a992-8cb0699e93bb",
+  "title": "En 1995, le poids d’un GIF se jouait en couleurs",
+  "topic": "Culture web",
+  "name": "De l'ergonomie à la captologie - Avec Nolwenn Maudet | Préférences Systèmes #1",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/0692e303-09eb-49d1-a992-8cb0699e93bb",
+  "duration": 2489,
+  "start": 2204.1,
+  "length": 70.35,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/4b7f7587-c06a-4342-9c1e-b1ec9698bfcc.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0692e303-09eb-49d1-a992-8cb0699e93bb/25955d8a-07ab-42c4-87bf-51b1ecf92283-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0692e303-09eb-49d1-a992-8cb0699e93bb/60b07e1b-c78f-4811-be13-b421750bf44b-0-fragmented.mp4",
+  "cues": [
+   [
+    0.08,
+    3.02,
+    "Ouais, je vais vous coller avec une colle qu'on m'a faite moi-même."
+   ],
+   [
+    5.28,
+    8.72,
+    "Parce qu'en ce moment, je travaille sur l'histoire du web en France."
+   ],
+   [
+    8.78,
+    11.72,
+    "Et donc, on fait des entretiens avec des gens qui faisaient du web dans les années 90."
+   ],
+   [
+    11.72,
+    18.34,
+    "Et lors du dernier entretien, il nous a parlé de la personne en question, l'intégrateur,"
+   ],
+   [
+    18.44,
+    23.12,
+    "parce qu'il s'appelait comme ça à l'époque, nous a expliqué comment il faisait de l'éco-conception."
+   ],
+   [
+    23.24,
+    26.6,
+    "Donc, comment on faisait de l'éco-conception en 95 ?"
+   ],
+   [
+    27.06,
+    30.78,
+    "À votre avis, c'était quoi les choses sur lesquelles il jouait, par exemple, sur les images ?"
+   ],
+   [
+    30.78,
+    32.0,
+    "Ah bah, la compression JPEG."
+   ],
+   [
+    32.84,
+    34.46,
+    "C'était même avant les JPEG."
+   ],
+   [
+    34.94,
+    36.3,
+    "Avant les JPEG ?"
+   ],
+   [
+    36.3,
+    37.0,
+    "Sur les GIF, oui."
+   ],
+   [
+    37.0,
+    38.48,
+    "Sur le nombre de couleurs dans le GIF."
+   ],
+   [
+    38.58,
+    39.52,
+    "Ouais, exactement."
+   ],
+   [
+    40.56,
+    43.44,
+    "Si tu pouvais en choisir 64, 32, 16."
+   ],
+   [
+    43.54,
+    43.74,
+    "C'est ça."
+   ],
+   [
+    44.0,
+    44.26,
+    "Ah ouais."
+   ],
+   [
+    44.64,
+    45.34,
+    "Et comme ça, tu faisais…"
+   ],
+   [
+    45.34,
+    48.3,
+    "Et tu vois, tu descends jusqu'à ce que l'image soit plus trop lisible."
+   ],
+   [
+    48.66,
+    49.98,
+    "Enfin, tu vois, genre, tu dis…"
+   ],
+   [
+    50.16,
+    51.68,
+    "Si ça permettait de…"
+   ],
+   [
+    51.68,
+    55.7,
+    "Ce qu'il nous a dit dans l'entretien, c'est que ça permettait d'avoir les GIF sur 4 bits au lieu de sur 8 bits."
+   ],
+   [
+    55.84,
+    56.02,
+    "Ouais."
+   ],
+   [
+    57.04,
+    58.6,
+    "Ils en étaient à ce niveau-là, donc nous, avec…"
+   ],
+   [
+    58.6,
+    60.0,
+    "Tu pouvais choisir la palette de couleurs."
+   ],
+   [
+    60.26,
+    61.36,
+    "Oui, tout à fait, tu peux en changer."
+   ],
+   [
+    61.48,
+    63.3,
+    "Enfin, parfois, changer une seule couleur pour conserver la qualité d'image."
+   ],
+   [
+    63.34,
+    65.44,
+    "Voilà, pour avoir une qualité d'image, ouais, comme ça."
+   ],
+   [
+    65.44,
+    69.34,
+    "Nous, on râle parce qu'on a un poids maximum à 1 méga par image quand on doit l'uploader."
+   ],
+   [
+    69.8,
+    70.26,
+    "C'est vraiment ça."
+   ]
+  ],
+  "post": "Sur les premiers sites web, chaque couleur comptait. Retour sur une astuce de compression des années 90."
+ },
+ {
+  "id": "0b150e32-ae18-4a6a-a0f3-b9720bb97648",
+  "title": "Un écran tactile sur une souris. Vraiment ?",
+  "topic": "Technologie",
+  "name": "Écran sur souris et retour vers le futur - La chronique Erreur Système",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/0b150e32-ae18-4a6a-a0f3-b9720bb97648",
+  "duration": 367,
+  "start": 305.3,
+  "length": 61.7,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/df62ca4b-9a7b-4121-ab0b-87382c607cfe.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0b150e32-ae18-4a6a-a0f3-b9720bb97648/671461da-213e-4c54-bb91-ee2c17234aa6-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/0b150e32-ae18-4a6a-a0f3-b9720bb97648/743f6c1a-bf87-488b-8c7b-60cff95a7d7d-0-fragmented.mp4",
+  "cues": [
+   [
+    0,
+    5.16,
+    "J'ai nommé la souris d'ordinateur avec un écran tactile sur le côté."
+   ],
+   [
+    7.12,
+    11.46,
+    "En fait, qui regarde ses doigts pour savoir où il clique ?"
+   ],
+   [
+    11.46,
+    13.78,
+    "Même pas Jean-Marie Brigitte, née dans les années 40."
+   ],
+   [
+    14.36,
+    17.1,
+    "Je ne sais pas, moi, si vous avez des informations à afficher,"
+   ],
+   [
+    17.22,
+    20.9,
+    "mettez-les où on regarde déjà, genre sur mon écran, en face de moi."
+   ],
+   [
+    21.18,
+    22.14,
+    "C'est pire qu'une Tesla."
+   ],
+   [
+    23.72,
+    28.24,
+    "Alors, justement, je pense qu'on devrait mettre eux et les gens qui font des écrans tactiles"
+   ],
+   [
+    28.24,
+    30.74,
+    "dans les voitures, juste en enfer."
+   ],
+   [
+    33.62,
+    37.16,
+    "Bon allez, merci, je vais me calmer, revendre mes barrettes de RAM"
+   ],
+   [
+    37.16,
+    39.3,
+    "et prendre quelques vacances. Merci à tout le monde."
+   ],
+   [
+    39.66,
+    40.46,
+    "Merci Thomas."
+   ],
+   [
+    41.88,
+    44.74,
+    "Est-ce qu'on peut retrouver toutes ces erreurs quelque part ?"
+   ],
+   [
+    44.74,
+    47.28,
+    "En replay, ou sinon, des fois, elles sont dans une newsletter"
+   ],
+   [
+    47.28,
+    50.8,
+    "qui s'appelle Limites Numériques, qu'on a cité déjà plein de fois aujourd'hui."
+   ],
+   [
+    51.04,
+    52.6,
+    "On vous mettra le lien en description de la vidéo."
+   ],
+   [
+    52.94,
+    55.28,
+    "Sur la deuxième, ça va..."
+   ],
+   [
+    55.28,
+    57.32,
+    "Peut-être la troisième, je pense. C'est très bien."
+   ],
+   [
+    57.66,
+    60.28,
+    "Et si vous voyez des erreurs système dont vous voudriez qu'on parle,"
+   ],
+   [
+    60.4,
+    61.7,
+    "envoyez-les nous pour qu'on rigole ensemble."
+   ]
+  ],
+  "post": "Pour lire un écran sur ta souris, tu dois quitter ton écran des yeux. Un détour utile ou un gadget de trop ?"
+ },
+ {
+  "id": "3cad3b85-84b6-4689-ba03-5efd23bb274e",
+  "title": "Et si on arrêtait de tout numériser ?",
+  "topic": "Société",
+  "name": "Mais où va donc le numérique ? – La chronique de Marie-Cécile",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/3cad3b85-84b6-4689-ba03-5efd23bb274e",
+  "duration": 850,
+  "start": 555.98,
+  "length": 66.62,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/f3d49a0a-899c-4aa9-99b0-0d040e032564.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3cad3b85-84b6-4689-ba03-5efd23bb274e/fa5bf950-44e3-4666-a433-0fb1adca4739-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3cad3b85-84b6-4689-ba03-5efd23bb274e/58233ed4-2465-496c-b5a1-6e537b5373c4-0-fragmented.mp4",
+  "cues": [
+   [
+    0,
+    1.68,
+    "Pourquoi est-ce qu'on se laisse"
+   ],
+   [
+    1.68,
+    3.72,
+    "plonger comme ça dans sa magie ?"
+   ],
+   [
+    3.72,
+    4.66,
+    "C'est la question, vraiment."
+   ],
+   [
+    4.94,
+    8.38,
+    "Qu'est-ce qu'on peut faire du coup ?"
+   ],
+   [
+    8.38,
+    9.98,
+    "J'espère pouvoir vous amener"
+   ],
+   [
+    9.98,
+    11.74,
+    "quelques maigres réponses."
+   ],
+   [
+    12.54,
+    13.96,
+    "Heureusement, il y a plein de choses"
+   ],
+   [
+    13.96,
+    15.78,
+    "quand même qui se passent. Déjà, nos étudiantes"
+   ],
+   [
+    15.78,
+    17.46,
+    "et nos étudiants, à la fin de leur rapport,"
+   ],
+   [
+    17.86,
+    20.2,
+    "nous n'avons pas numérisé. Elles citent"
+   ],
+   [
+    20.2,
+    21.76,
+    "Abraham Maslow, bien sûr."
+   ],
+   [
+    22.48,
+    23.7,
+    "J'imagine qu'il est tentant,"
+   ],
+   [
+    23.78,
+    25.78,
+    "si le seul outil dont vous disposez"
+   ],
+   [
+    25.78,
+    27.86,
+    "est un marteau, de tout considérer comme"
+   ],
+   [
+    27.86,
+    29.86,
+    "un clou. Je dirais que la première chose,"
+   ],
+   [
+    30.1,
+    31.66,
+    "c'est à nous de ne pas se laisser"
+   ],
+   [
+    33.22,
+    33.9,
+    "diriger par"
+   ],
+   [
+    33.9,
+    34.84,
+    "le marteau du numérique"
+   ],
+   [
+    34.84,
+    37.3,
+    "et de ne pas taper n'importe quoi."
+   ],
+   [
+    38.12,
+    39.42,
+    "Ça ne peut pas être notre seul outil."
+   ],
+   [
+    40.18,
+    41.72,
+    "On pourrait peut-être commencer par"
+   ],
+   [
+    41.72,
+    43.94,
+    "déterminer pourquoi une solution"
+   ],
+   [
+    43.94,
+    45.8,
+    "numérique semble"
+   ],
+   [
+    45.8,
+    47.8,
+    "nécessaire avant de se demander"
+   ],
+   [
+    47.8,
+    49.76,
+    "comment on va la construire. Ce n'est pas parce"
+   ],
+   [
+    49.76,
+    51.46,
+    "qu'on peut le faire qu'on doit le faire."
+   ],
+   [
+    51.62,
+    52.6,
+    "On connaît bien cet adage."
+   ],
+   [
+    53.38,
+    55.26,
+    "Il y a des outils qui existent, notamment"
+   ],
+   [
+    55.26,
+    56.92,
+    "l'association des designers éthiques,"
+   ],
+   [
+    57.16,
+    59.28,
+    "dont quelques-uns d'entre nous font partie."
+   ],
+   [
+    59.42,
+    60.22,
+    "Un peu d'autopromo."
+   ],
+   [
+    60.54,
+    63.6,
+    "On propose un guide qui s'appelle"
+   ],
+   [
+    63.6,
+    64.82,
+    "« Quand faut-il numériser ? »."
+   ],
+   [
+    64.82,
+    66.62,
+    "C'est peut-être déjà une bonne question à se poser."
+   ]
+  ],
+  "post": "Avant de choisir une solution numérique, quelle question devrait-on se poser ?"
+ },
+ {
+  "id": "1536abde-5db9-4315-86d7-96bba8e7f8a9",
+  "title": "Les formulaires de l’État fonctionnent comme des Lego",
+  "topic": "Services publics",
+  "name": "L'État redesign l'interface des impôts – L'actu du mois",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/1536abde-5db9-4315-86d7-96bba8e7f8a9",
+  "duration": 657,
+  "start": 122.1,
+  "length": 85.29,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/978c2936-cb60-4e7e-9c07-c14076dabff8.png",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/1536abde-5db9-4315-86d7-96bba8e7f8a9/cdc12b6b-ebbd-4f6b-aa28-0a3e606acac3-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/1536abde-5db9-4315-86d7-96bba8e7f8a9/24b7feba-8971-443b-a14c-ef33df79ae4d-0-fragmented.mp4",
+  "cues": [
+   [
+    0.04,
+    5.78,
+    "Moi, je l’utilise au quotidien, donc je peux effectivement en parler. Mais je peux peut-être"
+   ],
+   [
+    5.78,
+    9.02,
+    "déjà expliquer ce que c'est qu'un « design system », parce que ça ne doit pas parler à tout le"
+   ],
+   [
+    9.02,
+    14.9,
+    "monde. Alors, je vais essayer de faire ça en 30 secondes et en étant clair. Tu peux prendre ton"
+   ],
+   [
+    14.9,
+    20.58,
+    "chrono. Je pense que ça va être un bon challenge. Pour expliquer ça, moi je dirais que c'est un peu"
+   ],
+   [
+    20.58,
+    24.72,
+    "comme des briques de Lego. Et en fait, on a un certain nombre de briques de Lego qui sont prêtes."
+   ],
+   [
+    24.82,
+    29.34,
+    "On peut à la rigueur juste changer la couleur de la brique, mais il va falloir choisir à chaque fois"
+   ],
+   [
+    29.82,
+    35.78,
+    "la longueur de la brique, par exemple, et ce que vous voulez en faire. Et puis, comme toutes ces"
+   ],
+   [
+    35.78,
+    40.34,
+    "petites briques, il y a un aspect de graphisme visuel, celui qu'on voit quand on l'utilise. Et"
+   ],
+   [
+    40.34,
+    43.7,
+    "puis derrière, il y a aussi tout le code qui va avec. Donc, à chaque fois que vous mettez une"
+   ],
+   [
+    43.7,
+    47.62,
+    "brique, par exemple, pour construire un formulaire, il y a le bon champ qui vous permet de saisir"
+   ],
+   [
+    47.62,
+    52.1,
+    "quelque chose. Et puis derrière, il va y avoir les contrôles techniques qui vont faire que vous"
+   ],
+   [
+    52.1,
+    56.7,
+    "saisissez bien un chiffre, si vous devez saisir un chiffre, et que ça vous affiche une erreur si"
+   ],
+   [
+    57.3,
+    63.52,
+    "vous tapez une lettre ou comme ça. Donc, il y a cet aspect à chaque fois du côté interface graphique,"
+   ],
+   [
+    63.64,
+    69.96,
+    "et puis de l'autre côté, l'aspect technique avec le code. Et en plus, il y a toute la couche sur"
+   ],
+   [
+    69.96,
+    74.9,
+    "l'accessibilité. Donc, c'est faire en sorte que toutes ces petites briques soient accessibles à tout"
+   ],
+   [
+    74.9,
+    80.08,
+    "le monde et qu'on puisse comprendre que le libellé est bien lié au champ, par exemple, et que"
+   ],
+   [
+    80.72,
+    85.2,
+    "quelqu'un qui utilise une synthèse vocale va pouvoir se retrouver dans le formulaire."
+   ]
+  ],
+  "post": "Derrière les cases d’un formulaire, des composants communs aident à rendre les démarches plus accessibles."
+ },
+ {
+  "id": "c670c207-ff0f-48e0-9cab-b2dfb8dec7eb",
+  "title": "Quelles alternatives à Figma pour les designers ?",
+  "topic": "Logiciels libres",
+  "name": "UX, logiciels libres et démocratie : Pour un numérique populaire [Communauté Design & Libre]",
+  "author": "Vidéos de l'association Designers Ethiques",
+  "source": "https://peertube.designersethiques.org/videos/watch/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb",
+  "duration": 3669,
+  "start": 2153.9,
+  "length": 67.0,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/7fa4187f-4730-4c54-ba56-5db01511cd22.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb/703380e9-90de-47e8-89cc-1feabc140d20-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/c670c207-ff0f-48e0-9cab-b2dfb8dec7eb/d85e898e-256e-47d5-9151-6f101fd0945b-0-fragmented.mp4",
+  "cues": [
+   [
+    0.04,
+    4.06,
+    "Il y a Joanna qui demande, peut-être plus en lien avec la question de plus de libres"
+   ],
+   [
+    4.06,
+    11.06,
+    "dans le design, est-ce que vous avez une stack d'outils libres à recommander ?"
+   ],
+   [
+    11.92,
+    20.18,
+    "Il y a Penpot qui se développe petit à petit. En tout cas, si tu parles plutôt des outils de conception"
+   ],
+   [
+    20.8,
+    27.06,
+    "du UX UI, qui est assez différent de Figma. Mais en tout cas, c'est cool d'avoir le choix entre"
+   ],
+   [
+    27.06,
+    33.32,
+    "les deux et de pouvoir tester. Après, en termes d'outils libres, ça va être plus des outils"
+   ],
+   [
+    33.32,
+    39.68,
+    "autour du métier principal, qui s'exerce quand même beaucoup sur Figma, d'un côté. Mais ça peut être,"
+   ],
+   [
+    40.36,
+    46.76,
+    "j'utilise Lokas, qui est un outil de retranscription textuelle, qui est hébergé par Framasoft."
+   ],
+   [
+    47.44,
+    51.28,
+    "Et du coup, pendant des interviews, je peux brancher Lokas pour avoir derrière une"
+   ],
+   [
+    51.28,
+    55.54,
+    "retranscription texte. Et les données sont envoyées que dans les serveurs de Framasoft,"
+   ],
+   [
+    55.62,
+    58.84,
+    "et traitées que dans les serveurs de Framasoft. Donc, il y a aussi des petits outils comme ça,"
+   ],
+   [
+    59.22,
+    65.22,
+    "en hébergeant Nextcloud aussi dans ma boîte. Donc voilà, les outils qui entourent la"
+   ],
+   [
+    65.22,
+    67.0,
+    "démarche de design."
+   ]
+  ],
+  "post": "Penpot, Nextcloud… Comment intégrer des outils libres à son travail de conception ?"
+ },
+ {
+  "id": "31cf94b5-7bc9-423b-aeaf-51b6e9009eee-2",
+  "title": "Pourquoi tout le monde demande de liker ?",
+  "topic": "Design",
+  "name": "Concevoir, ce n'est pas coder – L'Edito de Karl",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/31cf94b5-7bc9-423b-aeaf-51b6e9009eee",
+  "duration": 552,
+  "start": 20.72,
+  "length": 63.08,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/eb0108bd-f466-4e1d-be65-795182dab6a7.png",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/f253ddbf-83ce-4e69-90e5-33f0e64ea657-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/31cf94b5-7bc9-423b-aeaf-51b6e9009eee/8f111531-397f-48cd-94a4-1e2ca78235fa-0-fragmented.mp4",
+  "cues": [
+   [
+    0.06,
+    4.16,
+    "Alors avant de répondre à cette question, je te propose de rembobiner un tout petit"
+   ],
+   [
+    4.16,
+    7.68,
+    "peu en arrière dans ce que tu viens de dire, parce qu'à l'instant tu as demandé à"
+   ],
+   [
+    7.68,
+    12.52,
+    "nos nouveaux auditeurs de liker, de commenter, de s'abonner, de partager."
+   ],
+   [
+    12.98,
+    16.36,
+    "C'est une formule qu'on entend partout sur Internet, au point que c'est un peu devenu"
+   ],
+   [
+    16.36,
+    22.28,
+    "le salade tomate-oignon des émissions web, trois gestes qui n'existaient pas il y a encore"
+   ],
+   [
+    22.28,
+    26.38,
+    "20 ans et qui en fait, entre temps, sont devenus des normes parce qu'en fait, il y a des gens"
+   ],
+   [
+    26.38,
+    30.9,
+    "quelque part qui les ont inventés, qui les ont dessinés, qui les ont testés pour qu'on"
+   ],
+   [
+    30.9,
+    32.24,
+    "les fasse exactement comme ça."
+   ],
+   [
+    33.06,
+    34.54,
+    "Eh bien c'est ça, la conception numérique."
+   ],
+   [
+    34.54,
+    39.02,
+    "D'habitude, quand on parle de numérique, notamment dans les médias, on parle d'algorithme,"
+   ],
+   [
+    39.16,
+    43.0,
+    "on parle de cloud, on parle de datacenter, bref, on parle de la technique et souvent"
+   ],
+   [
+    43.0,
+    44.84,
+    "de son côté un peu mystérieux."
+   ],
+   [
+    46.06,
+    50.56,
+    "Nous, on va parler de ce qui se passe entre nous, donc les humains, et justement cette"
+   ],
+   [
+    50.56,
+    55.08,
+    "technique, cette machine, c'est-à-dire les écrans, les boutons, les interfaces, et puis"
+   ],
+   [
+    55.08,
+    59.48,
+    "surtout des choix qu'il y a derrière ces écrans, parce qu'en fait, rien de ce qui"
+   ],
+   [
+    59.48,
+    63.08,
+    "ne s'affiche sur nos téléphones ou nos ordinateurs n'est là par hasard."
+   ]
+  ],
+  "post": "Liker, commenter, partager. Des gestes qui semblent évidents et qui ont pourtant été inventés."
+ },
+ {
+  "id": "3fe83938-fda8-4add-9812-fc6c80a9868d-2",
+  "title": "Le prix caché des jeux ultra-réalistes",
+  "topic": "Jeux vidéo",
+  "name": "Pourquoi la 3D des années 90 revient dans le jeu vidéo – La Chronique Anti Système",
+  "author": "Préférences Systèmes",
+  "source": "https://peertube.designersethiques.org/videos/watch/3fe83938-fda8-4add-9812-fc6c80a9868d",
+  "duration": 483,
+  "start": 90.74,
+  "length": 66.6,
+  "image": "https://pt-storage.designersethiques.org/thumbnails/06dd1f85-ad5a-4aff-b978-12b10eeb1e63.jpg",
+  "video": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/9b231615-6446-4ad4-86a2-18bc8a489064-480-fragmented.mp4",
+  "audio": "https://pt-storage.designersethiques.org/streaming-playlists:hls/3fe83938-fda8-4add-9812-fc6c80a9868d/1d97371a-c98b-4691-8e0f-a9c09447a521-0-fragmented.mp4",
+  "cues": [
+   [
+    0,
+    4.1,
+    "On pourrait croire que cette tendance joue sur ta corde nostalgique, mais ça va beaucoup plus loin, non ?"
+   ],
+   [
+    4.1,
+    6.28,
+    "Oui, effectivement, merci pour cette super relance."
+   ],
+   [
+    7.72,
+    10.62,
+    "Parce qu'aujourd'hui, le modèle dominant, c'est quoi ?"
+   ],
+   [
+    10.62,
+    14.94,
+    "C'est des gros studios qui produisent des jeux avec un réalisme très poussé,"
+   ],
+   [
+    15.44,
+    18.5,
+    "des open world toujours plus grands avec des millions de petits détails"
+   ],
+   [
+    18.5,
+    20.08,
+    "et une flopée de quêtes annexes."
+   ],
+   [
+    20.54,
+    25.04,
+    "Mais c'est aussi, on l'a vu ces dernières années, des conditions de production violentes"
+   ],
+   [
+    25.04,
+    27.48,
+    "pour les travailleurs et travailleuses du numérique"
+   ],
+   [
+    27.48,
+    30.2,
+    "qui subissent des pressions énormes pour finir les jeux à temps."
+   ],
+   [
+    31.14,
+    35.44,
+    "Et c'est aussi beaucoup de sous-traitance à des petites mains dans d'autres pays"
+   ],
+   [
+    35.44,
+    38.36,
+    "pour poser dans des décors des milliers de petits objets"
+   ],
+   [
+    38.36,
+    41.1,
+    "que le joueur ou la joueuse ne verra qu'un instant."
+   ],
+   [
+    42.0,
+    43.98,
+    "Et ces jeux nous en mettent plein la vue,"
+   ],
+   [
+    44.94,
+    46.74,
+    "et en vrai on aime ça, enfin moi j'aime bien,"
+   ],
+   [
+    47.2,
+    52.16,
+    "mais aussi ils perdent trop souvent en intensité, en gameplay, en scénario,"
+   ],
+   [
+    52.34,
+    54.3,
+    "en émotion et en fait en créativité."
+   ],
+   [
+    55.46,
+    59.28,
+    "Et donc face aux gros studios, certains studios indépendants"
+   ],
+   [
+    59.28,
+    61.54,
+    "cherchent à remettre du sens dans ce qu'ils font."
+   ],
+   [
+    62.1,
+    66.46,
+    "Et ça passe par la remise en question de ce qui serait beau ou considéré comme un jeu de qualité."
+   ]
+  ],
+  "post": "Mondes ouverts, détails minuscules et délais serrés. Que demande le réalisme aux équipes de création ?"
+ }
+]
