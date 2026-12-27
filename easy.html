@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klipe · Le clip du jour</title>
+<meta name="description" content="Un clip vertical en français, prêt à regarder et à partager. Accès immédiat sans inscription.">
+<link rel="canonical" href="{{ origin }}/"><meta name="theme-color" content="#0d0d12">
+<link rel="icon" href="data:,">
+<script>
+if(/^#(reseaux|audience|clip-[a-z0-9-]+)$/.test(location.hash)||new URLSearchParams(location.search).has('google')){
+ location.replace('/studio'+location.search+location.hash)
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#c5fc78;--soft:#bebdc9;--line:#ffffff1a;--bg:#0d0d12}
+body{margin:0;background:var(--bg);color:#fafafd;font:16px/1.45 Arial,sans-serif}
+button,a{border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 15px/1.2 Arial,sans-serif;color:inherit;background:none;padding:0;transition:background .16s,transform .15s}
+button:hover,a:hover{color:var(--green)}button:active{transform:scale(.97)}
+button:disabled{opacity:.66;cursor:progress}button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #c1a8ff;outline-offset:4px}
+[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{height:84px;display:flex;align-items:center;justify-content:space-between;width:min(90%,1250px);margin:auto;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand{font-size:30px;font-weight:800;letter-spacing:-1.6px}.brand svg{width:38px;height:38px;stroke:none}
+.tools{display:flex;align-items:center;gap:24px}.small{padding:12px 16px;border:1px solid var(--line);border-radius:13px;font-size:14px;background:#1a1a22}
+#menu{position:absolute;top:calc(100% - 8px);right:0;min-width:247px;border:1px solid #393844;background:#1a1922;border-radius:20px;box-shadow:0 12px 35px #000b;padding:9px}
+#menu a,#menu button{display:flex;justify-content:flex-start;width:100%;padding:13px 15px;border-radius:12px}
+#menu a:hover,#menu button:hover{background:#282732}#menu hr{border:0;border-bottom:1px solid var(--line);margin:5px 10px}
+main{width:min(90%,1110px);margin:auto;min-height:calc(100svh - 84px);display:grid;grid-template-columns:52% 48%;align-items:center;padding:40px 0 56px}
+#copy{grid-column:1;grid-row:1;position:relative;z-index:1}
+#stage{grid-column:2;grid-row:1;display:grid;place-items:center;position:relative;isolation:isolate}
+#stage:before{content:'';position:absolute;z-index:-2;inset:-5% -5%;background:radial-gradient(ellipse,#7851b6ab 0%,#613aac63 32%,transparent 69%);filter:blur(14px);pointer-events:none}
+#pulse{position:absolute;width:118%;height:42%;z-index:-1;stroke:#aa8ce3;stroke-width:2;opacity:.38;mask-image:linear-gradient(to right,transparent,#000 22%,#000 78%,transparent)}
+#frame{position:relative;width:min(82%,40svh,392px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#15151d;box-shadow:0 0 0 1px #ffffff42,0 30px 60px #0009}
+video{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#play{position:absolute;inset:0;width:100%;height:100%;color:white}
+#play span{border:1px solid #fff9;border-radius:50%;background:#10101777;backdrop-filter:blur(8px);width:74px;height:74px;display:grid;place-items:center;box-shadow:0 5px 24px #0004}
+#play:hover span{background:#161521c9}#play svg{width:28px;height:28px;fill:currentColor;stroke:none;margin-left:4px}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1.8px}
+h1{font-size:clamp(42px,4.7vw,72px);line-height:1.02;letter-spacing:-.055em;margin:19px 0;max-width:15ch;text-wrap:balance}
+.meta{color:var(--soft);display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:16px}
+.meta i{width:4px;height:4px;background:#827992;border-radius:50%}.meta svg{width:16px;height:16px}
+#qrBox{width:max-content;max-width:100%;margin-top:30px;display:flex;align-items:center;gap:18px;text-align:left;border:1px solid #ffffff20;background:linear-gradient(115deg,#22222c,#191922);padding:13px 22px 13px 13px;border-radius:19px}
+#qrBox img{display:block;width:118px;height:118px;border-radius:10px}
+#qrBox strong{display:block;font-size:18px;line-height:1.28;max-width:18ch;letter-spacing:-.3px}
+#qrBox em{display:block;font-size:13px;color:var(--soft);font-weight:400;font-style:normal;margin-top:8px}
+#actions{display:flex;gap:12px;margin:26px 0 15px;flex-wrap:wrap}
+.action{min-height:54px;padding:14px 22px;border:1px solid var(--line);background:#22222b;font-size:16px;border-radius:15px}
+.primary,.primary:hover{color:#12160e;background:var(--green);border-color:transparent}.primary:hover{background:#d7ff9f}
+#caption{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.subtle{font-size:14px;color:var(--soft);font-weight:500;min-height:36px}.subtle svg{width:16px;height:16px}
+#feedback{font-size:14px;max-width:420px;color:var(--green);margin:8px 0 0}#feedback:empty{display:none}
+dialog{background:#19191f;color:#fafafd;border-radius:24px;border:1px solid #3b3948;max-height:91dvh;width:min(94vw,480px);padding:22px}
+dialog::backdrop{background:#08080dcf;backdrop-filter:blur(7px)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}h2{font-size:25px;letter-spacing:-.9px;margin:0}
+dialog p{color:var(--soft);font-size:15px;line-height:1.52}
+#chooser{max-width:1060px;width:94vw;padding-top:0}#chooser .head{position:sticky;top:0;background:#19191f;padding:18px 0;z-index:1}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:22px 15px}
+#shelf button{flex-direction:column;justify-content:flex-start;text-align:left;align-items:stretch;line-height:1.3}
+#shelf img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px}
+#shelf [aria-current=true] img{outline:3px solid var(--green)}
+#shelf button span{font-size:12px;font-weight:500;color:var(--green)}
+#qrLarge{width:min(100%,300px);border-radius:15px;margin:18px auto 4px;display:block}
+#onPhone{text-align:center}
+dialog textarea{background:#101015;font-size:15px;line-height:1.6;padding:14px;resize:vertical;border-radius:12px;border:1px solid var(--line);width:100%;margin:16px 0 10px;color:white}
+#source{color:var(--green);font-size:14px;font-weight:500}
+@media(min-width:761px) and (max-width:970px){.action{padding:13px 14px;font-size:14px}#qrBox img{width:95px;height:95px}#qrBox strong{font-size:16px}}
+@media(max-width:760px){
+ header{height:61px;width:92%}.brand{font-size:24px;gap:7px}.brand svg{width:31px;height:31px}.tools{gap:16px}.tools button{font-size:13px;gap:6px}.tools svg{width:17px;height:17px}.small{padding:9px 10px}
+ main{width:100%;min-height:calc(100svh - 61px);display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center;padding:20px 14px max(16px,env(safe-area-inset-bottom))}
+ #stage{width:100%}#stage:before{inset:-5% 0}#pulse{width:100%}#frame{width:min(27svh,66vw,288px);border-radius:20px}
+ #play span{width:56px;height:56px}#play svg{width:22px;height:22px}
+ #copy{width:min(100%,490px)}.eyebrow{display:none}h1{font-size:clamp(23px,6.8vw,33px);max-width:26ch;line-height:1.08;letter-spacing:-.04em;margin:0 auto 10px}
+ .meta{font-size:13px;justify-content:center;gap:8px}.meta svg{width:14px;height:14px}
+ #actions{margin:17px 0 7px;gap:8px;justify-content:center}.action{font-size:14px;min-height:50px;padding:10px 12px;border-radius:14px}
+ #actions .primary{flex:1}#actions svg{width:17px;height:17px}
+ #caption{justify-content:center;gap:14px}.subtle{font-size:13px}#feedback{margin:3px auto;font-size:13px}
+ #qrBox{display:none}#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{padding:16px}
+}
+@media(max-width:370px){.tools{gap:9px}.tools svg,#another svg{display:none}.action{padding:11px 9px;font-size:13px}#actions{gap:6px}}
+@media(max-height:700px) and (max-width:760px){main{gap:13px;padding:14px 12px}#frame{width:min(23svh,60vw)}#actions{margin:11px 0 4px}}
+@media(max-height:550px) and (orientation:landscape){main{display:grid;grid-template-columns:56% 44%;text-align:left;padding:15px;width:96%;min-height:auto}#frame{width:min(40svh,170px)}#copy{width:95%}.meta,#actions,#caption{justify-content:start}h1{font-size:26px;margin:10px 0}#qrBox{display:none}.action{font-size:13px;padding:9px;min-height:40px}}
+</style></head>
+<body>
+<header>
+<a href="/" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#c5fc78"/><path d="M10 9h6v22h-6zM17 18l8-9h7L22 20l10 11h-8l-7-9z" fill="#101014"/></svg>Klipe</a>
+<div class="tools">
+<button id="all" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Tous les clips</button>
+<button id="more" class="small" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
+</div>
+<div id="menu" hidden>
+<a href="/studio#reseaux">Réseaux et planning</a>
+<a href="/studio#audience">Audience</a>
+<a href="/studio">Studio complet</a>
+<a href="/videos">Galerie publique</a>
+<hr>
+<a id="manage" href="/studio#connexion">Mon espace</a>
+</div>
+</header>
+<main>
+<div id="stage">
+<svg id="pulse" viewBox="0 0 620 250" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="frame">
+<video id="preview" playsinline preload="none"></video>
+<button id="play" aria-label="Lire la vidéo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3Q5 1 7 2L22 11Q24 12 22 13L7 22Q5 23 5 21Z"/></svg></span></button>
+</div></div>
+<div id="copy">
+<div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3Q9 11 2 12Q9 13 9 21Q10 13 17 12Q10 11 9 3ZM18 2V8M15 5H21M19 15V21M16 18H22"/></svg><span id="label">Clip du jour</span></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="meta"><span id="topic"></span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 14"/></svg><span id="duration"></span><i></i>Sous-titré</div>
+<button id="qrBox" aria-label="Agrandir le QR code" hidden><img id="qr" alt=""><span><strong>Scanne pour partager depuis ton téléphone</strong><em>Sans inscription</em></span></button>
+<div id="actions"><button id="share" class="action primary" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-18 7 8 3 3 8 7-18ZM11 13 21 3"/></svg><span id="shareText">Partager la vidéo</span></button>
+<button class="action" id="another">Autre clip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M14 6 20 12 14 18"/></svg></button></div>
+<div id="caption"><button id="captionCopy" class="subtle"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V3H15V4"/></svg>Copier la légende</button><button id="read" class="subtle">Voir les crédits</button><a id="direct" class="subtle" hidden>Publier sur mes réseaux</a></div>
+<p id="feedback" role="status"></p>
+</div>
+</main>
+<dialog id="chooser" aria-labelledby="galleryTitle"><div class="head"><h2 id="galleryTitle">Tous les clips</h2><button class="small" data-close>Fermer ×</button></div><div id="shelf"></div></dialog>
+<dialog id="onPhone" aria-labelledby="scanTitle"><div class="head"><h2 id="scanTitle">Sur ton téléphone</h2><button class="small" data-close>Fermer ×</button></div><img id="qrLarge" alt="QR code du clip"><p>Vise ce code avec l’appareil photo. Ouvre le lien, puis touche « Partager la vidéo ».</p><button class="action" id="phoneLink">Copier le lien du clip</button></dialog>
+<dialog id="info" aria-labelledby="sourceTitle"><div class="head"><h2 id="sourceTitle">Légende et crédits</h2><button class="small" data-close>Fermer ×</button></div>
+<textarea id="post" readonly rows="9" aria-label="Légende avec crédits"></textarea>
+<a id="source" target="_blank" rel="noopener noreferrer"></a><p>Vérifie les droits et conserve les crédits. Certaines applications demandent de coller la légende après le partage.</p>
+<button id="insideCopy" class="action primary">Copier la légende</button></dialog>
+<script>
+const clips={{ clips|tojson }},originURL={{ origin|tojson }}
+const $=id=>document.getElementById(id)
+const video=$('preview'),feedback=$('feedback'),mainButton=$('share'),label=$('shareText')
+const desktop=matchMedia('(min-width:761px) and (min-height:551px)')
+let current,file,blobURL,loading,connected=false,sharing=false,mode='link'
+const savedClips=readLocal('klipeDone',[])
+const completed=new Set(Array.isArray(savedClips)?savedClips:[])
+function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function todayIndex(){
+ const today=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+ const stored=readLocal('klipeFirstVisit',today)
+ const start=Number.isInteger(stored)?stored:today
+ try{localStorage.setItem('klipeFirstVisit',JSON.stringify(start))}catch{}
+ const startIndex=Math.max(0,today-start)%clips.length
+ for(let n=0;n<clips.length;n++){
+  const i=(startIndex+n)%clips.length
+  if(!completed.has(clips[i].id))return i
+ }
+ return startIndex
+}
+const suggested=clips[todayIndex()]
+function duration(c){return Math.floor(c.length/60)+' min '+String(Math.floor(c.length%60)).padStart(2,'0')}
+function publicLink(){return originURL+'/videos/'+current.slug}
+function caption(c){return c.headline+'\n'+c.post+'\n'+c.cta+'\n#'+c.tags.join(' #')+'\n\nExtrait adapté · '+c.author+'\n'+c.source+'\nCC BY https://creativecommons.org/licenses/by/4.0/'}
+function showMenu(open){
+ $('menu').hidden=!open;$('more').setAttribute('aria-expanded',String(open))
+}
+$('more').onclick=()=>showMenu($('menu').hidden)
+document.addEventListener('click',e=>{if(!e.target.closest('#more,#menu'))showMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){showMenu(false);$('more').focus()}})
+for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>button.closest('dialog').close()
+for(let n=0;n<105;n++){
+ const h=7+Math.pow(Math.abs(Math.sin(n*.13)),1.6)*(51+63*Math.abs(Math.sin(n*.43)))
+ $('pulse').insertAdjacentHTML('beforeend','<path d="M'+n*6+' '+(125-h)+'v'+2*h+'"/>')
+}
+function canSendFile(){
+ try{return !!(navigator.share&&navigator.canShare?.({files:[new File(['1'],'clip.mp4',{type:'video/mp4'})]}))}
+ catch{return false}
+}
+function setAction(){
+ const mobile=!desktop.matches
+ const allowShare=mode==='video'||mode==='loading'
+ const directPrimary=connected&&!allowShare
+ label.textContent=directPrimary?'Publier sur mes réseaux':mode==='loading'?'Préparation…':mode==='video'?'Partager la vidéo':navigator.share?'Partager le lien':'Copier le lien'
+ mainButton.disabled=sharing||mode==='loading'
+ $('direct').hidden=!connected
+ $('direct').textContent=directPrimary?'Partager le lien':'Publier sur mes réseaux'
+ $('direct').onclick=directPrimary?e=>{e.preventDefault();shareLink()}:null
+ $('qrBox').hidden=mobile
+ if(!$('qrBox').hidden)$('qr').src='/qr/'+current.slug+'.png'
+}
+async function prepare(c){
+ if(loading)loading.abort()
+ file=null;mode=canSendFile()?'loading':'link';setAction()
+ if(mode==='link')return
+ const task=new AbortController()
+ loading=task
+ const timer=setTimeout(()=>task.abort(),30000)
+ try{
+  const response=await fetch('/media/'+c.id+'.mp4',{signal:task.signal})
+  if(!response.ok||!response.headers.get('Content-Type')?.startsWith('video/mp4'))throw Error()
+  const blob=await response.blob()
+  if(loading!==task)return
+  const candidate=new File([blob],'Klipe-'+c.slug+'.mp4',{type:'video/mp4'})
+  if(!navigator.canShare({files:[candidate]}))throw Error()
+  file=candidate;mode='video'
+  if(video.paused&&!video.currentTime&&!video.controls){
+   blobURL=URL.createObjectURL(blob);video.src=blobURL
+  }
+ }catch{
+  if(loading!==task)return
+  mode='link';feedback.textContent='Vidéo indisponible pour le partage. Tu peux envoyer le lien.'
+ }finally{
+  clearTimeout(timer)
+  if(loading===task){loading=null;setAction()}
+ }
+}
+function select(c,update=true){
+ current=c;feedback.textContent='';video.pause();video.controls=false
+ video.removeAttribute('src');video.load()
+ if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null}
+ $('play').hidden=false
+ video.poster='/cover/'+c.id;video.setAttribute('aria-label',c.title)
+ $('title').textContent=c.title+(/^Pourquoi/.test(c.title)&&!c.title.endsWith('?')?' ?':'')
+ $('label').textContent=c===suggested?'Clip du jour':c.series
+ $('topic').textContent=c.topic;$('duration').textContent=duration(c)
+ $('source').href=c.source;$('source').textContent='Source · '+c.author+' ↗'
+ $('post').value=caption(c);$('direct').href='/studio#publier-'+c.id
+ if(update)history.replaceState(null,'','/?clip='+encodeURIComponent(c.slug))
+ prepare(c)
+}
+$('another').onclick=()=>select(clips[(clips.indexOf(current)+1)%clips.length])
+$('play').onclick=async()=>{
+ if(!video.hasAttribute('src'))video.src='/media/'+current.id+'.mp4'
+ video.controls=true;$('play').hidden=true
+ const c=current
+ try{await video.play()}catch(err){
+  if(current!==c||err.name==='AbortError')return
+  $('play').hidden=false;video.controls=false;video.removeAttribute('src')
+  feedback.textContent='Lecture interrompue. Touche la vidéo pour réessayer.'
+ }
+}
+video.onended=()=>{video.controls=false;$('play').hidden=false}
+$('all').onclick=()=>{
+ video.pause()
+ if(!$('shelf').childElementCount){
+  for(const c of clips){
+   const b=document.createElement('button'),img=document.createElement('img'),t=document.createElement('span')
+   img.src='/cover/'+c.id;img.alt='';img.loading='lazy'
+   t.textContent=c.topic+' · '+duration(c);b.dataset.id=c.id
+   b.append(img,t,c.title);b.onclick=()=>{$('chooser').close();select(c)}
+   $('shelf').append(b)
+  }
+ }
+ for(const b of $('shelf').children)b.setAttribute('aria-current',String(b.dataset.id===current.id))
+ $('chooser').showModal()
+}
+$('qrBox').onclick=()=>{video.pause();$('qrLarge').src=$('qr').src;$('onPhone').showModal()}
+$('read').onclick=()=>{video.pause();$('info').showModal()}
+async function copyText(value){
+ try{await navigator.clipboard.writeText(value);return true}
+ catch{
+  const el=document.createElement('textarea')
+  el.value=value;el.style='position:fixed;opacity:0'
+  const root=document.querySelector('dialog[open]')||document.body
+  root.appendChild(el);el.select()
+  try{return document.execCommand('copy')}catch{return false}finally{el.remove()}
+ }
+}
+async function copyCaption(){
+ if(await copyText(caption(current))){
+  $('info').close();feedback.textContent='Légende et crédits copiés.'
+ }else{if(!$('info').open)$('info').showModal();$('post').select()}
+}
+$('captionCopy').onclick=$('insideCopy').onclick=copyCaption
+async function copyLink(){
+ const link=publicLink()
+ if(await copyText(link)){feedback.textContent='Lien de la vidéo copié.';$('onPhone').close()}
+ else prompt('Copie ce lien pour partager le clip',link)
+}
+$('phoneLink').onclick=copyLink
+async function shareLink(){
+ video.pause()
+ if(!navigator.share)return copyLink()
+ try{await navigator.share({title:current.title,url:publicLink()})}
+ catch(err){if(err.name!=='AbortError')await copyLink()}
+}
+mainButton.onclick=async()=>{
+ if(sharing||mode==='loading')return
+ video.pause()
+ if(mode!=='video'){
+  if(connected){location.href='/studio#publier-'+current.id;return}
+  return shareLink()
+ }
+ const c=current
+ sharing=true;setAction();feedback.textContent=''
+ try{
+  const message={files:[file],title:c.title,text:caption(c)}
+  const payload=navigator.canShare(message)?message:{files:[file]}
+  await navigator.share(payload)
+  if(c===current)feedback.textContent='Vérifie la légende et les crédits avant de publier dans l’application.'
+ }catch(err){
+  if(err.name!=='AbortError'&&c===current){
+   mode='link';feedback.textContent='Le partage vidéo a échoué. Tu peux envoyer le lien du clip.'
+  }
+ }finally{sharing=false;setAction()}
+}
+desktop.addEventListener('change',setAction)
+const slug=new URLSearchParams(location.search).get('clip')
+select(clips.find(c=>c.slug===slug)||suggested,false)
+if(location.hash==='#connexion')feedback.textContent='Accès libre, sans inscription.'
+fetch('/api/quick',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(info=>{
+ if(info?.linked){connected=true;setAction()}
+}).catch(()=>{})
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+</script>
+</body></html>

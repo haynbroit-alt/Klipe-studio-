@@ -1,12 +1,17 @@
 # Klipe Studio
 Application Flask, Gunicorn et FFmpeg déployée sur Render. En local, lancer `docker build -t klipe .` puis `docker run -p 10000:10000 klipe` et ouvrir http://localhost:10000.
 
-## Fonctionnement
-Vingt clips verticaux d’au moins une minute sont fournis, avec les couvertures et les crédits. La sélection du jour alterne les sujets de la bibliothèque. Les mêmes extraits peuvent revenir. « Autre sélection » affiche trois autres suggestions.
+## Accueil sans inscription
+
+L’accueil affiche un seul clip vertical prêt à regarder. Un nouveau clip est proposé chaque jour depuis la première visite, en évitant les clips cochés dans le plan de diffusion. « Autre clip » passe au suivant et « Tous les clips » affiche les vingt vidéos. Le choix reste dans le lien du navigateur.
+
+Sur un téléphone compatible, « Partager la vidéo » transmet le MP4 en mémoire au menu de partage du système. La destination peut ignorer la légende. Utiliser « Copier la légende » et conserver les crédits dans l’application. Sur un ordinateur sans partage de fichiers, le QR code ouvre le même clip sur téléphone. Il ne contient aucun accès au compte. « Copier le lien » donne la page publique du clip. Sur un appareil compatible avec le seul partage de liens, le bouton indique « Partager le lien ».
+
+Les comptes déjà reliés permettent d’ouvrir directement la confirmation d’envoi. Le studio complet reste disponible depuis le menu ou /studio. Les anciennes adresses du planning, des clips et du parcours Google sont conservées. Aucune connexion au studio n’est nécessaire pour visualiser et partager les clips.
 
 ## Accès à Klipe sans configuration Google
 
-Ouvrir [Connexion](https://klipe-studio.onrender.com/#connexion) et choisir « Créer ma clé d’accès ». Le navigateur demande de confirmer avec le verrouillage de l’appareil. Sur un autre appareil, utiliser « J’ai déjà une clé d’accès » avec le même gestionnaire de clés ou un téléphone compatible. Klipe ne reçoit aucune donnée biométrique. La synchronisation dépend du navigateur et du gestionnaire choisi.
+Ouvrir [Connexion](https://klipe-studio.onrender.com/studio#connexion) et choisir « Créer ma clé d’accès ». Le navigateur demande de confirmer avec le verrouillage de l’appareil. Sur un autre appareil, utiliser « J’ai déjà une clé d’accès » avec le même gestionnaire de clés ou un téléphone compatible. Klipe ne reçoit aucune donnée biométrique. La synchronisation dépend du navigateur et du gestionnaire choisi.
 
 L’inscription protège les réseaux et le planning de l’espace invité utilisé. Ouvrir un compte existant ne fusionne pas deux espaces. Le compte reste connecté pendant 30 jours sauf déconnexion. Les favoris, missions et mesures sont propres au navigateur.
 

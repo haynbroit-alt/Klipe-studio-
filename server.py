@@ -57,7 +57,10 @@ def headers(r):
  r.headers['X-Frame-Options']='DENY'
  if request.path.startswith('/api/'):r.headers['Cache-Control']='no-store'
  return r
-@app.get('/')
+from easy import install_easy
+install_easy(app,library)
+
+@app.get('/studio')
 def index():return send_file('index.html',max_age=0)
 @app.get('/healthz')
 def health():return {'ok':True,'sources':len(library),'ready':sum(status(k)=='ready' for k in list(library))}

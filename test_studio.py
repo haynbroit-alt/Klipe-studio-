@@ -59,3 +59,17 @@ class Studio(unittest.TestCase):
    self.assertIn(a['source'],page)
    self.assertIn('Abonne-toi',a['cta'])
    self.assertEqual(len(a['tags']),3)
+ def test_quick_home(self):
+  home=self.app.get('/')
+  self.assertEqual(home.status_code,200)
+  self.assertIn('Partager la vidéo',home.text)
+  self.assertIn('Autre clip',home.text)
+  self.assertNotIn('Créer ma clé',home.text)
+  self.assertEqual(self.app.get('/api/quick').json,{'linked':False})
+  with self.app.get('/studio') as studio:
+   self.assertIn('id="accessDialog"',studio.text)
+  for a in self.items:
+   r=self.app.get('/qr/'+a['slug']+'.png')
+   self.assertEqual(r.mimetype,'image/png')
+   self.assertTrue(r.data.startswith(b'\x89PNG'))
+  self.assertEqual(self.app.get('/qr/externe.png').status_code,404)

@@ -150,6 +150,15 @@ def install_direct(app,library,permanent,output):
         except Exception:
             return {'ok':False},503
 
+    @app.get('/api/quick')
+    def quick_status():
+        # Anonymous visitors never need a session or a remote lookup.
+        try:
+            owner=workspace()
+            return {'linked':bool(owner and queue('list',owner=owner)['accounts'])}
+        except Exception:
+            return {'linked':False}
+
     @app.post('/api/direct')
     def direct():
         request.max_content_length=32768
