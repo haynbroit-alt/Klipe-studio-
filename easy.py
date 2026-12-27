@@ -2,8 +2,9 @@
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
-from flask import abort, render_template_string, Response, jsonify
+from flask import send_file, abort, render_template_string, Response, jsonify
 from PIL import Image, ImageDraw
+from motion import art
 from audience import ORIGIN, editorial
 
 template = Path('easy.html').read_text()
@@ -25,8 +26,12 @@ def install_easy(app, library):
     clips = []
     for uid, article in sorted(editorial.items(), key=lambda row: row[1]['day']):
         a = library[uid]
-        clips.append({**article, **{k:a[k] for k in ('id','title','topic','length','author','source','post')}})
+        clips.append({**article, "accent": "#"+art(a)[1], **{k:a[k] for k in ('id','title','topic','length','author','source','post')}})
 
+
+    @app.get('/fonts/manrope.woff2')
+    def manrope():
+        return send_file('fonts/manrope.woff2', mimetype='font/woff2', max_age=604800)
 
     @app.get('/')
     def easy_home():

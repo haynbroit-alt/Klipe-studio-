@@ -10,7 +10,11 @@
     "series": "Nos écrans et nous",
     "cta": "Abonne-toi pour décoder tes réseaux.",
     "episode": 1,
-    "day": 1
+    "day": 1,
+    "display": [
+      "Pourquoi TikTok zappe",
+      "tes abonnements ?"
+    ]
   },
   "31cf94b5-7bc9-423b-aeaf-51b6e9009eee": {
     "slug": "notifications-rouges",
@@ -23,7 +27,11 @@
     "series": "Nos écrans et nous",
     "cta": "Abonne-toi pour décoder tes réseaux.",
     "episode": 2,
-    "day": 5
+    "day": 5,
+    "display": [
+      "Pourquoi tes notifications",
+      "sont rouges"
+    ]
   },
   "31cf94b5-7bc9-423b-aeaf-51b6e9009eee-2": {
     "slug": "demander-des-likes",
@@ -36,7 +44,11 @@
     "series": "Nos écrans et nous",
     "cta": "Abonne-toi pour décoder tes réseaux.",
     "episode": 3,
-    "day": 9
+    "day": 9,
+    "display": [
+      "D’où vient cette envie",
+      "de tout liker ?"
+    ]
   },
   "3cad3b85-84b6-4689-ba03-5efd23bb274e-3": {
     "slug": "smartphone-fascination",
@@ -49,7 +61,11 @@
     "series": "Nos écrans et nous",
     "cta": "Abonne-toi pour décoder tes réseaux.",
     "episode": 4,
-    "day": 13
+    "day": 13,
+    "display": [
+      "Pourquoi ton téléphone",
+      "te fascine"
+    ]
   },
   "7cb3da72-5673-4d31-98b4-4b0e853ee818": {
     "slug": "fausses-informations",
@@ -62,7 +78,11 @@
     "series": "Nos écrans et nous",
     "cta": "Abonne-toi pour décoder tes réseaux.",
     "episode": 5,
-    "day": 17
+    "day": 17,
+    "display": [
+      "Et si on remontait",
+      "à la source des intox ?"
+    ]
   },
   "2c7b946b-90be-4744-b923-0710490a668a": {
     "slug": "generosite-egoisme",
@@ -75,7 +95,11 @@
     "series": "Nos choix au quotidien",
     "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
     "episode": 1,
-    "day": 2
+    "day": 2,
+    "display": [
+      "Donner, c’est aussi",
+      "penser à soi ?"
+    ]
   },
   "98263f52-29aa-4914-819c-e49c6ac14b67": {
     "slug": "dilemme-du-prisonnier",
@@ -88,7 +112,11 @@
     "series": "Nos choix au quotidien",
     "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
     "episode": 2,
-    "day": 6
+    "day": 6,
+    "display": [
+      "Deux rivaux peuvent-ils",
+      "se faire confiance ?"
+    ]
   },
   "75e2806c-73ca-419b-8f57-3cdc8dd96f12": {
     "slug": "train-avion-prix",
@@ -101,7 +129,11 @@
     "series": "Nos choix au quotidien",
     "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
     "episode": 3,
-    "day": 10
+    "day": 10,
+    "display": [
+      "Pourquoi l’avion bat",
+      "le train sur les prix"
+    ]
   },
   "3cad3b85-84b6-4689-ba03-5efd23bb274e": {
     "slug": "tout-numeriser",
@@ -114,7 +146,11 @@
     "series": "Nos choix au quotidien",
     "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
     "episode": 4,
-    "day": 14
+    "day": 14,
+    "display": [
+      "Et si on arrêtait de",
+      "tout numériser ?"
+    ]
   },
   "1536abde-5db9-4315-86d7-96bba8e7f8a9": {
     "slug": "formulaires-etat",
@@ -127,7 +163,11 @@
     "series": "Nos choix au quotidien",
     "cta": "Abonne-toi pour comprendre nos choix du quotidien.",
     "episode": 5,
-    "day": 18
+    "day": 18,
+    "display": [
+      "Le point commun entre",
+      "les impôts et les Lego"
+    ]
   },
   "3fe83938-fda8-4add-9812-fc6c80a9868d": {
     "slug": "jeu-video-graphismes",
@@ -140,7 +180,11 @@
     "series": "Coulisses de la tech",
     "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
     "episode": 1,
-    "day": 3
+    "day": 3,
+    "display": [
+      "Pourquoi la 3D rétro",
+      "revient en force"
+    ]
   },
   "3fe83938-fda8-4add-9812-fc6c80a9868d-2": {
     "slug": "cout-du-realisme-jeux-video",
@@ -153,7 +197,11 @@
     "series": "Coulisses de la tech",
     "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
     "episode": 2,
-    "day": 7
+    "day": 7,
+    "display": [
+      "Quand le réalisme",
+      "coûte trop cher"
+    ]
   },
   "c670c207-ff0f-48e0-9cab-b2dfb8dec7eb": {
     "slug": "alternatives-figma",
@@ -166,7 +214,11 @@
     "series": "Coulisses de la tech",
     "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
     "episode": 3,
-    "day": 11
+    "day": 11,
+    "display": [
+      "Peut-on se passer",
+      "de Figma ?"
+    ]
   },
   "86ad90c4-8edb-4c0f-ac58-168d8fe7190f": {
     "slug": "creation-wallabag",
@@ -179,7 +231,11 @@
     "series": "Coulisses de la tech",
     "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
     "episode": 4,
-    "day": 15
+    "day": 15,
+    "display": [
+      "L’appli née d’une peur",
+      "de tout perdre"
+    ]
   },
   "5bae4700-e60e-47d1-a767-7cdd715234d3": {
     "slug": "assistant-ia-vocal",
@@ -192,7 +248,11 @@
     "series": "Coulisses de la tech",
     "cta": "Abonne-toi pour découvrir les coulisses de la tech.",
     "episode": 5,
-    "day": 19
+    "day": 19,
+    "display": [
+      "L’IA va-t-elle faire",
+      "disparaître les boutons ?"
+    ]
   },
   "e1b6b254-4895-4db0-a0e4-9457e0b7aa32": {
     "slug": "titanic-reedition",
@@ -205,7 +265,11 @@
     "series": "Histoires inattendues",
     "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
     "episode": 1,
-    "day": 4
+    "day": 4,
+    "display": [
+      "Ce qu’on apprend encore",
+      "sur le Titanic"
+    ]
   },
   "027f195e-52cf-4a0a-a6be-8a179aacc574": {
     "slug": "luxe-francais",
@@ -218,7 +282,11 @@
     "series": "Histoires inattendues",
     "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
     "episode": 2,
-    "day": 8
+    "day": 8,
+    "display": [
+      "Comment le luxe français",
+      "a séduit le monde"
+    ]
   },
   "0692e303-09eb-49d1-a992-8cb0699e93bb": {
     "slug": "compression-gif-1995",
@@ -231,7 +299,11 @@
     "series": "Histoires inattendues",
     "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
     "episode": 3,
-    "day": 12
+    "day": 12,
+    "display": [
+      "En 1995, chaque couleur",
+      "pesait lourd"
+    ]
   },
   "31cf94b5-7bc9-423b-aeaf-51b6e9009eee-3": {
     "slug": "fil-actualite-papier",
@@ -244,7 +316,11 @@
     "series": "Histoires inattendues",
     "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
     "episode": 4,
-    "day": 16
+    "day": 16,
+    "display": [
+      "Le fil d’actu existait",
+      "avant Internet ?"
+    ]
   },
   "0b150e32-ae18-4a6a-a0f3-b9720bb97648": {
     "slug": "souris-ecran-tactile",
@@ -257,6 +333,10 @@
     "series": "Histoires inattendues",
     "cta": "Abonne-toi pour découvrir d’autres histoires surprenantes.",
     "episode": 5,
-    "day": 20
+    "day": 20,
+    "display": [
+      "À quoi sert un écran",
+      "sur une souris ?"
+    ]
   }
 }

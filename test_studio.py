@@ -7,6 +7,26 @@ class Studio(unittest.TestCase):
   server.latest=time.time()
   self.app=server.app.test_client()
   self.items=self.app.get('/api/library').get_json()['items']
+ def test_visual_edition(self):
+  from motion import typography,art
+  from PIL import Image
+  colors=set()
+  for a in self.items:
+   article=server.library[a['id']]
+   self.assertEqual(len(a['display']),2)
+   day,color,(first,last,*_)=art(article)
+   self.assertEqual(day,a['day'])
+   colors.add(color)
+   with Image.open(server.cover(a['id'])) as poster:
+    self.assertEqual(poster.size,(720,1280))
+   for is_cover in (True,False):
+    overlay=typography(article,is_cover)
+    for phrase in (first,last,'CC BY'):
+     self.assertIn(phrase,overlay)
+    self.assertEqual('ABONNE-TOI' in overlay,not is_cover)
+  self.assertEqual(len(colors),4)
+  with self.app.get('/fonts/manrope.woff2') as webfont:
+   self.assertTrue(webfont.data.startswith(b'wOF2'))
  def test_media(self):
   self.assertGreaterEqual(len(self.items),20)
   for a in self.items:

@@ -3,11 +3,19 @@ Application Flask, Gunicorn et FFmpeg déployée sur Render. En local, lancer `d
 
 ## Accueil sans inscription
 
-L’accueil affiche un seul clip vertical prêt à regarder. Un nouveau clip est proposé chaque jour depuis la première visite, en évitant les clips cochés dans le plan de diffusion. « Autre clip » passe au suivant et « Tous les clips » affiche les vingt vidéos. Le choix reste dans le lien du navigateur.
+L’accueil affiche un seul clip vertical prêt à regarder. Un nouveau clip est proposé chaque jour depuis la première visite, en évitant les clips cochés dans le plan de diffusion. Balayer la couverture vers la gauche ou la droite permet de changer de clip avant la lecture. « Autre clip » passe au suivant et « Tous les clips » affiche les vingt vidéos. Le choix reste dans le lien du navigateur.
 
 Sur un téléphone compatible, « Partager la vidéo » transmet le MP4 en mémoire au menu de partage du système. La destination peut ignorer la légende. Utiliser « Copier la légende » et conserver les crédits dans l’application. Si le navigateur intégré à une application bloque le partage de fichiers, ouvrir « Comment partager la vidéo entière ? » puis copier le lien du même clip vers Safari ou Chrome sur le téléphone. Un raccourci facultatif vers Klipe est accessible dans le menu mobile. « Copier le lien » donne la page publique du clip. Sur un appareil compatible avec le seul partage de liens, le bouton indique « Partager le lien ».
 
 Les comptes déjà reliés permettent d’ouvrir directement la confirmation d’envoi. Le studio complet reste disponible depuis le menu ou /studio. Les anciennes adresses du planning, des clips et du parcours Google sont conservées. Aucune connexion au studio n’est nécessaire pour visualiser et partager les clips.
+
+## Habillage vidéo
+
+Les 20 extraits de la sélection ont une couverture verticale et un montage 720 × 1280. Les champs `display` de `editorial.json` servent aux titres courts sur le téléphone. Les titres de référencement et les légendes restent indépendants. Les séries se distinguent par leur couleur.
+
+`motion.py` définit le cadrage, les accroches, les animations ASS, les crédits et le rendu FFmpeg. Pour refaire un rendu à partir des pistes sources autorisées, appeler `compose(article, pistes, destination)` avec l’entrée de `catalog.json` et les chemins locaux `video` et `audio`. Pour une couverture JPEG, ajouter `poster=True`. Les horaires des sous-titres reposent sur les segments de la transcription d’origine. La durée est répartie selon la longueur du texte lorsqu’un segment est scindé. Le mot mis en couleur est choisi selon sa longueur.
+
+Les polices Anton et Manrope sont fournies sous licence SIL OFL dans `fonts/`. La version web de Manrope est un sous-ensemble WOFF2 servi localement. Les deux fichiers TTF sont utilisés par le moteur de rendu.
 
 ## Accès à Klipe sans configuration Google
 
