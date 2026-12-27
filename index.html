@@ -111,25 +111,81 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 @media(max-width:700px){.bar{height:auto;flex-wrap:wrap;padding-top:13px}nav{width:100%;order:3;justify-content:space-between;gap:0}nav button{font-size:13px;padding:10px 5px}#total{font-size:13px;padding:9px 12px}main{padding-top:16px}#hero{display:flex;flex-direction:column-reverse;border-radius:20px;background:radial-gradient(ellipse at 65% 24%,#7046af,transparent 58%),#1d1b27}#stage{height:218px;width:100%;transform:none;margin-top:11px}.poster{left:50%;width:110px}.play{width:36px;height:36px}#lead{padding:13px 15px 21px;text-align:center;width:100%}.label,#lead .actions{justify-content:center}h1{font-size:36px;margin:12px 0;letter-spacing:-1.7px}h1 span{white-space:nowrap}#lead p{font-size:13px}#lead .actions{margin-top:16px;gap:6px}#quick,#mix{padding:12px 10px}#collection{margin-top:24px}#wave{width:100%;top:1%;height:50%}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}article{border-radius:13px}article section{padding:11px}article h3{font-size:15px}article small{font-size:9px}article .row button{font-size:12px;padding:9px 6px}article .row button svg{width:16px}article .row button:first-child svg{display:none}.find,.find input{width:100%}.filters{padding:11px 0 16px}.filters button{padding:8px 13px}h2{font-size:24px}#layout{display:block}video{max-height:44dvh}dialog{padding:15px}.thumb .play{display:grid;opacity:1;top:unset;bottom:9px;left:9px;transform:none;width:29px;height:29px}.pin{width:30px;height:30px;top:6px;right:6px}#notice{width:max-content;max-width:90%}}
 @media(max-width:370px){article .row{flex-wrap:wrap}article .row button{flex:1}#mix span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#network{margin-left:auto;border:1px solid #494950;background:transparent}
+#total{margin-left:0}
+#trio{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#trio:empty{display:none}
+#trio button{font-size:12px;padding:8px 11px;color:#c1bfce}
+#trio .chosen{background:var(--accent);color:#101509}
+#shareNote:empty,#outcome:empty{display:none}
+#outcome,#shareNote,#connectState{margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}
+#shareNote,#connectState,#outcome,#publish p,#connections p{font-size:14px;line-height:1.55}
+#publish p,#connections p{margin:12px 0}
+#publish label,#connections label{margin-top:12px}
+#publish .destination,#publish .agree{display:flex;gap:12px;align-items:center;margin:8px 0;padding:12px;background:#23232d;border:1px solid #373742;border-radius:12px;cursor:pointer}
+#publish .destination:has(:checked){border-color:var(--accent);background:#253022}
+#publish input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent);flex:none}
+.destination span{min-width:0;overflow-wrap:anywhere}
+#publish summary{padding:9px 0}
+#consentBox,#connectForm{margin:12px 0}
+#publish .primary,#connectForm button{width:100%}
+#outcome a,#connections a,#publish p a{display:inline;padding:0;background:none;color:var(--accent);text-decoration:underline}
+#connectForm input{font-family:monospace}
+#links{display:flex;flex-direction:column;gap:8px;align-items:start}
+#linked{white-space:pre-line}
+#native{color:var(--accent)}
+#send:disabled{opacity:.55;cursor:not-allowed}
+#grid article .row button{background:#292c32;color:#e3ffc0}
+#grid article .row button:hover{background:var(--accent);color:#15151a}
+#publish .mini{width:56px;height:78px;border-radius:8px;object-fit:cover}
+#summary{display:flex;gap:14px;align-items:center;margin:16px 0;font-weight:600}
+#publish #outcome{color:#f1eef9}
+.filters{flex-wrap:wrap}
+@media(max-width:980px){.bar{gap:10px}#network,#total{padding:9px 10px;font-size:13px}nav button{font-size:13px}nav{gap:3px}}
+@media(max-width:800px){.bar{height:auto;flex-wrap:wrap;padding-top:13px}nav{width:100%;order:3;justify-content:space-between}nav button{padding:10px 6px}.filters{flex-wrap:nowrap}}
+@media(max-width:480px){.bar{gap:5px}#network,#total{font-size:12px;padding:9px}#network svg,#total svg{display:none}#detail #layout{margin-top:10px}#trio button{font-size:11px;padding:7px}#native{padding:12px}#detail video{max-height:34dvh}#ledger .money b{font-size:18px}}
 </style></head>
 <body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#c5fc78"/><path d="M10 9h6v22h-6zM17 18l8-9h7L22 20l10 11h-8l-7-9z" fill="#101014"/></svg>Klipe</div>
 <nav><button class="selected" data-page="Studio"><i data-icon="grid"></i>Studio</button><button data-page="Favoris"><i data-icon="pin"></i>Favoris <em id="saved"></em></button><button data-page="Explorer"><i data-icon="compass"></i>Explorer</button></nav>
-<button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button></div></header>
+<button id="network" onclick="accountsUI()"><i data-icon="share"></i>Réseaux</button><button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button></div></header>
 <main><section id="hero">
 <svg id="wave" viewBox="0 0 700 340" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="lead"><div class="label"><i data-icon="stars"></i>Sélection du jour</div>
 <h1>3 clips prêts <br><span>à publier.</span></h1>
-<p>MP4 verticaux, couvertures, sous-titres et légendes.</p>
-<div class="actions"><button id="quick" class="primary" disabled><i data-icon="down"></i>Télécharger les 3</button><button id="mix" disabled aria-label="Autre sélection"><i data-icon="shuffle"></i><span>Autre sélection</span></button></div>
+<p>Choisis un clip et envoie-le sur tes réseaux.</p>
+<div class="actions"><button id="quick" class="primary" disabled><i data-icon="share"></i>Publier un clip</button><button id="mix" disabled aria-label="Autre sélection"><i data-icon="shuffle"></i><span>Autre sélection</span></button></div>
 </div><div id="stage"></div></section>
 <section id="collection"><div class="row"><h2><span id="name">Bibliothèque</span><span id="count"></span></h2>
 <div class="find"><i data-icon="search"></i><input id="search" type="search" placeholder="Rechercher un sujet…" aria-label="Rechercher un sujet ou une phrase"></div></div>
 <div class="filters" id="tabs"></div><div id="help"></div><div id="grid">Ouverture du studio…</div></section>
 <footer>Conserve les crédits, vérifie les sous-titres et les droits des tiers avant publication. <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.fr">Licence CC BY ↗</a></footer>
 </main><div role="status" id="notice" hidden></div>
-<dialog id="detail"><div class="row"><small id="topic"></small><button onclick="detail.close()">Fermer ×</button></div><div id="layout"><div><video controls playsinline id="movie"></video><p id="state"></p></div><div><h2 id="heading"></h2><p id="by"></p><div class="actions"><button class="primary" id="produce"></button><button id="one">Kit complet ↓</button></div>
-<h3>Légende et crédits</h3><textarea rows="6" id="copytext" aria-label="Légende"></textarea><div class="actions"><button id="copy">Copier</button><button id="rewrite">✦ Améliorer avec l’IA locale</button></div><p id="ai"></p><details><summary>Transcription automatique</summary><p id="words"></p></details></div></div></dialog>
+<dialog id="detail"><div class="row"><small id="topic"></small><button onclick="detail.close()">Fermer ×</button></div><div id="trio"></div><div id="layout"><div><video controls playsinline id="movie"></video><p id="state"></p></div><div><h2 id="heading"></h2><p id="by"></p><div class="actions"><button class="primary" id="produce"></button><button id="native" hidden></button></div>
+<p id="shareNote" role="status"></p><h3>Légende</h3><textarea rows="6" id="copytext" aria-label="Légende"></textarea><div class="actions"><button id="copy">Copier</button><button id="rewrite">✦ Améliorer avec l’IA locale</button></div><p id="ai"></p><details><summary>Transcription automatique</summary><p id="words"></p></details></div></div></dialog>
+<dialog id="connections"><div class="row"><h2>Mes réseaux</h2><button onclick="connections.close()">Fermer ×</button></div>
+<p>Sur téléphone, « Partager » envoie la vidéo à une appli compatible sans l’enregistrer. Pour publier ou programmer depuis le studio, connecte tes comptes via Zernio.</p>
+<details><summary>10 réseaux pris en charge</summary><p>Instagram Reels, TikTok, YouTube Shorts, Facebook Reels, LinkedIn, Threads, Pinterest, Reddit, Telegram et Bluesky. Les options dépendent du type de compte et de ses autorisations.</p></details><div id="links"><a href="https://zernio.com/dashboard" target="_blank" rel="noopener">1. Relier mes réseaux sur Zernio ↗</a><a href="https://zernio.com/dashboard/api-keys" target="_blank" rel="noopener">2. Créer une clé de publication ↗</a></div>
+<p>Jusqu’à deux comptes inclus selon <a href="https://docs.zernio.com/pricing/social" target="_blank" rel="noopener">le tarif de Zernio</a>. Au-delà, le fournisseur peut facturer. X est exclu des envois directs pour éviter les frais par appel.</p>
+<form id="connectForm"><label>Clé API Zernio<input type="password" id="secret" autocomplete="off" spellcheck="false" required placeholder="Colle ta clé ici"></label>
+<button class="primary" id="loginBtn">Afficher mes comptes</button></form>
+<p>La clé est envoyée uniquement à Zernio. Elle reste en mémoire dans cet onglet jusqu’au rechargement ou à la déconnexion.</p>
+<div id="connectState" role="status"></div><p id="linked"></p>
+<div class="actions"><button id="unlink" hidden>Déconnecter Klipe</button><button id="resume" class="primary" hidden>Continuer</button></div>
+</dialog>
+<dialog id="publish"><div class="row"><h2>Publication</h2><button id="closePost" onclick="publish.close()">Fermer ×</button></div>
+<div id="summary"></div>
+<form id="postForm">
+<div id="destinations"></div>
+<div id="special"></div>
+<label>Légende<textarea id="postCaption" rows="6" required maxlength="2200"></textarea></label>
+<label>Quand publier ?<select id="when"><option value="now">Maintenant</option><option value="later">Programmer à une date précise</option></select></label>
+<label id="dateBox" hidden>Heure de ton appareil<input type="datetime-local" id="postDate"></label>
+<p id="audience"></p>
+<div id="consentBox"><label class="agree"><input id="consent" type="checkbox" required>J’ai vérifié l’aperçu, les crédits et les droits. J’autorise la publication sur les comptes cochés.</label></div>
+<button type="submit" class="primary" id="send" disabled>Publier maintenant</button>
+</form>
+<div role="status" id="outcome"></div><button id="verify" hidden>Actualiser le statut</button>
+</dialog>
 <dialog id="directory"><div class="row"><strong id="channel"></strong><button onclick="directory.close()">Fermer ×</button></div><iframe id="player" allowfullscreen></iframe><p>Lecture selon les conditions de la plateforme. L’accès à un lecteur ne vaut pas autorisation de montage.</p><a id="official" target="_blank" rel="noopener">Ouvrir la chaîne ↗</a></dialog>
 <dialog id="ledger"><div class="row"><h2>Mon activité</h2><button onclick="ledger.close()">Fermer ×</button></div>
 <div class="money"><div>Encaissé<b id="received"></b></div><div>Reste à recevoir<b id="due"></b></div><div>Vues déclarées<b id="seen"></b></div></div>
@@ -161,6 +217,7 @@ const sources={
 const uploads={MrBeast:'UUX6OQ3DkcsbYNE6H8uQQuVA',Squeezie:'UUWeg2Pkate69NFdBeuRFTAw',ScienceEtonnante:'UUsiH-sJG5xBaFB5R2nt3Dkw',lexfridman:'UUJIfeSCssxSC_Dhc5s7woww',TheDiaryOfACEO:'UUWYPA30bCi9rMpU97rLswjQ',FirstWeFeast:'UUQOQ3RxX_o-B-68wSKdcWaw',thinkerview:'UUsE8r0xHqKFnThb3CShj7HQ'}
 const $=id=>document.getElementById(id)
 const paths={
+ share:'M21 3L3 10L11 13L14 21L21 3ZM11 13L21 3',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  pin:'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z',
  down:'M12 3V15M7 10L12 15L17 10M4 16V20H20V16',
@@ -227,11 +284,6 @@ function backup(){
  saveAs(url,'Missions-Klipe.csv');setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 refresh();quote()
-function getPack(arr){
- const qs=new URLSearchParams()
- for(let a of arr)qs.append('id',a.id)
- saveAs('/pack?'+qs,'Klipe-'+arr.length+'-clips.zip')
-}
 function thumbnail(a){
  let img=new Image()
  img.src=a.cover?'/cover/'+a.id:a.image;img.alt=''
@@ -240,12 +292,16 @@ function thumbnail(a){
 function selection(){
  const ready=items.filter(a=>a.status==='ready'&&a.cover)
  if(ready.length<3){hero.hidden=true;return}
- // Each group contains three distinct topics and all groups rotate in local time.
- let date=new Date(),day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)
- const series=[[1,0,2],[5,6,8],[4,3,9],[7,2,1],[9,0,6],[3,5,4]]
- let group=series[(day+rotation)%series.length]
- pack=group.map(i=>ready[i%ready.length])
- if(new Set(pack).size<3)pack=ready.slice(0,3)
+ const days=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
+ const ordered=ready.slice(10).flatMap((a,i)=>[a,ready[i]]).filter(Boolean)
+ const source=ready.length===20?ordered:ready
+ const start=((days+rotation)*3)%source.length
+ pack=[]
+ for(let i=0;i<source.length&&pack.length<3;i++){
+  const a=source[(start+i)%source.length]
+  if(!pack.some(b=>a.topic===b.topic||a.source===b.source))pack.push(a)
+ }
+ if(pack.length<3)pack=source.slice(0,3)
  stage.replaceChildren()
  for(let a of pack){
   let b=node('button','',()=>inspect(a));b.className='poster';b.title=a.title;b.setAttribute('aria-label','Lire · '+a.title)
@@ -253,7 +309,7 @@ function selection(){
  }
  quick.disabled=mix.disabled=false
 }
-quick.onclick=()=>getPack(pack)
+quick.onclick=()=>inspect(pack[1])
 mix.onclick=()=>{rotation++;selection()}
 function change(p){
  page=p;search.value='';tab=page==='Explorer'?'Podcasts':'Tout';display()
@@ -272,7 +328,7 @@ function display(){
  saved.textContent=stars.size||''
  hero.hidden=page!=='Studio'||pack.length<3
  for(let b of document.querySelectorAll('nav button'))b.classList.toggle('selected',b.dataset.page===page)
- let categories=explore?Object.keys(sources):['Tout',...new Set(items.map(a=>a.topic))]
+ let categories=explore?Object.keys(sources):['Tout','Nouveautés',...new Set(items.map(a=>a.topic))]
  tabs.replaceChildren()
  for(let n of categories){
   let b=node('button',n,()=>{tab=n;display()})
@@ -282,9 +338,9 @@ function display(){
  grid.replaceChildren()
  const matches=t=>norm(t).includes(norm(search.value.trim()))
  help.textContent=explore?'Repérage uniquement. Ces chaînes ne fournissent pas de fichiers autorisés au montage.':''
- if(!explore)for(let a of items){
+ if(!explore)for(let a of [...items.slice(10),...items.slice(0,10)]){
   if(page==='Favoris'&&!stars.has(a.id))continue
-  if(tab==='MP4 prêts'&&a.status!=='ready'||!['Tout','Podcasts','MP4 prêts'].includes(tab)&&tab!==a.topic||!matches([a.title,a.author,a.name,a.topic,a.text].join(' ')))continue
+  if(tab==='Nouveautés'&&items.indexOf(a)<10||!['Tout','Nouveautés'].includes(tab)&&tab!==a.topic||!matches([a.title,a.author,a.name,a.topic,a.text].join(' ')))continue
   const card=node('article',''),thumb=node('div',''),view=node('button','',()=>inspect(a)),body=node('section',''),row=node('div','')
   thumb.className='thumb';view.append(thumbnail(a));view.setAttribute('aria-label','Lire · '+a.title)
   view.insertAdjacentHTML('beforeend','<span class="play">'+icon('play')+'</span><span class="duration">'+fmt(a.length)+'</span>')
@@ -292,9 +348,8 @@ function display(){
   pin.title=stars.has(a.id)?'Retirer des favoris':'Ajouter aux favoris';pin.setAttribute('aria-label',pin.title)
   thumb.append(view,pin);body.append(node('small',a.topic),node('h3',a.title))
   row.className='row'
-  let btn=node('button',action(a),()=>run(a));btn.insertAdjacentHTML('afterbegin',icon('down'))
-  let kit=node('button','',()=>getPack([a]));kit.title='Télécharger le kit complet';kit.setAttribute('aria-label',kit.title);kit.innerHTML=icon('box');kit.hidden=a.status!=='ready'
-  row.append(btn,kit);body.append(row);card.append(thumb,body);grid.append(card)
+  let btn=node('button',action(a),()=>run(a));btn.insertAdjacentHTML('afterbegin',icon('share'))
+  row.append(btn);body.append(row);card.append(thumb,body);grid.append(card)
  }
  if(explore)for(let [title,category,id] of sources[tab]){
   if(!matches(title+category))continue
@@ -314,26 +369,31 @@ function watch(name,id){
  channel.textContent=name;official.href=link;player.src=embed;directory.showModal()
 }
 directory.onclose=()=>player.removeAttribute('src')
-function action(a){return {ready:'Télécharger',queued:'En attente…',rendering:'Montage en cours…',failed:'Réessayer',available:'Créer mon clip'}[a.status]}
-function download(a){saveAs('/media/'+a.id+'?download','Klipe-'+a.id+'.mp4')}
+function action(a){return {ready:'Publier',queued:'En attente…',rendering:'Montage en cours…',failed:'Réessayer',available:'Créer mon clip'}[a.status]}
+
 const credits=a=>'\n\n'+a.credits
 function inspect(a){
- active=a;topic.textContent=a.topic+' · '+fmt(a.length);heading.textContent=a.title
+ if(active!==a){movie.pause();movie.removeAttribute('src');movie.load()}
+ active=a;trio.replaceChildren()
+ if(pack.includes(a))for(const item of pack){
+  const btn=node('button',item.topic,()=>inspect(item));btn.classList.toggle('chosen',item===a);trio.append(btn)
+ }
+ topic.textContent=a.topic+' · '+fmt(a.length);heading.textContent=a.title
  let link=node('a','Source originale ↗');link.href=a.source;link.target='_blank';link.rel='noopener'
  by.replaceChildren(a.author+' · ',link)
- copytext.value=(a.post||a.title)+credits(a);one.onclick=()=>getPack([a]);words.textContent=a.text
+ copytext.value=(a.post||a.title)+credits(a);words.textContent=a.text
  ai.textContent='Option gratuite sur Chrome compatible. Le premier usage peut nécessiter le téléchargement du modèle Gemini Nano.'
- rewrite.disabled=false;produce.onclick=()=>run(a);showState()
+ rewrite.disabled=false;produce.onclick=()=>a.status==="ready"?composer(a):run(a);showState();prepareShare(a)
  if(!detail.open)detail.showModal();if(a.status==="ready")movie.play().catch(()=>{})
 }
 function showState(){
  let a=active;if(!a)return
  produce.textContent=action(a);produce.disabled=['queued','rendering'].includes(a.status)
- one.hidden=movie.hidden=a.status!=='ready'
+ movie.hidden=a.status!=='ready'
  if(!movie.hidden&&!movie.getAttribute('src'))movie.src='/media/'+a.id
  state.textContent=({ready:'MP4 · 720 × 1280 · '+fmt(a.length),available:'Passage choisi à '+fmt(a.start)+' dans une émission de '+fmt(a.duration)+'.',failed:'La source ou le rendu est indisponible. Réessaie ou choisis un MP4 prêt.',queued:'En attente sur le serveur…',rendering:'Montage sur le serveur. Cela peut prendre plusieurs minutes.'})[a.status]
 }
-detail.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load();active=null}
+detail.onclose=()=>{sharedFile=null;movie.pause();movie.removeAttribute('src');movie.load();active=null}
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(copytext.value);copy.textContent='Copié ✓';setTimeout(()=>copy.textContent='Copier',1800)}catch{copytext.select();document.execCommand('copy')}}
 rewrite.onclick=async()=>{
  const a=active;let session;rewrite.disabled=true
@@ -356,21 +416,240 @@ async function poll(a){
    a.status=(await (await fetch('/api/clip/'+a.id)).json()).status
   }
   display();showState()
-  if(a.status==='ready'){tell('Montage terminé · '+a.title);download(a)}
+  if(a.status==='ready'){tell('Montage terminé · '+a.title);if(active===a)prepareShare(a)}
  }catch{tell('Connexion interrompue. Actualise la bibliothèque.')}finally{waiting.delete(a.id)}
 }
 async function run(a){
- if(a.status==='ready')return download(a)
+ if(a.status==='ready')return inspect(a)
  try{
   if(!waiting.has(a.id))a.status=(await (await fetch('/api/clip/'+a.id,{method:'POST',headers:{'X-Klipe':'studio'}})).json()).status
-  if(a.status==='ready')return download(a)
+  if(a.status==='ready')return inspect(a)
   display();inspect(a);poll(a)
  }catch{tell('Serveur temporairement indisponible. Réessaie.')}
 }
+// The credential is scoped to the current document. No key is sent to Klipe.
+const networks={instagram:'Instagram Reels',facebook:'Facebook Reels',youtube:'YouTube Shorts',tiktok:'TikTok',linkedin:'LinkedIn',threads:'Threads',telegram:'Telegram',bluesky:'Bluesky',pinterest:'Pinterest',reddit:'Reddit'}
+let sharedFile=null,shareGeneration=0
+async function prepareShare(a){
+ const generation=++shareGeneration
+ sharedFile=null;native.hidden=true;shareNote.textContent=''
+ if(a.status!=='ready'||!navigator.share||!navigator.canShare)return
+ const name='Klipe-'+a.id.slice(0,8)+'.mp4'
+ try{
+  if(!navigator.canShare({files:[new File(['test'],name,{type:'video/mp4'})]}))return
+  native.hidden=false;native.disabled=true;native.textContent='Préparation…'
+  const response=await fetch('/media/'+a.id+'.mp4')
+  if(!response.ok)throw Error()
+  const file=new File([await response.blob()],name,{type:'video/mp4'})
+  if(active!==a||generation!==shareGeneration)return
+  if(!navigator.canShare({files:[file]}))throw Error()
+  sharedFile=file;native.disabled=false;native.textContent='Partager'
+  shareNote.textContent='Envoi à une appli de ton appareil. Certaines applis ignorent la légende, pense à copier les crédits.'
+ }catch{if(generation===shareGeneration){native.hidden=true;shareNote.textContent='Partage système indisponible sur cet appareil.'}}
+}
+native.onclick=async()=>{
+ if(!sharedFile||!active)return
+ const a=active
+ try{
+  await navigator.share({files:[sharedFile],title:a.title,text:copytext.value})
+  if(active===a)shareNote.textContent='Vérifie la légende et confirme la publication dans l’application.'
+ }catch(err){if(err.name!=='AbortError')shareNote.textContent='Cette appli ne peut pas recevoir la vidéo. Essaie une autre destination.'}
+}
+
+let apiKey='',connected=[],sendSource=null,limits=new Map(),busy=false,postingKey='',lastPayload='',pollSerial=0
+const apiRoot='https://api.zernio.com/v2/'
+async function socialAPI(endpoint,{body,key=apiKey,id}={}){
+ const headers={Authorization:'Bearer '+key}
+ const params={method:body?'POST':'GET',headers,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(35000)}
+ if(body){headers['Content-Type']='application/json';headers['Idempotency-Key']=id;params.body=body}
+ const response=await fetch(apiRoot+endpoint,params)
+ if(!response.ok){
+  const messages={401:'Clé non reconnue. Vérifie la clé Zernio.',402:'Quota gratuit dépassé ou accès payant. Aucun achat lancé par Klipe.',403:'Autorisation insuffisante. Vérifie les droits de la clé et des comptes.',409:'Demande déjà en cours. Vérifie le tableau de bord Zernio.',413:'Vidéo trop volumineuse pour cette destination.',422:'Le réseau a refusé les paramètres. Vérifie la légende et la destination.',429:'Limite de requêtes atteinte. Vérifie ton compte Zernio.'}
+  throw Error(messages[response.status]||'Réponse Zernio '+response.status+'. Vérifie ton tableau de bord avant de réessayer.')
+ }
+ return response.json()
+}
+function accountsUI(){
+ secret.value='';connectState.textContent=''
+ linked.textContent=connected.map(labelAccount).join('\n')
+ unlink.hidden=!apiKey;resume.hidden=!active||!connected.length
+ if(!connections.open)connections.showModal()
+}
+connections.onclose=()=>{secret.value=''}
+const labelAccount=a=>networks[a.platform]+' · '+(a.username||a.displayName||a.id)
+unlink.onclick=()=>{
+ connected=[];apiKey='';limits.clear();pollSerial++;accountsUI();connectState.textContent='Clé effacée de cet onglet.'
+}
+connectForm.onsubmit=async e=>{
+ e.preventDefault()
+ const key=secret.value.trim();secret.value=''
+ if(!key)return
+ loginBtn.disabled=true;connectState.textContent='Vérification des comptes…'
+ try{
+  const result=await socialAPI('accounts?limit=100&excludeHidden=true',{key})
+  if(!connections.open)return
+  if(!Array.isArray(result.data))throw Error('Liste des comptes indisponible.')
+  connected=result.data.filter(a=>Object.hasOwn(networks,a.platform)&&a.id&&a.isActive&&!a.needsReconnection&&a.isEnabled!==false&&a.platformStatus!=='restricted'&&!a.parkedAt&&a.status!=='disconnected')
+  apiKey=key;limits.clear();accountsUI()
+  connectState.textContent=connected.length?'Comptes disponibles':'Aucun compte vidéo compatible actif. Relie tes comptes dans le tableau de bord Zernio puis réessaie.'
+ }catch(err){connectState.textContent='Connexion impossible. '+err.message}
+ finally{loginBtn.disabled=false}
+}
+resume.onclick=()=>{connections.close();if(active)composer(active)}
+function composer(a){
+ movie.pause()
+ if(!connected.length){accountsUI();return}
+ sendSource=a;pollSerial++;limits.clear();outcome.textContent='';verify.hidden=true;postForm.hidden=false
+ postForm.reset();postCaption.value=copytext.value.trim()
+ summary.replaceChildren();let img=thumbnail(a);img.className='mini';summary.append(img,node('span',a.title+' · '+fmt(a.length)))
+ destinations.replaceChildren()
+ for(const acct of connected){
+  const label=node('label','');label.className='destination'
+  const box=node('input','');box.type='checkbox';box.value=acct.id
+  box.onchange=configure
+  label.append(box,node('span',labelAccount(acct)));destinations.append(label)
+ }
+ configure();publish.showModal()
+}
+const chosen=()=>Array.from(destinations.querySelectorAll(':checked'),x=>connected.find(a=>a.id===x.value))
+function optionField(text,id,choices,root=special){
+ const label=node('label',text),select=node('select','')
+ select.id=id;select.required=true
+ for(const [key,name] of choices)select.add(new Option(name,key))
+ label.append(select);root.append(label);return select
+}
+function requiredField(text,id,pattern){
+ const label=node('label',text),input=node('input','')
+ input.id=id;input.required=true;input.pattern=pattern;label.append(input);special.append(label)
+}
+let configSeq=0
+async function configure(){
+ const sequence=++configSeq
+ special.replaceChildren();consent.checked=false;outcome.textContent=''
+ const dest=chosen(),has=p=>dest.some(a=>a.platform===p)
+ if(has('youtube')){
+  optionField('Visibilité YouTube','ytVis',[['public','Publique'],['unlisted','Non répertoriée'],['private','Privée']])
+  optionField('Cette vidéo est-elle destinée aux enfants ?','kids',[['','Choisir'],['no','Non'],['yes','Oui']])
+ }
+ if(has('reddit'))requiredField('Communauté Reddit, sans r/','subforum','[a-zA-Z0-9_]{2,21}')
+ if(has('pinterest'))requiredField('Identifiant du tableau Pinterest','board','[0-9]+')
+ if(has('bluesky')&&Array.from(postCaption.value).length>300){
+  special.append(node('p','Sur Bluesky, raccourcis la légende à 300 caractères en conservant les crédits.'))
+ }
+ if(has('tiktok')){
+  special.append(node('p','En publiant sur TikTok, tu acceptes ses conditions d’utilisation de la musique et dois signaler tout partenariat.'))
+ }
+ syncConsent()
+ for(const acct of dest.filter(a=>a.platform==='tiktok')){
+  const block=node('section','');block.append(node('p','Vérification de '+labelAccount(acct)+'…'));special.append(block)
+  try{
+   const info=await socialAPI('accounts/'+encodeURIComponent(acct.id)+'/publishing-limits?mediaType=video')
+   if(sequence!==configSeq)return
+   if(!info.canPostMore||!info.privacyLevels?.length||info.postingLimits?.maxVideoDurationSec<sendSource.length)throw Error('Ce compte TikTok ne permet pas cet envoi actuellement.')
+   block.replaceChildren()
+   const names={PUBLIC_TO_EVERYONE:'Tout le monde',SELF_ONLY:'Moi uniquement',MUTUAL_FOLLOW_FRIENDS:'Amis',FOLLOWER_OF_CREATOR:'Abonnés'}
+   const privacy=optionField('Visibilité TikTok · '+(info.creator?.nickname||acct.username),'privacy'+acct.id,[['','Choisis la visibilité'],...info.privacyLevels.map(p=>[p.value,names[p.value]||p.label])],block)
+   const ads=optionField('Contenu commercial','ad'+acct.id,[['none','Sans promotion'],['brand_organic','Ma marque'],['brand_content','Partenariat rémunéré']],block)
+   const interactions={}
+   for(const [key,param,text] of [['allow_comment','allowComment','Commentaires'],['allow_duet','allowDuet','Duo'],['allow_stitch','allowStitch','Collage']]){
+    const label=node('label','');label.className='agree'
+    const box=node('input','');box.type='checkbox';box.disabled=!info.postingLimits?.interactionSettings?.[key]?.enabled
+    label.append(box,node('span',text));block.append(label);interactions[param]=box
+   }
+   limits.set(acct.id,{privacy,ads,interactions,sequence})
+  }catch(err){block.textContent=err.message}
+  syncConsent()
+ }
+}
+function syncConsent(){
+ const dest=chosen(),later=$('when').value==='later'
+ dateBox.hidden=!later;postDate.required=later
+ send.textContent=(later?'Programmer':'Publier maintenant')+(dest.length?' · '+dest.length+' compte'+(dest.length>1?'s':''):'')
+ audience.textContent=dest.length?'Comptes choisis · '+dest.map(labelAccount).join(', ')+'. Publication potentiellement publique selon les réglages de chaque réseau.':'Coche les comptes qui doivent recevoir ce clip.'
+ send.disabled=busy||!consent.checked||!dest.length||dest.some(a=>a.platform==='tiktok'&&limits.get(a.id)?.sequence!==configSeq)
+}
+postForm.oninput=e=>{if(e.target!==consent)consent.checked=false;syncConsent()}
+postForm.onchange=syncConsent
+function destination(acct){
+ const platform=acct.platform,options={},target={platform,accountId:acct.id}
+ if(platform==='youtube')Object.assign(options,{title:sendSource.title.slice(0,100),visibility:$('ytVis').value,madeForKids:$('kids').value==='yes'})
+ if(platform==='facebook')Object.assign(options,{contentType:'reel',title:sendSource.title})
+ if(platform==='pinterest')Object.assign(options,{title:sendSource.title,boardId:$('board').value})
+ if(platform==='reddit')Object.assign(options,{title:sendSource.title,subreddit:$('subforum').value})
+ if(platform==='tiktok'){
+  const {privacy,ads,interactions}=limits.get(acct.id)
+  if(ads.value==='brand_content'&&privacy.value==='SELF_ONLY')throw Error('Un partenariat TikTok ne peut pas être privé.')
+  Object.assign(options,{privacyLevel:privacy.value,expressConsentGiven:consent.checked,contentPreviewConfirmed:consent.checked})
+  if(ads.value!=='none')options.commercialContentType=ads.value
+  for(const [name,input] of Object.entries(interactions))options[name]=input.checked&&!input.disabled
+ }
+ if(Object.keys(options).length)target.platformOptions=options
+ return target
+}
+publish.oncancel=e=>{if(busy)e.preventDefault()}
+publish.onclose=()=>{pollSerial++;configSeq++}
+function showReport(post){
+ const states={published:'Publié',partial:'Publication partielle',failed:'Échec',cancelled:'Annulé',scheduled:'Programmé',pending:'En attente',processing:'En cours',uploading:'Traitement vidéo',draft:'Brouillon'}
+ outcome.textContent=states[post.status]||'Demande reçue, confirmation en attente.'
+ for(const leg of post.platforms||[]){
+  const p=node('p',(networks[leg.platform]||leg.platform)+' · '+(states[leg.status]||'Statut à vérifier'))
+  if(leg.status==='published'&&/^https:\/\//.test(leg.platformPostUrl||'')){
+   const link=node('a',' Voir ↗');link.href=leg.platformPostUrl;link.target='_blank';link.rel='noopener noreferrer';p.append(link)
+  }
+  outcome.append(p)
+ }
+ for(const warning of post.warnings||[])outcome.append(node('p',warning))
+ const link=node('a','Vérifier sur Zernio ↗');link.href='https://zernio.com/dashboard';link.target='_blank';link.rel='noopener';outcome.append(link)
+}
+function follow(post){
+ const seq=++pollSerial
+ showReport(post)
+ if(!post.id)return
+ const refreshPost=async attempts=>{
+  if(seq!==pollSerial)return
+  verify.disabled=true
+  try{
+   const current=await socialAPI('posts/'+encodeURIComponent(post.id))
+   if(seq!==pollSerial)return
+   showReport(current)
+   if(attempts>0&&['pending','processing','uploading'].includes(current.status))setTimeout(()=>refreshPost(attempts-1),5000)
+  }catch{if(seq===pollSerial)outcome.append(node('p','Statut non confirmé. Consulte Zernio avant de renvoyer.'))}
+  finally{verify.disabled=false}
+ }
+ verify.hidden=false;verify.onclick=()=>refreshPost(0)
+ if(!['scheduled','published','failed'].includes(post.status))setTimeout(()=>refreshPost(10),3500)
+}
+postForm.onsubmit=async e=>{
+ e.preventDefault()
+ if(busy||send.disabled||!consent.checked||!postForm.reportValidity())return
+ try{
+  const content=postCaption.value.trim()
+  if(!content.includes(sendSource.source)||!content.includes(sendSource.author)||!content.includes('creativecommons.org'))throw Error('Conserve le nom de l’auteur, le lien source et la licence dans la légende.')
+  const platforms=chosen().map(destination)
+  if(!platforms.length)return
+  if(platforms.some(t=>t.platform==='bluesky')&&Array.from(content).length>300)throw Error('Limite Bluesky de 300 caractères dépassée.')
+  if(platforms.some(t=>t.platform==='threads')&&Array.from(content).length>500)throw Error('Limite Threads de 500 caractères dépassée.')
+  const payload={content,platforms,mediaItems:[{type:'video',url:location.origin+'/media/'+sendSource.id+'.mp4'}]}
+  if($('when').value==='later'){
+   const date=new Date(postDate.value)
+   if(!Number.isFinite(date.getTime())||date.getTime()<Date.now()+120000)throw Error('Sélectionne une date dans au moins deux minutes.')
+   payload.scheduledFor=date.toISOString()
+  }else payload.publishNow=true
+  const body=JSON.stringify(payload)
+  if(body!==lastPayload){postingKey=crypto.randomUUID();lastPayload=body}
+  busy=true;closePost.disabled=true;syncConsent();postForm.hidden=true;outcome.textContent='Envoi à Zernio…'
+  const post=await socialAPI('posts',{body,id:postingKey})
+  follow(post)
+ }catch(err){
+  postForm.hidden=false;consent.checked=false
+  outcome.textContent=busy?'Publication non confirmée. '+err.message+' Vérifie Zernio avant de réessayer.':err.message
+ }finally{busy=false;closePost.disabled=false;syncConsent()}
+}
+
 async function init(){
  try{
   items=(await (await fetch('/api/library')).json()).items
-  selection();display()
+  selection();display();const target=items.find(a=>location.hash==="#clip-"+a.id);if(target)inspect(target);else if(location.hash==="#reseaux")accountsUI()
  }catch(err){console.error(err);grid.replaceChildren(node('button','Réessayer le chargement',init))}
 }
 init()

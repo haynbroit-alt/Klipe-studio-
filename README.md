@@ -2,7 +2,14 @@
 Application Flask, Gunicorn et FFmpeg déployée sur Render. En local, lancer `docker build -t klipe .` puis `docker run -p 10000:10000 klipe` et ouvrir http://localhost:10000.
 
 ## Fonctionnement
-Dix MP4 et leurs couvertures sont livrés avec le serveur. Chaque date locale sélectionne trois sujets différents parmi six groupes tournants. « Autre sélection » passe au groupe suivant. Les dix montages peuvent donc revenir. Chaque dossier ZIP contient un MP4, la légende créditée, les sous-titres SRT et une couverture si disponible. Les MP4 contiennent déjà les sous-titres.
+Vingt clips verticaux d’au moins une minute sont fournis, avec les couvertures et les crédits. La sélection du jour alterne les sujets de la bibliothèque. Les mêmes extraits peuvent revenir. « Autre sélection » affiche trois autres suggestions.
+
+## Envoyer aux réseaux
+Sur les appareils compatibles, le bouton Partager prépare le MP4 en mémoire puis appelle Web Share. Le choix de l’application et la confirmation de l’envoi dépendent du téléphone. Vérifier la légende et les crédits dans l’application de destination.
+
+Le bouton Réseaux donne accès à la publication et à la programmation via l’[API v2 de Zernio](https://docs.zernio.com/quickstart). Relier ses comptes chez ce fournisseur puis créer une clé limitée à la lecture des comptes et à la gestion des publications. La saisir dans Klipe, jamais dans le dépôt. La clé reste dans la mémoire de l’onglet. Les appels sont envoyés directement du navigateur à api.zernio.com. Aucun secret n’est transmis au serveur Klipe. Le fournisseur reçoit les URL publiques des vidéos à la confirmation. Le compte Zernio doit avoir accès aux plateformes choisies. [Tarifs et limites du fournisseur](https://docs.zernio.com/pricing/social).
+
+Les destinations configurées sont Instagram Reels, Facebook Reels, TikTok, YouTube Shorts, LinkedIn, Threads, Pinterest, Reddit, Telegram et Bluesky. Les droits, les types de comptes, les plafonds et la validation finale varient. X est exclu des envois directs payants. Confirmer l’aperçu, les conditions commerciales éventuelles, la visibilité et les droits. Les dates sont converties de l’heure de l’appareil vers UTC. Les fonctions de programmation sont exécutées par le fournisseur. En cas d’incertitude, vérifier le tableau de bord Zernio avant de renvoyer. Les vidéos temporaires peuvent disparaître lors d’un redémarrage du serveur.
 
 La première visite puis une visite après six heures lancent une recherche de nouvelles émissions françaises sur PeerTube, limitée à la chaîne preferences_systemes avec téléchargement et licence Attribution. Le choix du passage se fonde sur les transcriptions et la ponctuation. De nouveaux montages peuvent apparaître lors d'une visite suivante. Les chaînes de l'onglet Explorer sont uniquement proposées pour repérage. Les nouveaux rendus hors catalogue initial sont temporaires. Un seul processus avec un montage à la fois. Ne pas augmenter le nombre de workers sans déplacer la file dans un stockage partagé.
 
@@ -30,3 +37,23 @@ Les vidéos et couvertures sont des adaptations verticales d'émissions parlées
 - [Concevoir, ce n'est pas coder – L'Edito de Karl](https://peertube.designersethiques.org/videos/watch/31cf94b5-7bc9-423b-aeaf-51b6e9009eee) — Préférences Systèmes · 20.72 à 83.80 s · Pourquoi tout le monde demande de liker ?
 
 - [Pourquoi la 3D des années 90 revient dans le jeu vidéo – La Chronique Anti Système](https://peertube.designersethiques.org/videos/watch/3fe83938-fda8-4add-9812-fc6c80a9868d) — Préférences Systèmes · 90.74 à 157.34 s · Le prix caché des jeux ultra-réalistes
+
+- [L'égoïsme, un devoir moral ?](https://skeptikon.fr/videos/watch/2c7b946b-90be-4744-b923-0710490a668a) — Philoxime · 63.13 à 127.13 s · Peut-on être généreux par égoïsme ?
+
+- [Le Titanic, de l'histoire au mythe : Réédition de mon livre](https://skeptikon.fr/videos/watch/e1b6b254-4895-4db0-a0e4-9457e0b7aa32) — Histony · 276.25 à 354.70 s · Titanic, pourquoi rééditer son histoire ?
+
+- [La morale, dans TON intérêt ?](https://skeptikon.fr/videos/watch/98263f52-29aa-4914-819c-e49c6ac14b67) — Philoxime · 470.74 à 544.15 s · Pourquoi deux rivaux ont intérêt à coopérer
+
+- [LA solution pour le climat... dont personne ne veut (ft @lereveilleur)](https://skeptikon.fr/videos/watch/75e2806c-73ca-419b-8f57-3cdc8dd96f12) — Philoxime · 100.30 à 168.16 s · Pourquoi le train coûte parfois plus cher que l’avion
+
+- [Concevoir, ce n'est pas coder – L'Edito de Karl](https://peertube.designersethiques.org/videos/watch/31cf94b5-7bc9-423b-aeaf-51b6e9009eee) — Préférences Systèmes · 159.48 à 232.46 s · Le premier fil d’actualité était-il en papier ?
+
+- [Mais où va donc le numérique ? – La chronique de Marie-Cécile](https://peertube.designersethiques.org/videos/watch/3cad3b85-84b6-4689-ba03-5efd23bb274e) — Préférences Systèmes · 235.52 à 299.24 s · Ton téléphone est-il trop fascinant ?
+
+- [Se libérer du chant des sirènes algorithmiques [Conf Jean-Lou Fourquet, Emergences 2025]](https://skeptikon.fr/videos/watch/a43785d0-11ce-4a60-9536-6bf7aaf9044f) — PendantLaBiere · 352.62 à 421.98 s · Pourquoi TikTok ignore tes abonnements
+
+- [Clinique du Libre #1 - avec Wallabag](https://peertube.designersethiques.org/videos/watch/86ad90c4-8edb-4c0f-ac58-168d8fe7190f) — Vidéos de l'association Designers Ethiques · 259.81 à 345.86 s · Comment une appli maison est devenue Wallabag
+
+- [💡 Vers un Numérique Démocratique : La Solution à la désinformation climatique ? (ft. @lereveilleur)](https://skeptikon.fr/videos/watch/7cb3da72-5673-4d31-98b4-4b0e853ee818) — ApresLabiere · 203.37 à 273.00 s · Les fausses infos se combattent-elles à la source ?
+
+- [Une époque de transformations économiques - De 1848 à 1870, épisode 7](https://skeptikon.fr/videos/watch/027f195e-52cf-4a0a-a6be-8a179aacc574) — Histony · 1811.72 à 1885.49 s · Comment le luxe français a conquis le monde

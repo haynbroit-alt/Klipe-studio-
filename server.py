@@ -72,6 +72,7 @@ def clip(uid):
   return {'status':schedule(uid)}
  return {'status':status(uid)}
 @app.get('/media/<uid>')
+@app.get('/media/<uid>.mp4')
 def media(uid):
  if uid not in library or status(uid)!='ready':abort(404)
  return send_file(output(uid).resolve(),mimetype='video/mp4',conditional=True,as_attachment='download' in request.args,download_name='Klipe-'+uid[:8]+('-2' if uid.endswith('-2') else '')+'.mp4')
