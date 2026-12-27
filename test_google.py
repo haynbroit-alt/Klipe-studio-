@@ -14,7 +14,7 @@ class Google(unittest.TestCase):
  def setUp(self):
   self.vault=Fernet(Fernet.generate_key())
   self.config={'GOOGLE_CLIENT_ID':'test.apps.googleusercontent.com','GOOGLE_CLIENT_SECRET':'SERVER_SECRET','GOOGLE_OAUTH_JSON':''}
-  for ctx in (patch.dict(os.environ,self.config),patch.object(direct,'VAULT',self.vault)):
+  for ctx in (patch.dict(os.environ,self.config),patch.object(direct,'VAULT',self.vault),patch('direct.queue',return_value={})):
    ctx.start()
    self.addCleanup(ctx.stop)
   app=Flask(__name__)

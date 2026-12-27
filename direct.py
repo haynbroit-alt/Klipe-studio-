@@ -1,4 +1,5 @@
 """Private per-device workspaces, encrypted account credentials and delivery."""
+import sys
 import hashlib
 import hmac
 import json
@@ -117,9 +118,13 @@ def workspace():
     from google_login import current
     user=current(VAULT)
     if user:
-        return digest('google',user['subject'])
+        return user.get('owner') or digest('google',user['subject'])
     key=request.cookies.get(COOKIE,'')
-    return digest(key) if re.fullmatch('[a-zA-Z0-9_-]{43}',key) else None
+    if not re.fullmatch('[a-zA-Z0-9_-]{43}',key):
+        return None
+    owner=digest(key)
+    require(not queue('access-exists',owner=owner).get('exists'),'Cet espace est protégé. Connecte-toi avec ta clé.')
+    return owner
 
 
 def save_account(owner,a):
@@ -132,6 +137,8 @@ def save_account(owner,a):
 def install_direct(app,library,permanent,output):
     from google_login import install_google
     install_google(app,VAULT,workspace,save_account)
+    from access import install_access
+    install_access(app,sys.modules[__name__])
 
     @app.post('/api/dispatch')
     def internal():
@@ -156,9 +163,9 @@ def install_direct(app,library,permanent,output):
         key=request.cookies.get(COOKIE,'')
         if not re.fullmatch('[a-zA-Z0-9_-]{43}',key):
             key=secrets.token_urlsafe(32)
-        owner=workspace() or digest(key)
         op=data.get('op')
         try:
+            owner=workspace() or digest(key)
             if op=='list':
                 result=queue('list',owner=owner)
                 for a in result['accounts']:
@@ -177,7 +184,8 @@ def install_direct(app,library,permanent,output):
                 else:
                     abort(400)
             response=jsonify(result)
-            response.set_cookie(COOKIE,key,secure=True,httponly=True,samesite='Lax',max_age=31536000,path='/')
+            if owner==digest(key):
+                response.set_cookie(COOKIE,key,secure=True,httponly=True,samesite='Lax',max_age=31536000,path='/')
             return response
         except Refused as exc:
             return {'error':str(exc)},400

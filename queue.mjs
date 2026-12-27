@@ -5,9 +5,39 @@ export default {
  async fetch(request,env){
   if(request.method!=='POST'||!env.SERVICE||request.headers.get('Authorization')!=='Bearer '+env.SERVICE)
    return new Response(null,{status:403})
-  const {op,owner,id,platform,label,vault,rows,note,link,status}=await request.json()
+  const {op,owner,id,kind,counter,proof,platform,label,vault,rows,note,link,status}=await request.json()
   const sql=(q,...args)=>env.DB.prepare(q).bind(...args)
   const now=Date.now()
+  if(op==='access-exists'){
+   const found=await sql('SELECT 1 FROM access_keys WHERE owner=? LIMIT 1',owner).first()
+   return ok({exists:!!found})
+  }
+  if(op==='access-add'){
+   // Prevent a second registration using the same anonymous browser cookie.
+   const r=await sql(`INSERT INTO access_keys(id,owner,kind,vault,counter)
+    SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM access_keys WHERE owner=?)
+    ON CONFLICT DO NOTHING`,id,owner,kind,vault,counter,owner).run()
+   return ok({added:r.meta.changes===1})
+  }
+  if(op==='access-code'){
+   // Only the authenticated server may give a signed-in user a new recovery code.
+   const r=await sql(`INSERT INTO access_keys(id,owner,kind,vault,counter)
+    VALUES(?,?,'code',?,0) ON CONFLICT(owner,kind) DO UPDATE SET id=excluded.id,vault=excluded.vault`,
+    id,owner,vault).run()
+   return ok({added:r.meta.changes===1})
+  }
+  if(op==='access-read'){
+   const entry=await sql('SELECT vault,counter,owner FROM access_keys WHERE id=? AND kind=?',id,kind).first()
+   return ok({entry})
+  }
+  if(op==='access-use'){
+   const [used,update]=await env.DB.batch([
+    sql('INSERT INTO access_proofs(id,expires) VALUES(?,?) ON CONFLICT DO NOTHING',proof,now+600000),
+    sql("UPDATE access_keys SET counter=? WHERE id=? AND kind='passkey' AND (counter=0 OR counter<?)",counter,id,counter),
+    sql('DELETE FROM access_proofs WHERE expires<?',now)
+   ])
+   return ok({valid:used.meta.changes===1 && update.meta.changes===1})
+  }
   if(op==='list'){
    const [accounts,jobs]=await env.DB.batch([
     sql('SELECT id,platform,label FROM accounts WHERE owner=? ORDER BY platform,label',owner),

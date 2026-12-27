@@ -4,7 +4,17 @@ Application Flask, Gunicorn et FFmpeg déployée sur Render. En local, lancer `d
 ## Fonctionnement
 Vingt clips verticaux d’au moins une minute sont fournis, avec les couvertures et les crédits. La sélection du jour alterne les sujets de la bibliothèque. Les mêmes extraits peuvent revenir. « Autre sélection » affiche trois autres suggestions.
 
-## Connexion Google
+## Accès à Klipe sans configuration Google
+
+Ouvrir [Connexion](https://klipe-studio.onrender.com/#connexion) et choisir « Créer ma clé d’accès ». Le navigateur demande de confirmer avec le verrouillage de l’appareil. Sur un autre appareil, utiliser « J’ai déjà une clé d’accès » avec le même gestionnaire de clés ou un téléphone compatible. Klipe ne reçoit aucune donnée biométrique. La synchronisation dépend du navigateur et du gestionnaire choisi.
+
+L’inscription protège les réseaux et le planning de l’espace invité utilisé. Ouvrir un compte existant ne fusionne pas deux espaces. Le compte reste connecté pendant 30 jours sauf déconnexion. Les favoris, missions et mesures sont propres au navigateur.
+
+Pour disposer d’un accès de secours, choisir « Mon espace » puis « Générer un code de secours ». Conserver le code dans un gestionnaire de mots de passe. Il donne accès au compte. Un nouveau code remplace le précédent. Sans clé compatible, choisir « Utiliser un code personnel » puis « Créer mon espace avec un code ». Ne pas transmettre ce code par message. Sans la clé ni le code, Klipe ne pourra pas rétablir cet accès.
+
+La clé WebAuthn est associée au nom d’hôte du studio. Le serveur vérifie l’origine, la présence et la validation par l’utilisateur, puis la réponse au défi temporaire. Appliquer queue.sql pour les tables access_keys et access_proofs et déployer queue.mjs en conservant les liaisons existantes avant de déployer le serveur. Les clés privées restent dans l’authentificateur. Les codes personnels aléatoires de 120 bits sont référencés par une empreinte et ne sont affichés qu’à la création.
+
+## Connexion Google facultative
 
 Pour activer « Continuer avec Google » une seule fois pour le studio, ouvrir [Google Auth Platform](https://console.cloud.google.com/auth/clients) et créer un client Web pour Klipe. Déclarer l’adresse de retour exacte `https://klipe-studio.onrender.com/google-return`. En mode test, ajouter les comptes de test autorisés. Définir la variable privée Render `GOOGLE_OAUTH_JSON` avec le contenu du JSON Web, ou définir `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET`. Redéployer sans changer KLIPE_VAULT. Ne jamais déposer ces identifiants dans le dépôt. Activer YouTube Data API v3 pour l’option YouTube. L’autorisation et la vérification Google peuvent être requises selon les utilisateurs et les permissions.
 
@@ -39,7 +49,7 @@ La bibliothèque fonctionne sans configuration privée. Pour les envois directs,
 
 Le serveur chiffre les accès, libellés de comptes et consignes de publication avant stockage dans D1. L'accès à l'espace est associé à un cookie aléatoire HttpOnly, SameSite Lax et Secure. Les identifiants des tâches, les horaires, le réseau, le clip et les résultats sont stockés en clair dans la base privée. Le navigateur n’a pas à rester ouvert. Une alarme appelle le serveur à l’échéance. Le démarrage de Render gratuit peut retarder l’envoi. Une tâche non démarrée dans l’heure expire. Une tâche revendiquée ne sera pas rejouée en cas d’incertitude. L’historique terminé de plus de 30 jours est purgé à l’occasion des alarmes. Les limites du service gratuit et les délais de traitement s’appliquent. Les anciens envois d’un autre service ne sont ni transférés ni annulés.
 
-Lancer les tests avec `python -m unittest -v test_studio test_direct test_google`. Les adaptateurs utilisent des réponses simulées pendant ces tests.
+Lancer les tests avec `python -m unittest -v test_studio test_direct test_google test_access`. Les adaptateurs utilisent des réponses simulées pendant ces tests.
 
 La première visite puis une visite après six heures lancent une recherche de nouvelles émissions françaises sur PeerTube, limitée à la chaîne preferences_systemes avec téléchargement et licence Attribution. Le choix du passage se fonde sur les transcriptions et la ponctuation. De nouveaux montages peuvent apparaître lors d'une visite suivante. Les chaînes de l'onglet Explorer sont uniquement proposées pour repérage. Les nouveaux rendus hors catalogue initial sont temporaires. Un seul processus avec un montage à la fois. Ne pas augmenter le nombre de workers sans déplacer la file dans un stockage partagé.
 

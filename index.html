@@ -174,12 +174,31 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 @media(min-width:801px) and (max-width:1250px){.bar{gap:9px}nav{gap:3px}nav svg,#network svg,#total svg{display:none}nav button{padding-inline:6px}}
 @media(max-width:980px){#googleTop span{display:none}#googleTop{padding:9px}}
 @media(max-width:420px){#total span{display:none}.brand{font-size:21px}.brand svg{width:29px}#googleTop{min-height:34px;padding:7px}.bar{gap:5px}}
+#googleTop{background:#c5fc78;color:#162111;padding:10px 14px;min-height:38px;white-space:nowrap;gap:7px}
+#googleTop span{display:inline}
+#accessDialog{width:min(94vw,440px);padding:24px;text-align:center;border-radius:26px;background:radial-gradient(ellipse at 50% 0,#302840,transparent 58%),#19191f}
+#accessDialog .row button{padding:8px 11px;font-size:13px}
+.keyBadge{display:grid;place-items:center;margin:15px auto 18px;width:62px;height:62px;border-radius:21px;background:#c5fc78;color:#141420;transform:rotate(8deg)}
+#accessDialog h2{font-size:30px}
+#accessDialog p{margin:12px 0 20px;line-height:1.55;color:#cccbd7;font-size:15px;overflow-wrap:anywhere}
+#accessDialog button:not(.row button){width:100%;margin:5px 0;min-height:46px}
+#accessDialog button:not(.primary):not(.bare):not(.googleBtn){border:1px solid #44434f}
+#keyChoices{display:flex;flex-direction:column}
+#accessDialog details{padding:14px 0 0;margin-top:8px}#accessDialog summary{font-size:14px}
+#accessDialog form{margin-top:16px;text-align:left}#accessDialog input{font-size:16px}
+#accessDialog #keyHelp{margin:18px 0 0;font-size:13px;color:#acaab8}
+#accessNotice:not(:empty){font-size:14px;color:var(--accent);margin-top:12px}
+#backupText{font:600 14px monospace;text-align:center;padding:11px 3px}
+#accountHint{overflow-wrap:anywhere}#accountOpen{width:100%}
+@media(min-width:801px) and (max-width:1060px){#googleTop svg{display:none}#googleTop{padding:9px;font-size:13px}.bar{gap:6px}nav button{padding-inline:4px}#network,#total{font-size:13px;padding:8px}nav{gap:0}}
+@media(max-width:520px){#googleTop{font-size:12px;padding:9px;min-height:34px}#googleTop svg{display:none}#accessDialog{padding:17px}#accessDialog h2{font-size:26px}}
+@media(max-width:375px){.brand svg{display:none}#network,#total,#googleTop{padding:8px 6px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="googleLogo" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.56c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.56-2.76c-.98.66-2.23 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.11a6.63 6.63 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.82 6.05l3.66 2.84C6.71 7.29 9.14 5.36 12 5.36z"/></symbol></svg>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#c5fc78"/><path d="M10 9h6v22h-6zM17 18l8-9h7L22 20l10 11h-8l-7-9z" fill="#101014"/></svg>Klipe</div>
 <nav><button class="selected" data-page="Studio"><i data-icon="grid"></i>Studio</button><button data-page="Favoris"><i data-icon="pin"></i>Favoris <em id="saved"></em></button><button data-page="Explorer"><i data-icon="compass"></i>Explorer</button><button data-page="Audience" id="growthButton" disabled>Audience</button></nav>
-<button id="network" onclick="accountsUI()"><i data-icon="share"></i>Réseaux</button><button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button><button id="googleTop" hidden><svg width="19" height="19" aria-hidden="true"><use href="#googleLogo"/></svg><span id="topText">Connexion</span></button></div></header>
+<button id="network" onclick="accountsUI()"><i data-icon="share"></i>Réseaux</button><button id="total" onclick="ledger.showModal()"><i data-icon="case"></i>Missions <span id="income"></span></button><button id="googleTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="14.5" r="5"/><path d="M11 11 20 2m-3 3 3 3m-6 0 2 2"/></svg><span id="topText">Connexion</span></button></div></header>
 <main><section id="hero">
 <svg id="wave" viewBox="0 0 700 340" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="lead"><div class="label"><i data-icon="stars"></i>Sélection du jour</div>
@@ -213,20 +232,43 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 </dialog>
 <dialog id="detail"><div class="row"><small id="topic"></small><button onclick="detail.close()">Fermer ×</button></div><div id="trio"></div><div id="layout"><div><video controls playsinline id="movie"></video><p id="state"></p></div><div><h2 id="heading"></h2><p id="by"></p><div class="actions"><button class="primary" id="produce"></button><button id="native" hidden></button></div>
 <p id="shareNote" role="status"></p><h3>Légende</h3><textarea rows="6" id="copytext" aria-label="Légende"></textarea><div class="actions"><button id="copy">Copier</button><button id="rewrite">✦ Améliorer avec l’IA locale</button></div><p id="ai"></p><details><summary>Transcription automatique</summary><p id="words"></p></details></div></div></dialog>
+<dialog id="accessDialog" aria-labelledby="accessTitle">
+<div class="row"><small>Klipe Studio</small><button aria-label="Fermer" onclick="accessDialog.close()">Fermer ×</button></div>
+<div class="keyBadge"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="14.5" r="5"/><path d="M11 11 20 2m-3 3 3 3m-6 0 2 2"/></svg></div>
+<h2 id="accessTitle">Mon espace Klipe</h2>
+<div id="accessGuest">
+<p id="keyIntro">Garde tes réseaux et ton planning. Confirme avec ton visage, ton empreinte ou le code de ton appareil.</p>
+<div id="keyChoices">
+<button id="newKey" class="primary">Créer ma clé d’accès</button>
+<button id="useKey">J’ai déjà une clé d’accès</button>
+</div>
+<button id="googleEnter" class="googleBtn" hidden><svg width="20" height="20" aria-hidden="true"><use href="#googleLogo"/></svg>Continuer avec Google</button>
+<details id="otherAccess"><summary>Utiliser un code personnel</summary>
+<form id="codeForm"><label for="accessCode">Mon code Klipe</label><input id="accessCode" type="password" maxlength="40" autocomplete="current-password" placeholder="24 caractères" required>
+<button class="primary">Me connecter avec mon code</button></form>
+<button id="createCode">Créer mon espace avec un code</button>
+</details>
+<p id="keyHelp">Sur Android et Chrome, tu peux enregistrer ta clé dans le gestionnaire de mots de passe Google.</p>
+</div>
+<div id="accessMember" hidden>
+<p id="memberInfo"></p>
+<button id="openNetworks" class="primary">Mes réseaux et mon planning</button>
+<button id="makeBackup">Générer un code de secours</button>
+<button id="googleLeave" class="bare">Se déconnecter</button>
+</div>
+<div id="backupPanel" hidden>
+<p>Conserve ce code dans ton gestionnaire de mots de passe. Il donne accès à ton espace et ne sera affiché qu’une fois.</p>
+<input id="backupText" readonly aria-label="Code personnel" autocomplete="off">
+<button id="copyBackup">Copier mon code</button><button class="primary" id="backupDone">J’ai enregistré mon code</button>
+</div>
+<div id="accessNotice" role="status"></div>
+</dialog>
 <dialog id="connections" aria-labelledby="netTitle"><div class="row"><h2 id="netTitle">Mes réseaux</h2><button onclick="connections.close()">Fermer ×</button></div>
 <div class="accountBlock">
-<div class="row"><b id="googleAccount" hidden></b><button id="googleLeave" hidden>Se déconnecter</button></div>
-<button id="googleEnter" class="googleBtn" hidden><svg width="20" height="20" aria-hidden="true"><use href="#googleLogo"/></svg>Continuer avec Google</button>
+<button id="accountOpen">Connexion sans mot de passe</button>
 <p id="accountHint"></p><div id="authNotice" role="status"></div>
-<div id="googlePending" hidden>La connexion Google attend l’activation du studio.</div>
-<button id="youtubeEnter" hidden><svg width="21" height="16" viewBox="0 0 21 16" aria-hidden="true"><rect width="21" height="16" rx="5" fill="#ff0033"/><path fill="white" d="M8 4v8l7-4z"/></svg>Relier ma chaîne YouTube</button>
-<details id="googleHelp" hidden><summary>Activation par le propriétaire</summary>
-<p>Une seule configuration pour tout le studio. Crée un client Google OAuth « Application Web » et ajoute cette adresse de retour.</p>
-<input aria-label="Adresse de retour Google" value="https://klipe-studio.onrender.com/google-return" readonly onclick="this.select()">
-<p>Enregistre le contenu du fichier JSON du client dans la variable privée GOOGLE_OAUTH_JSON de Render. Redéploie Klipe. Pour la publication, active aussi YouTube Data API v3.</p>
-<a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener noreferrer">Google Cloud ↗</a>
-</details></div>
-
+<button id="youtubeEnter" hidden>Relier ma chaîne YouTube</button>
+</div>
 <div id="linked"></div>
 <button id="resume" class="primary" hidden>Choisir les destinations →</button>
 <details id="addPanel"><summary>＋ Connecter un compte</summary>
@@ -243,7 +285,7 @@ label{display:block;flex:1;font-size:14px;min-width:135px}
 <div id="historyRows"></div>
 <details><summary>Autres réseaux et confidentialité</summary>
 <p>Sur un téléphone compatible, ouvre un clip puis choisis « Partager » pour passer à une application installée. Certaines applis demandent de recopier la légende.</p>
-<p>Le mode invité et le compte Google ont des plannings séparés. Se déconnecter ne supprime pas les envois programmés. En mode invité, conserve le cookie de cet appareil pour retrouver ton planning. Les favoris, missions et mesures d’audience restent dans ce navigateur. Révoque aussi les accès chez le fournisseur. Les autorisations peuvent expirer.</p></details>
+<p>La création d’une clé ou d’un code conserve les réseaux et le planning de cet appareil. Se connecter à un espace existant ouvre son propre planning. Se déconnecter ne supprime pas les envois programmés. En mode invité, conserve le cookie de cet appareil pour retrouver ton planning. Les favoris, missions et mesures d’audience restent dans ce navigateur. Révoque aussi les accès chez le fournisseur. Les autorisations peuvent expirer.</p></details>
 </dialog>
 <dialog id="publish"><div class="row"><h2>Publication</h2><button id="closePost" onclick="publish.close()">Fermer ×</button></div>
 <div id="summary"></div>
@@ -585,7 +627,7 @@ function configureProvider(){
  loginBtn.textContent=yt?'Relier ma chaîne YouTube':'Connecter'
  if(yt){
   if(!googleState.ready){
-   guide.append(node('p','La connexion du studio attend son activation. Si tu as déjà un client Google personnel, choisis son fichier JSON à usage privé.'))
+   guide.append(node('p','La publication sur YouTube exige une autorisation Google distincte. Utilise le partage mobile ou, si tu possèdes un client Google Web, sélectionne son fichier JSON.'))
    const file=node('input','');file.type='file';file.accept='.json';file.id='personalGoogle';file.required=true;file.setAttribute('aria-label','Client Google personnel')
    guide.append(file)
   }
@@ -657,6 +699,7 @@ connections.onclose=()=>{secret.value=''}
 resume.onclick=()=>{connections.close();if(active)composer(active)}
 let googleState={ready:false,email:null}
 const googleFeedback={
+ key:'Connexion réussie. Ton espace est prêt.',
  connected:'Connexion réussie. Tes réseaux et ton planning sont liés à ton compte Google.',
  youtube:'Chaîne YouTube connectée.',channel_error:'Impossible de relier la chaîne. Vérifie les autorisations YouTube et réessaie.',
  expired:'Cette demande a expiré. Relance la connexion depuis Klipe.',
@@ -669,21 +712,101 @@ async function loadIdentity(){
  const r=await fetch('/api/google',{cache:'no-store'})
  if(!r.ok)throw Error('Connexion Google indisponible.')
  googleState=await r.json()
- const signed=!!googleState.email
- googleTop.hidden=!googleState.ready&&!signed
- topText.textContent=signed?'Mon compte':'Connexion'
- googleTop.title=signed?'Mon compte Google':'Continuer avec Google'
- googleTop.setAttribute('aria-label',googleTop.title)
- googleEnter.hidden=signed||!googleState.ready
- googleLeave.hidden=!signed
- googleAccount.textContent=googleState.email||''
- googleAccount.hidden=!signed
- googlePending.hidden=googleState.ready
- googleHelp.hidden=googleState.ready
- youtubeEnter.hidden=!googleState.ready
- accountHint.textContent=signed?'Tes réseaux et ton planning sont accessibles sur tes autres appareils avec ce compte.':'Mode invité · Tes réseaux et ton planning sont liés à ce navigateur.'
- if(!signed&&googleState.ready)accountHint.textContent+=' Connecte-toi pour ouvrir ton espace Google séparé.'
+ refreshIdentity()
 }
+const canKey=!!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials?.create && navigator.credentials?.get)
+let accessBusy=false
+function refreshIdentity(){
+ const signed=!!(googleState.email||googleState.method)
+ topText.textContent=signed?'Mon espace':'Connexion'
+ googleTop.title=topText.textContent
+ googleEnter.hidden=signed||!googleState.ready
+ youtubeEnter.hidden=!googleState.ready
+ accountHint.textContent=signed?'Espace connecté · '+(googleState.email||googleState.label):'Retrouve tes réseaux et ton planning sur tes appareils.'
+ accountOpen.textContent=signed?'Gérer mon espace':'Connexion sans mot de passe'
+ accessTitle.textContent=signed?(googleState.label||'Mon espace Klipe'):'Mon espace Klipe'
+ accessGuest.hidden=signed;accessMember.hidden=!signed
+ memberInfo.textContent=googleState.email||'Ton espace est connecté. Tu peux retrouver tes réseaux et ton planning sur un autre appareil.'
+ makeBackup.hidden=!googleState.method
+ keyChoices.hidden=!canKey;keyHelp.hidden=!canKey
+ let returning=false
+ try{returning=localStorage.klipeAccess==='passkey'}catch{}
+ keyIntro.textContent=!canKey?'Ce navigateur ne gère pas les clés d’accès. Utilise ton code personnel ou crée un espace avec un code.':returning?'Confirme avec ton visage, ton empreinte ou le code de ton appareil.':'Garde tes réseaux et ton planning. Confirme avec ton visage, ton empreinte ou le code de ton appareil.'
+ useKey.classList.toggle('primary',returning);newKey.classList.toggle('primary',!returning)
+ useKey.style.order=returning?'-1':'1';useKey.textContent=returning?'Me connecter avec ma clé':'J’ai déjà une clé d’accès'
+}
+async function openAccess(){
+ await identityReady
+ refreshIdentity();accessNotice.textContent=''
+ otherAccess.open=!canKey
+ try{if(localStorage.klipeAccess==='code')otherAccess.open=true}catch{}
+ if(!accessDialog.open)accessDialog.showModal()
+}
+googleTop.onclick=accountOpen.onclick=openAccess
+accessDialog.oncancel=e=>{if(accessBusy||!backupPanel.hidden)e.preventDefault()}
+accessDialog.onclose=()=>{accessCode.value='';backupText.value='';backupPanel.hidden=true}
+openNetworks.onclick=()=>{accessDialog.close();if(!connections.open)accountsUI()}
+function decodeKey(value){
+ const s=atob(value.replaceAll('-','+').replaceAll('_','/'))
+ return Uint8Array.from(s,c=>c.charCodeAt(0))
+}
+function encodeKey(buffer){
+ if(!buffer)return null
+ return btoa(Array.from(new Uint8Array(buffer),n=>String.fromCharCode(n)).join('')).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+}
+async function keyRequest(action,payload){
+ const r=await fetch('/api/access/'+action,{method:'POST',headers:{'X-Klipe':'studio','Content-Type':'application/json'},
+ body:JSON.stringify(payload),cache:'no-store',redirect:'error'})
+ const data=await r.json().catch(()=>({}))
+ if(!r.ok||!Object.keys(data).length)throw Error(data.error||'Connexion indisponible. Réessaie.')
+ return data
+}
+async function useDevice(mode){
+ const publicKey=await keyRequest('begin',{mode})
+ publicKey.challenge=decodeKey(publicKey.challenge)
+ if(mode==='create')publicKey.user.id=decodeKey(publicKey.user.id)
+ const key=mode==='create'?await navigator.credentials.create({publicKey}):await navigator.credentials.get({publicKey})
+ if(!key)throw Error('Clé non disponible.')
+ const response={}
+ for(const field of ['clientDataJSON','attestationObject','authenticatorData','signature','userHandle']){
+  if(key.response[field])response[field]=encodeKey(key.response[field])
+ }
+ const credential={id:key.id,type:key.type,rawId:encodeKey(key.rawId),response}
+ return keyRequest('finish',{mode,credential})
+}
+function finishAccess(){
+ backupText.value='';accessCode.value=''
+ location.replace('/?google=key#reseaux')
+}
+async function authenticate(mode){
+ if(accessBusy)return
+ accessBusy=true
+ const controls=[...accessDialog.querySelectorAll('button')]
+ controls.forEach(b=>b.disabled=true)
+ accessNotice.textContent='Connexion en cours…'
+ try{
+  const result=mode==='code'||mode==='issue'?await keyRequest(mode,{code:mode==='code'?accessCode.value.trim():undefined}):await useDevice(mode)
+  try{localStorage.klipeAccess=mode==='code'||mode==='issue'&&googleState.method!=='passkey'?'code':'passkey'}catch{}
+  accessNotice.textContent=''
+  if(result.code){
+   accessGuest.hidden=accessMember.hidden=true
+   backupText.value=result.code;backupPanel.hidden=false
+   accessDialog.querySelector('.row button').hidden=true
+  }else finishAccess()
+ }catch(err){
+  accessNotice.textContent=err.name==='NotAllowedError'?'Validation annulée ou clé introuvable. Réessaie ou utilise ton code personnel.':
+   err.name==='InvalidStateError'?'Une clé existe déjà. Choisis la connexion avec ta clé.':
+   err.name==='SecurityError'?'Ouvre Klipe directement dans ton navigateur pour utiliser une clé.':
+   err.name==='NotSupportedError'?'Essaie un code personnel sur cet appareil.':err.message
+ }finally{accessBusy=false;controls.forEach(b=>b.disabled=false)}
+}
+newKey.onclick=()=>authenticate('create')
+useKey.onclick=()=>authenticate('login')
+codeForm.onsubmit=e=>{e.preventDefault();authenticate('code')}
+createCode.onclick=()=>authenticate('issue')
+makeBackup.onclick=()=>{if(confirm('Générer un nouveau code de secours ? Ton ancien code ne fonctionnera plus.'))authenticate('issue')}
+copyBackup.onclick=()=>duplicate(backupText,copyBackup)
+backupDone.onclick=finishAccess
 async function googleAction(action,options={}){
  const buttons=[googleTop,googleEnter,googleLeave,youtubeEnter,loginBtn]
  buttons.forEach(b=>b.disabled=true)
@@ -698,15 +821,15 @@ async function googleAction(action,options={}){
   if(active)sessionStorage.setItem('klipeBack',JSON.stringify({clip:active.id,caption:copytext.value,at:Date.now()}))
   location.assign(result.url)
  }catch(e){
-  if(connections.open)authNotice.textContent=e.message;else tell(e.message)
+  if(accessDialog.open)accessNotice.textContent=e.message;else if(connections.open)authNotice.textContent=e.message;else tell(e.message)
   buttons.forEach(b=>b.disabled=false)
  }
 }
-googleTop.onclick=()=>googleState.email?accountsUI():googleAction('signin')
+
 googleEnter.onclick=()=>googleAction('signin')
 googleLeave.onclick=()=>googleAction('logout')
 youtubeEnter.onclick=()=>googleAction('youtube')
-const identityReady=loadIdentity().catch(()=>{authNotice.textContent='Connexion Google momentanément indisponible.'})
+const identityReady=loadIdentity().catch(()=>{refreshIdentity();authNotice.textContent='État de la connexion indisponible.'})
 connectForm.onsubmit=async e=>{
  e.preventDefault()
  const platform=provider.value,target=accountTarget.value.trim()
@@ -888,7 +1011,8 @@ async function init(){
   growthButton.disabled=false;selection();display()
   if(authResult){
    await identityReady
-   authNotice.textContent=authResult==='logout'?'Déconnexion réussie.':googleFeedback[authResult]||''
+   if(authResult==='key'&&!googleState.method)authNotice.textContent='Session indisponible. Autorise les cookies de Klipe et reconnecte-toi.'
+   else authNotice.textContent=authResult==='logout'?'Déconnexion réussie.':googleFeedback[authResult]||''
    try{
     const draft=JSON.parse(sessionStorage.getItem('klipeBack'))
     sessionStorage.removeItem('klipeBack')
@@ -896,7 +1020,7 @@ async function init(){
     if(clip&&Date.now()-draft.at<600000){inspect(clip);movie.pause();copytext.value=draft.caption}
    }catch{}
   }
-  const target=items.find(a=>location.hash==="#clip-"+a.id);if(target)inspect(target);else if(location.hash==="#reseaux")accountsUI();else if(location.hash==="#audience")openGrowth()
+  const target=items.find(a=>location.hash==="#clip-"+a.id);if(target)inspect(target);else if(location.hash==="#connexion")openAccess();else if(location.hash==="#reseaux")accountsUI();else if(location.hash==="#audience")openGrowth()
  }catch(err){console.error(err);grid.replaceChildren(node('button','Réessayer le chargement',init))}
 }
 init()

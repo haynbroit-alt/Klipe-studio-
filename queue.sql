@@ -10,3 +10,12 @@ CREATE TABLE IF NOT EXISTS jobs (
 CREATE INDEX IF NOT EXISTS due_jobs ON jobs(status,due);
 CREATE INDEX IF NOT EXISTS my_jobs ON jobs(owner,due DESC);
 CREATE INDEX IF NOT EXISTS retention ON jobs(changed);
+
+CREATE TABLE IF NOT EXISTS access_keys (
+ id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, vault TEXT NOT NULL,
+ counter INTEGER NOT NULL DEFAULT 0, UNIQUE(owner,kind)
+);
+CREATE TABLE IF NOT EXISTS access_proofs (
+ id TEXT PRIMARY KEY, expires INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS proof_expiry ON access_proofs(expires);

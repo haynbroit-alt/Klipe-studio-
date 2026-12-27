@@ -76,7 +76,9 @@ def install_google(app, vault, workspace, save_channel):
     def info():
         user = current(vault)
         return protected(jsonify(ready=bool(vault and credentials()[0]),
-                                 email=user['email'] if user else None))
+                                 email=user.get('email') if user else None,
+                                 method=user.get('method') if user else None,
+                                 label=('Klipe '+user['owner'][:6].upper()) if user and user.get('owner') else None))
 
     @app.post('/api/google/<action>')
     def start(action):
@@ -84,7 +86,7 @@ def install_google(app, vault, workspace, save_channel):
             abort(403)
         if action == 'logout':
             response = jsonify(ok=True)
-            for name in (FLOW, SESSION):
+            for name in (FLOW, SESSION, '__Host-klipe-key'):
                 response.delete_cookie(name, secure=True, httponly=True, samesite='Lax')
             return protected(response)
         if action not in ('signin','youtube'):
@@ -109,7 +111,10 @@ def install_google(app, vault, workspace, save_channel):
         if action == 'signin':
             params.update(scope='openid email',nonce=flow['nonce'],prompt='select_account')
         else:
-            flow['owner'] = workspace()
+            try:
+                flow['owner'] = workspace()
+            except Exception:
+                return jsonify(error='Impossible de vérifier cet espace. Reconnecte-toi.'),409
             if not flow['owner']:
                 return jsonify(error='Rouvre la fenêtre Réseaux avant de relier YouTube.'),409
             params.update(scope=' '.join(YOUTUBE),access_type='offline',prompt='consent select_account')
