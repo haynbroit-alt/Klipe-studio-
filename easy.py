@@ -1,20 +1,23 @@
-"""One ready clip per visit, with a public handoff to the same clip on mobile."""
+"""Direct, phone-first clip sharing and an optional home-screen shortcut."""
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
-from flask import abort, render_template_string, Response
-import qrcode
-from qrcode.image.pil import PilImage
+from flask import abort, render_template_string, Response, jsonify
+from PIL import Image, ImageDraw
 from audience import ORIGIN, editorial
 
 template = Path('easy.html').read_text()
 
 
-@lru_cache(maxsize=24)
-def qr_code(slug):
-    image = qrcode.make(ORIGIN+'/?clip='+slug, image_factory=PilImage, box_size=8, border=4)
-    output = BytesIO()
-    image.save(output)
+@lru_cache(maxsize=3)
+def app_icon(size):
+    im = Image.new("RGB",(1024,1024),"#c5fc78")
+    draw=ImageDraw.Draw(im)
+    draw.rectangle((246,242,391,782),fill="#101014")
+    draw.polygon([(427,465),(618,242),(799,242),(567,500),
+                  (802,782),(612,782),(427,547)],fill="#101014")
+    output=BytesIO()
+    im.resize((size,size),Image.Resampling.LANCZOS).save(output,format="PNG")
     return output.getvalue()
 
 
@@ -23,15 +26,25 @@ def install_easy(app, library):
     for uid, article in sorted(editorial.items(), key=lambda row: row[1]['day']):
         a = library[uid]
         clips.append({**article, **{k:a[k] for k in ('id','title','topic','length','author','source','post')}})
-    slugs = {a['slug'] for a in clips}
+
 
     @app.get('/')
     def easy_home():
         return Response(render_template_string(template, clips=clips, origin=ORIGIN),
                         headers={'Cache-Control':'no-cache'})
 
-    @app.get('/qr/<slug>.png')
-    def qr(slug):
-        if slug not in slugs:
+    @app.get('/app-icon/<int:size>.png')
+    def icon(size):
+        if size not in (180,192,512):
             abort(404)
-        return Response(qr_code(slug), mimetype='image/png', headers={'Cache-Control':'public, max-age=86400'})
+        return Response(app_icon(size),mimetype='image/png',headers={'Cache-Control':'public, max-age=86400'})
+
+    @app.get('/manifest.webmanifest')
+    def manifest():
+        result=jsonify(name="Klipe Studio",short_name="Klipe",lang="fr",
+                       start_url="/",scope="/",display="standalone",
+                       background_color="#0d0d12",theme_color="#0d0d12",
+                       icons=[dict(src=f"/app-icon/{size}.png",sizes=f"{size}x{size}",type="image/png")
+                              for size in (192,512)])
+        result.mimetype='application/manifest+json'
+        return result

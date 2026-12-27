@@ -68,8 +68,11 @@ class Studio(unittest.TestCase):
   self.assertEqual(self.app.get('/api/quick').json,{'linked':False})
   with self.app.get('/studio') as studio:
    self.assertIn('id="accessDialog"',studio.text)
-  for a in self.items:
-   r=self.app.get('/qr/'+a['slug']+'.png')
+  self.assertNotIn('qrBox',home.text)
+  manifest=json.loads(self.app.get('/manifest.webmanifest').data)
+  self.assertEqual(manifest['start_url'],'/')
+  for size in (180,192,512):
+   r=self.app.get(f'/app-icon/{size}.png')
    self.assertEqual(r.mimetype,'image/png')
    self.assertTrue(r.data.startswith(b'\x89PNG'))
-  self.assertEqual(self.app.get('/qr/externe.png').status_code,404)
+  self.assertEqual(self.app.get('/app-icon/99999.png').status_code,404)
