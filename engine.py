@@ -43,7 +43,7 @@ def parse(raw):
   t=' '.join(html.unescape(re.sub('<[^>]+>','',m[3])).split())
   if t:rows.append((seconds(m[1]),seconds(m[2]),t))
  return rows
-def choose(rows):
+def choose(rows,exclude=()):
  # Prefer complete sentences, short questions and a natural pause at the cut.
  candidates=[]
  for i,(start,_,t) in enumerate(rows):
@@ -51,6 +51,7 @@ def choose(rows):
   for j in range(i,min(i+80,len(rows))):
    end=rows[j][1];duration=end-start
    if duration>86:break
+   if any(start<e and end>s for s,e in exclude):continue
    if duration<62 or rows[j][2][-1] not in '?!.' or j==len(rows)-1:continue
    text=' '.join(a[2] for a in rows[i:j+1])
    if len(text)<440 or re.search('musique|générique|applaudissements|abonnez|https?://',text,re.I):continue
@@ -58,18 +59,18 @@ def choose(rows):
    candidates.append((score,start,end))
  if not candidates:raise ValueError('no excerpt')
  return max(candidates)[1:]
-def prepare(a,raw):
+def prepare(a,raw,exclude=(),suffix=1):
  if not (a['licence']['id']==1 and a['downloadEnabled'] and not a['nsfw'] and a['language']['id']=='fr' and safe(a['url'])):raise ValueError('license')
  uid=a['uuid']; info=CURATED.get(uid[:4],('Podcast',re.split(' – | - | \\| ',a['name'])[0][:65]))
  files=[f for p in a['streamingPlaylists'] for f in p['files'] if safe(f['fileUrl'])]
  video=min((f for f in files if f['resolution']['id']>=360 and f['size']<290000000),key=lambda f:abs(f['resolution']['id']-480))
  audio=next(f for f in files if f['resolution']['id']==0 and f['size']<95000000)
  rows=parse(raw)
- start,end=info[2:] if len(info)>2 else choose(rows)
+ start,end=info[2:] if len(info)>2 and not exclude else choose(rows,exclude)
  if not 60<=end-start<=90 or end>a['duration']:raise ValueError('duration')
  cues=[[round(max(0,s-start),3),round(min(end,e)-start,3),t] for s,e,t in rows if s<end and e>start]
  if not cues:raise ValueError('empty')
- return dict(id=uid,title=info[1],topic=info[0],name=a['name'],author='Préférences Systèmes' if a['channel']['displayName']=='preferences_systemes' else a['channel']['displayName'],source=a['url'],duration=a['duration'],start=start,length=round(end-start,2),image=a['thumbnails'][-1]['fileUrl'],video=video['fileUrl'],audio=audio['fileUrl'],cues=cues)
+ return dict(id=uid if suffix<=1 else uid+'-'+str(suffix),title=info[1],topic=info[0],name=a['name'],author='Préférences Systèmes' if a['channel']['displayName']=='preferences_systemes' else a['channel']['displayName'],source=a['url'],duration=a['duration'],start=start,length=round(end-start,2),image=a['thumbnails'][-1]['fileUrl'],video=video['fileUrl'],audio=audio['fileUrl'],cues=cues)
 def discover(known):
  url='https://'+HOST+'/api/v1/videos?licenceOneOf=1&languageOneOf=fr&nsfw=false&isLocal=true&count=30'
  for entry in json.loads(get(url))['data']:
