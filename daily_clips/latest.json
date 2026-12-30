@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-30",
+  "generated_at_paris": "2026-12-30T19:23:22+01:00",
+  "platforms": [
+    "youtube_shorts",
+    "pinterest",
+    "dailymotion",
+    "x",
+    "instagram"
+  ],
+  "clips": [
+    {
+      "id": "f798e313cc-le-piege-des-10-000-metres",
+      "title": "Le piège des 10 000 mètres",
+      "description": "Le secret derrière l'altitude de croisière des avions de ligne.\n\n#avion #science #aviation #physique #voyage",
+      "hashtags": [
+        "#avion",
+        "#science",
+        "#aviation",
+        "#physique",
+        "#voyage"
+      ],
+      "x_text": "Le piège des 10 000 mètres — Le secret derrière l'altitude de croisière des avions de ligne. #avion #science #aviation",
+      "category": "Science",
+      "duration": 37.5,
+      "mp4_path": "daily_clips/2026-12-30/f798e313cc-le-piege-des-10-000-metres.mp4",
+      "cover_path": "daily_clips/2026-12-30/f798e313cc-le-piege-des-10-000-metres.jpg",
+      "media_url": "/daily-clips/media/2026-12-30/f798e313cc-le-piege-des-10-000-metres.mp4",
+      "cover_url": "/daily-clips/cover/2026-12-30/f798e313cc-le-piege-des-10-000-metres.jpg",
+      "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck"
+    },
+    {
+      "id": "5477930acd-comment-la-pieuvre-traverse-un-trou-minusc",
+      "title": "Comment la pieuvre traverse un trou minuscule",
+      "description": "Le secret anatomique le mieux gardé des océans.\n\n#pieuvre #ocean #animaux #nature #science",
+      "hashtags": [
+        "#pieuvre",
+        "#ocean",
+        "#animaux",
+        "#nature",
+        "#science"
+      ],
+      "x_text": "Comment la pieuvre traverse un trou minuscule — Le secret anatomique le mieux gardé des océans. #pieuvre #ocean #animaux",
+      "category": "Animaux",
+      "duration": 35.9,
+      "mp4_path": "daily_clips/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.mp4",
+      "cover_path": "daily_clips/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.jpg",
+      "media_url": "/daily-clips/media/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.mp4",
+      "cover_url": "/daily-clips/cover/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.jpg",
+      "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck"
+    },
+    {
+      "id": "276630e1ad-le-piege-de-la-reduflation-devoile-par-le-",
+      "title": "Le piège de la réduflation dévoilé par le prix au kilo",
+      "description": "La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille.\n\n#reduflation #budget #courses #argent #astuce",
+      "hashtags": [
+        "#reduflation",
+        "#budget",
+        "#courses",
+        "#argent",
+        "#astuce"
+      ],
+      "x_text": "Le piège de la réduflation dévoilé par le prix au kilo — La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille. #reduflation #budget #courses",
+      "category": "Astuces argent",
+      "duration": 36.0,
+      "mp4_path": "daily_clips/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.mp4",
+      "cover_path": "daily_clips/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.jpg",
+      "media_url": "/daily-clips/media/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.mp4",
+      "cover_url": "/daily-clips/cover/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.jpg",
+      "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck"
+    }
+  ]
+}

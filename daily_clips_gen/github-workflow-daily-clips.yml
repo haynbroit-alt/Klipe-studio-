@@ -1,0 +1,67 @@
+name: Générateur quotidien Clips du jour Klipe
+
+on:
+  schedule:
+    # 06:00 UTC = 07:00 Europe/Paris (hiver) / 08:00 Europe/Paris (été)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regénérer le lot du jour même s'il existe"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-daily-clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --no-cache-dir transformers safetensors huggingface_hub edge-tts Pillow gradio_client
+
+      - name: Generate 3 daily vertical clips with distilled LLM
+        env:
+          KLIPE_LLM_MODEL: "novarys-data/klipe-script-llm"
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            python -m daily_clips_gen.run_daily --count 3 --force
+          else
+            python -m daily_clips_gen.run_daily --count 3
+          fi
+
+      - name: Commit and push daily clips (triggers Render deploy)
+        run: |
+          git config user.name "haynbroit-alt"
+          git config user.email "haynbroit@hotmail.com"
+          git add daily_clips/
+          if git diff --cached --quiet; then
+            echo "Aucun nouveau clip à publier."
+            exit 0
+          fi
+          DATE_STR=$(TZ=Europe/Paris date +%Y-%m-%d)
+          git commit -m "Clips du jour Klipe ($DATE_STR)"
+          git push origin main

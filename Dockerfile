@@ -5,6 +5,7 @@ WORKDIR /app
 COPY clips ./clips
 COPY covers ./covers
 COPY fonts ./fonts
-COPY motion.py easy.html easy.py access.py google_login.py direct.py providers.py engine.py daily.py server.py catalog.json index.html audience.py editorial.json public.html ./
+COPY daily_clips ./daily_clips
+COPY motion.py easy.html easy.py access.py google_login.py direct.py providers.py engine.py daily.py daily_clips.py daily_clips_ui.js server.py catalog.json index.html audience.py editorial.json public.html ./
 USER 10001
 CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-10000} -w 1 --threads 4 --timeout 90 server:app"]

@@ -127,3 +127,5 @@ from direct import install_direct
 install_direct(app,library,editorial,output)
 from daily import start_daily
 start_daily(library,schedule,mutex)
+from daily_clips import install_daily_clips
+install_daily_clips(app)

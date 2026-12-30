@@ -1,0 +1,136 @@
+{
+  "schedule_paris": "07:00",
+  "model_id": "novarys-data/klipe-script-llm",
+  "model_url": "https://huggingface.co/novarys-data/klipe-script-llm",
+  "batches": [
+    {
+      "date": "2026-12-30",
+      "generated_at_paris": "2026-12-30T19:23:22+01:00",
+      "clips": [
+        {
+          "id": "f798e313cc-le-piege-des-10-000-metres",
+          "date": "2026-12-30",
+          "category": "Science",
+          "topic": "pourquoi les avions volent à 10 000 mètres et pas plus bas",
+          "title": "Le piège des 10 000 mètres",
+          "hook": "Pourquoi les avions de ligne s'obstinent-ils à voler exactement à dix mille mètres d'altitude ?",
+          "beats": [
+            {
+              "obstacle": "Plus on descend, plus l'air est dense et riche en oxygène.",
+              "mais": "Mais cette épaisseur crée une résistance aérodynamique énorme qui explose la consommation de carburant.",
+              "pourquoi": "C'est pourquoi monter en altitude permet de glisser dans un air beaucoup plus fin et économe."
+            },
+            {
+              "obstacle": "À l'inverse, monter à quinze mille mètres exposerait l'appareil à une raréfaction mortelle.",
+              "mais": "Mais les moteurs ont besoin d'une oxygénation minimale pour brûler le kérosène correctement.",
+              "pourquoi": "C'est pourquoi dix mille mètres reste le compromis parfait entre portance, vitesse et économie de carburant."
+            }
+          ],
+          "reveal": "C'est la hauteur idéale où la physique et le profit se rencontrent dans le ciel.",
+          "caption": "Le secret derrière l'altitude de croisière des avions de ligne.",
+          "hashtags": [
+            "#avion",
+            "#science",
+            "#aviation",
+            "#physique",
+            "#voyage"
+          ],
+          "full_caption": "Le secret derrière l'altitude de croisière des avions de ligne.\n\n#avion #science #aviation #physique #voyage",
+          "description": "Le secret derrière l'altitude de croisière des avions de ligne.\n\n#avion #science #aviation #physique #voyage",
+          "x_text": "Le piège des 10 000 mètres — Le secret derrière l'altitude de croisière des avions de ligne. #avion #science #aviation",
+          "duration": 37.5,
+          "voice": "Liam (ElevenLabs)",
+          "size_bytes": 2871583,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-30/f798e313cc-le-piege-des-10-000-metres.mp4",
+          "cover_path": "daily_clips/2026-12-30/f798e313cc-le-piege-des-10-000-metres.jpg",
+          "media_url": "/daily-clips/media/2026-12-30/f798e313cc-le-piege-des-10-000-metres.mp4",
+          "download_url": "/daily-clips/media/2026-12-30/f798e313cc-le-piege-des-10-000-metres.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-30/f798e313cc-le-piege-des-10-000-metres.jpg"
+        },
+        {
+          "id": "5477930acd-comment-la-pieuvre-traverse-un-trou-minusc",
+          "date": "2026-12-30",
+          "category": "Animaux",
+          "topic": "comment la pieuvre passe dans un trou large comme une pièce",
+          "title": "Comment la pieuvre traverse un trou minuscule",
+          "hook": "Comment un animal grand comme un ballon de rugby peut se faufiler à travers une pièce de monnaie ?",
+          "beats": [
+            {
+              "obstacle": "La pieuvre possède un corps entièrement mou dépourvu de squelette interne.",
+              "mais": "Mais elle doit tout de même faire passer sa seule partie dure : son bec.",
+              "pourquoi": "C'est pourquoi, une fois le bec glissé, le reste du corps suit instantanément par simple pression."
+            },
+            {
+              "obstacle": "L'ouverture est souvent dix fois plus petite que son manteau.",
+              "mais": "Mais sa morphologie lui permet de se liquéfier en étirant ses tissus à l'extrême.",
+              "pourquoi": "C'est pourquoi elle traverse un espace de seulement deux centimètres en moins de trois secondes."
+            }
+          ],
+          "reveal": "La nature a créé la clé ultime de l'évasion.",
+          "caption": "Le secret anatomique le mieux gardé des océans.",
+          "hashtags": [
+            "#pieuvre",
+            "#ocean",
+            "#animaux",
+            "#nature",
+            "#science"
+          ],
+          "full_caption": "Le secret anatomique le mieux gardé des océans.\n\n#pieuvre #ocean #animaux #nature #science",
+          "description": "Le secret anatomique le mieux gardé des océans.\n\n#pieuvre #ocean #animaux #nature #science",
+          "x_text": "Comment la pieuvre traverse un trou minuscule — Le secret anatomique le mieux gardé des océans. #pieuvre #ocean #animaux",
+          "duration": 35.9,
+          "voice": "Alice (ElevenLabs)",
+          "size_bytes": 4694726,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.mp4",
+          "cover_path": "daily_clips/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.jpg",
+          "media_url": "/daily-clips/media/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.mp4",
+          "download_url": "/daily-clips/media/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-30/5477930acd-comment-la-pieuvre-traverse-un-trou-minusc.jpg"
+        },
+        {
+          "id": "276630e1ad-le-piege-de-la-reduflation-devoile-par-le-",
+          "date": "2026-12-30",
+          "category": "Astuces argent",
+          "topic": "pourquoi le prix au kilo démasque immédiatement la réduflation",
+          "title": "Le piège de la réduflation dévoilé par le prix au kilo",
+          "hook": "Moins de chips dans le paquet, mais le même prix. C'est légal, et ça vous vole 20 % de votre pouvoir d'achat.",
+          "beats": [
+            {
+              "obstacle": "Les fabricants réduisent le grammage des paquets discrètement pour masquer la hausse des coûts.",
+              "mais": "Mais le prix total affiché en rayon reste exactement le même.",
+              "pourquoi": "C'est pourquoi l'étiquette du prix au kilo ou au litre est votre seule arme infaillible."
+            },
+            {
+              "obstacle": "Le packaging trompeur simule la même taille avec un fond creux et du vide.",
+              "mais": "Mais la loi française oblige à afficher ce tarif de référence au kilo depuis 1987.",
+              "pourquoi": "C'est pourquoi comparer ce chiffre permet d'économiser jusqu'à trois cents euros par an au supermarché."
+            }
+          ],
+          "reveal": "Abonnez-vous pour ne plus jamais vous faire piéger par les marques !",
+          "caption": "La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille.",
+          "hashtags": [
+            "#reduflation",
+            "#budget",
+            "#courses",
+            "#argent",
+            "#astuce"
+          ],
+          "full_caption": "La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille.\n\n#reduflation #budget #courses #argent #astuce",
+          "description": "La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille.\n\n#reduflation #budget #courses #argent #astuce",
+          "x_text": "Le piège de la réduflation dévoilé par le prix au kilo — La réduflation frappe tous nos supermarchés. Apprenez à lire les étiquettes pour protéger votre portefeuille. #reduflation #budget #courses",
+          "duration": 36.0,
+          "voice": "George (ElevenLabs)",
+          "size_bytes": 3592642,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.mp4",
+          "cover_path": "daily_clips/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.jpg",
+          "media_url": "/daily-clips/media/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.mp4",
+          "download_url": "/daily-clips/media/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-30/276630e1ad-le-piege-de-la-reduflation-devoile-par-le-.jpg"
+        }
+      ]
+    }
+  ]
+}
