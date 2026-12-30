@@ -125,3 +125,5 @@ def bundle():
 
 from direct import install_direct
 install_direct(app,library,editorial,output)
+from daily import start_daily
+start_daily(library,schedule,mutex)
