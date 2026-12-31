@@ -247,7 +247,8 @@ Brouillon du petit modèle : {draft_txt}
 
 TA MISSION :
 1. Garde la structure exacte (accroche < 3 s + 2 beats [obstacle -> Mais... -> C'est pourquoi...] + révélation finale).
-2. VÉRIFIE CHAQUE FAIT : remplace toute erreur, imprécision ou mot inventé par des FAITS VRAIS, PRÉCIS, CHIFFRÉS ET SURPRENANTS, adaptés au public français (en euros et banques/lois françaises si c'est Astuces argent).
+2. VÉRIFIE CHAQUE FAIT : remplace toute erreur, imprécision ou mot inventé par des FAITS VRAIS, PRÉCIS ET SURPRENANTS, adaptés au public français (en euros et banques/lois françaises si c'est Astuces argent).
+   RÈGLE ABSOLUE SUR LES CHIFFRES : n'écris un chiffre (pourcentage, montant, durée, multiple) QUE s'il est établi et retrouvable dans une source sérieuse (encyclopédie, étude publiée, organisme officiel). Aucun pourcentage d'économie, de réduction ou d'efficacité inventé, aucune moyenne en euros sans source, aucune promesse (« infaillible », « en moins de 3 secondes »). En cas de doute, formule sans chiffre. Pas d'exagération dans le titre, l'accroche ni la légende.
 3. CALIBRE LA LONGUEUR : STRICTEMENT 62 à 80 mots parlés au total (pour durer 28 à 38 secondes à l'oral, jamais plus de 42 s ! Phrases courtes, percutantes, zéro blabla).
 4. Ajoute :
    - "visual_prompts" : liste de EXACTEMENT 8 courtes descriptions photographiques EN ANGLAIS (1 pour hook, 3 pour beat 1 [obstacle, mais, pourquoi], 3 pour beat 2 [obstacle, mais, pourquoi], 1 pour reveal). Chaque prompt décrit UNIQUEMENT une scène photographique cinématique 9:16 ultra-précise, SANS AUCUN TEXTE ni mot ni chiffre dans l'image.
@@ -273,8 +274,9 @@ def write_script(category: str, topic: str, model_id: str | None = None) -> dict
         print(f"[script_writer] LLM distillé indisponible ({exc}), repli professeur…")
 
     enriched = _fact_check_and_enrich(draft, category, topic)
+    if enriched is None:
+        enriched = _fact_check_and_enrich(draft, category, topic)
     if enriched is not None:
         return enriched
-    if draft is not None:
-        return draft
+    # Jamais de brouillon non vérifié en public : on lève, le lanceur passe au sujet suivant.
     raise RuntimeError(f"Impossible de générer un script valide pour {category} / {topic}")

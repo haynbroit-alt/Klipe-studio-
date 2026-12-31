@@ -4,6 +4,217 @@
   "model_url": "https://huggingface.co/novarys-data/klipe-script-llm",
   "batches": [
     {
+      "date": "2026-12-31",
+      "generated_at_paris": "2026-12-31T07:05:12+01:00",
+      "clips": [
+        {
+          "id": "05c2a08d46-le-mystere-des-pieds-geles",
+          "date": "2026-12-31",
+          "category": "Animaux",
+          "topic": "comment le manchot garde ses pieds au sec par moins 40 degrés",
+          "title": "Le mystère des pieds gelés",
+          "hook": "À moins 40 degrés, comment un manchot ne perd-il pas ses pattes par nécrose ?",
+          "beats": [
+            {
+              "obstacle": "La glace absorbe instantanément toute la chaleur corporelle au moindre contact direct.",
+              "mais": "Mais son sang refroidi est réchauffé par un système d'échanges thermiques ultrasophistiqué.",
+              "pourquoi": "C'est pourquoi ses artères et veines entrelacées maintiennent ses pattes juste au-dessus de zéro."
+            },
+            {
+              "obstacle": "Le flux sanguin minimaliste risque de paralyser complètement ses membres fragiles.",
+              "mais": "Mais une vasoconstriction intense réduit drastiquement les pertes sans couper l'oxygène.",
+              "pourquoi": "C'est pourquoi il survit des mois sur la banquise sans jamais congeler."
+            }
+          ],
+          "reveal": "Une circulation sanguine ingénieuse protège ses pattes du froid polaire extrême.",
+          "caption": "Le secret anatomique des manchots pour survivre sur la banquise.",
+          "hashtags": [
+            "#manchot",
+            "#antarctique",
+            "#nature",
+            "#science",
+            "#animaux"
+          ],
+          "full_caption": "Le secret anatomique des manchots pour survivre sur la banquise.\n\n#manchot #antarctique #nature #science #animaux",
+          "description": "Le secret anatomique des manchots pour survivre sur la banquise.\n\n#manchot #antarctique #nature #science #animaux",
+          "x_text": "Le mystère des pieds gelés — Le secret anatomique des manchots pour survivre sur la banquise. #manchot #antarctique #nature",
+          "duration": 34.0,
+          "voice": "Liam (ElevenLabs)",
+          "size_bytes": 3725373,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-31/05c2a08d46-le-mystere-des-pieds-geles.mp4",
+          "cover_path": "daily_clips/2026-12-31/05c2a08d46-le-mystere-des-pieds-geles.jpg",
+          "media_url": "/daily-clips/media/2026-12-31/05c2a08d46-le-mystere-des-pieds-geles.mp4",
+          "download_url": "/daily-clips/media/2026-12-31/05c2a08d46-le-mystere-des-pieds-geles.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-31/05c2a08d46-le-mystere-des-pieds-geles.jpg"
+        },
+        {
+          "id": "670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees",
+          "date": "2026-12-31",
+          "category": "Curiosités",
+          "topic": "pourquoi les boîtes à pizza sont carrées pour une pizza ronde",
+          "title": "Pourquoi les boîtes à pizza sont carrées ?",
+          "hook": "Une boîte carrée pour une pizza ronde, ça semble absurde...",
+          "beats": [
+            {
+              "obstacle": "Fabriquer un étui rond en carton demande d'ajuster des pièces circulaires complexes.",
+              "mais": "Mais le carton ondulé se découpe et se plie facilement en une seule feuille carrée.",
+              "pourquoi": "C'est pourquoi une simple plaque prédécoupée réduit considérablement les coûts de fabrication."
+            },
+            {
+              "obstacle": "Une boîte ajustée au millimètre empêcherait d'attraper facilement les parts.",
+              "mais": "Mais les coins vides créés par la forme carrée laissent un espace crucial pour glisser les doigts.",
+              "pourquoi": "C'est pourquoi ces recoins permettent de saisir la première part sans tout écraser."
+            }
+          ],
+          "reveal": "La simplicité géométrique l'emporte toujours sur la logique visuelle en cuisine.",
+          "caption": "Le secret derrière la forme des boîtes de pizzeria.",
+          "hashtags": [
+            "#pizza",
+            "#curiosite",
+            "#science",
+            "#insolite",
+            "#faitetonnant"
+          ],
+          "full_caption": "Le secret derrière la forme des boîtes de pizzeria.\n\n#pizza #curiosite #science #insolite #faitetonnant",
+          "description": "Le secret derrière la forme des boîtes de pizzeria.\n\n#pizza #curiosite #science #insolite #faitetonnant",
+          "x_text": "Pourquoi les boîtes à pizza sont carrées ? — Le secret derrière la forme des boîtes de pizzeria. #pizza #curiosite #science",
+          "duration": 37.1,
+          "voice": "Alice (ElevenLabs)",
+          "size_bytes": 4658255,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-31/670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees.mp4",
+          "cover_path": "daily_clips/2026-12-31/670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees.jpg",
+          "media_url": "/daily-clips/media/2026-12-31/670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees.mp4",
+          "download_url": "/daily-clips/media/2026-12-31/670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-31/670b7b7b09-pourquoi-les-boites-a-pizza-sont-carrees.jpg"
+        },
+        {
+          "id": "f77d576ad7-le-super-pouvoir-de-l-araignee",
+          "date": "2026-12-31",
+          "category": "Animaux",
+          "topic": "comment l'araignée tisse un fil plus solide que l'acier à poids égal",
+          "title": "Le super-pouvoir de l'araignée",
+          "hook": "À poids égal, ce fil invisible est cinq fois plus résistant que l'acier.",
+          "beats": [
+            {
+              "obstacle": "L'araignée sécrète un liquide protéique complexe dans ses glandes.",
+              "mais": "Mais en traversant ses filières, il se transforme instantanément en un solide ultra-élastique.",
+              "pourquoi": "C'est pourquoi il absorbe des chocs violents sans jamais rompre."
+            },
+            {
+              "obstacle": "La tension exercée par une proie en fuite menace de tout détruire.",
+              "mais": "Mais sa structure moléculaire unique dissipe l'énergie cinétique à la perfection.",
+              "pourquoi": "C'est pourquoi même un insecte dix fois plus lourd reste totalement prisonnier."
+            }
+          ],
+          "reveal": "La science tente de copier ce matériau miracle pour fabriquer des gilets pare-balles révolutionnaires.",
+          "caption": "Découvrez le secret du fil d'araignée, le matériau le plus résistant du monde naturel !",
+          "hashtags": [
+            "#animaux",
+            "#nature",
+            "#science",
+            "#biomimétisme",
+            "#araignée"
+          ],
+          "full_caption": "Découvrez le secret du fil d'araignée, le matériau le plus résistant du monde naturel !\n\n#animaux #nature #science #biomimétisme #araignée",
+          "description": "Découvrez le secret du fil d'araignée, le matériau le plus résistant du monde naturel !\n\n#animaux #nature #science #biomimétisme #araignée",
+          "x_text": "Le super-pouvoir de l'araignée — Découvrez le secret du fil d'araignée, le matériau le plus résistant du monde naturel ! #animaux #nature #science",
+          "duration": 33.3,
+          "voice": "George (ElevenLabs)",
+          "size_bytes": 4499075,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-31/f77d576ad7-le-super-pouvoir-de-l-araignee.mp4",
+          "cover_path": "daily_clips/2026-12-31/f77d576ad7-le-super-pouvoir-de-l-araignee.jpg",
+          "media_url": "/daily-clips/media/2026-12-31/f77d576ad7-le-super-pouvoir-de-l-araignee.mp4",
+          "download_url": "/daily-clips/media/2026-12-31/f77d576ad7-le-super-pouvoir-de-l-araignee.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-31/f77d576ad7-le-super-pouvoir-de-l-araignee.jpg"
+        },
+        {
+          "id": "34cb880f2a-la-barriere-invisible",
+          "date": "2026-12-31",
+          "category": "Astuces argent",
+          "topic": "pourquoi un compte épargne séparé bloque les dépenses réflexes",
+          "title": "Pourquoi un compte épargne séparé bloque les dépenses réflexes",
+          "hook": "Le saviez-vous ? Votre cerveau cède aux achats impulsifs quand l'argent est trop accessible.",
+          "beats": [
+            {
+              "obstacle": "Voir un solde élevé sur votre compte courant pousse inconsciemment à consommer davantage chaque jour.",
+              "mais": "Mais laisser tout son capital au même endroit mélange dépenses courantes et projets d'avenir.",
+              "pourquoi": "C'est pourquoi isoler une partie de ses revenus dans un autre établissement bancaire protège le pécule."
+            },
+            {
+              "obstacle": "L'absence de barrière physique facilite les retraits instantanés pour des envies passagères.",
+              "mais": "Mais imposer un délai de virement de quelques jours suffit à stopper l'achat compulsif.",
+              "pourquoi": "C'est pourquoi rendre l'épargne moins accessible redonne le contrôle total sur son budget."
+            }
+          ],
+          "reveal": "Transférez votre épargne dans une autre banque pour casser le réflexe d'achat.",
+          "caption": "Un compte épargne séparé est la méthode la plus simple pour bloquer les dépenses réflexes au quotidien.",
+          "hashtags": [
+            "#budget",
+            "#argent",
+            "#epargne",
+            "#finance",
+            "#astuce"
+          ],
+          "full_caption": "Un compte épargne séparé est la méthode la plus simple pour bloquer les dépenses réflexes au quotidien.\n\n#budget #argent #epargne #finance #astuce",
+          "description": "Un compte épargne séparé est la méthode la plus simple pour bloquer les dépenses réflexes au quotidien.\n\n#budget #argent #epargne #finance #astuce",
+          "x_text": "Pourquoi un compte épargne séparé bloque les dépenses réflexes — Un compte épargne séparé est la méthode la plus simple pour bloquer les dépenses réflexes au quotidien. #budget #argent #epargne",
+          "duration": 37.6,
+          "voice": "Liam (ElevenLabs)",
+          "size_bytes": 4223721,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-31/34cb880f2a-la-barriere-invisible.mp4",
+          "cover_path": "daily_clips/2026-12-31/34cb880f2a-la-barriere-invisible.jpg",
+          "media_url": "/daily-clips/media/2026-12-31/34cb880f2a-la-barriere-invisible.mp4",
+          "download_url": "/daily-clips/media/2026-12-31/34cb880f2a-la-barriere-invisible.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-31/34cb880f2a-la-barriere-invisible.jpg"
+        },
+        {
+          "id": "e32dfc20b9-le-piege-des-plaques-d-egout",
+          "date": "2026-12-31",
+          "category": "Curiosités",
+          "topic": "pourquoi les bouches d'égout sont rondes dans presque toutes les villes",
+          "title": "Le piège des plaques d'égout",
+          "hook": "Pourquoi les plaques d'égout sont-elles toujours parfaitement rondes ?",
+          "beats": [
+            {
+              "obstacle": "Une plaque carrée peut glisser et tomber à travers sa propre ouverture en diagonale.",
+              "mais": "Mais le diamètre d'un cercle reste strictement identique dans toutes les directions.",
+              "pourquoi": "C'est pourquoi une plaque ronde ne pourra jamais basculer et chuter au fond."
+            },
+            {
+              "obstacle": "Un modèle carré demande un positionnement précis pour être remis en place.",
+              "mais": "Mais une forme circulaire s'emboîte instantanément sans aucun effort d'orientation.",
+              "pourquoi": "C'est pourquoi les ouvriers peuvent la faire rouler au sol pour la transporter facilement."
+            }
+          ],
+          "reveal": "Cette géométrie parfaite sauve des vies et des millions d'euros en évitant les accidents sous vos pieds.",
+          "caption": "Le saviez-vous ? Cette invention évite des catastrophes urbaines chaque jour.",
+          "hashtags": [
+            "#science",
+            "#urbanisme",
+            "#paris",
+            "#curiosite",
+            "#histoire"
+          ],
+          "full_caption": "Le saviez-vous ? Cette invention évite des catastrophes urbaines chaque jour.\n\n#science #urbanisme #paris #curiosite #histoire",
+          "description": "Le saviez-vous ? Cette invention évite des catastrophes urbaines chaque jour.\n\n#science #urbanisme #paris #curiosite #histoire",
+          "x_text": "Le piège des plaques d'égout — Le saviez-vous ? Cette invention évite des catastrophes urbaines chaque jour. #science #urbanisme #paris",
+          "duration": 36.7,
+          "voice": "Alice (ElevenLabs)",
+          "size_bytes": 13077336,
+          "script_engine": "distilled:novarys-data/klipe-script-llm+factcheck",
+          "mp4_path": "daily_clips/2026-12-31/e32dfc20b9-le-piege-des-plaques-d-egout.mp4",
+          "cover_path": "daily_clips/2026-12-31/e32dfc20b9-le-piege-des-plaques-d-egout.jpg",
+          "media_url": "/daily-clips/media/2026-12-31/e32dfc20b9-le-piege-des-plaques-d-egout.mp4",
+          "download_url": "/daily-clips/media/2026-12-31/e32dfc20b9-le-piege-des-plaques-d-egout.mp4?download=1",
+          "cover_url": "/daily-clips/cover/2026-12-31/e32dfc20b9-le-piege-des-plaques-d-egout.jpg"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "generated_at_paris": "2026-12-30T19:23:22+01:00",
       "clips": [

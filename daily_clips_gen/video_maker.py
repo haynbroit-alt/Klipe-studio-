@@ -211,7 +211,7 @@ def _search_wikimedia_urls(query: str) -> list[str]:
             "action": "query",
             "generator": "search",
             "gsrnamespace": "6",
-            "gsrsearch": f"{query} filetype:bitmap",
+            "gsrsearch": query,
             "gsrlimit": "15",
             "prop": "imageinfo",
             "iiprop": "url|mime|size",
@@ -636,6 +636,9 @@ def render_clip(
             )
             dur = _probe_duration(wav)
             raw_vis = _resolve_beat_visual(script, idx, stage, text, tmp / f"raw_{idx:02d}.jpg", visuals_dir)
+            if raw_vis is None:
+                # Jamais d'écran noir en public : le lanceur sautera ce sujet.
+                raise RuntimeError(f"aucun visuel trouvé pour le segment {idx} ({stage})")
             if idx == 0:
                 first_raw_visual = raw_vis
 

@@ -95,18 +95,40 @@ def run_for_day(day_str: str | None = None, count: int = 3, force: bool = False,
         shutil.rmtree(day_dir)
     day_dir.mkdir(parents=True, exist_ok=True)
 
-    selections = pick_topics(manifest, day, count=count)
+    # Robustesse : on tire plus de sujets que nécessaire ; un sujet qui échoue
+    # (script invalide, rendu en erreur, durée hors 25–45 s) est sauté.
+    selections = pick_topics(manifest, day, count=count * 2 + 2)
     clips = []
-    for idx, (cat, topic) in enumerate(selections):
-        print(f"[run_daily] ({idx + 1}/{count}) [{cat}] {topic}", flush=True)
-        script = write_script(cat, topic, model_id=model_id)
+    idx = -1
+    for attempt, (cat, topic) in enumerate(selections):
+        if len(clips) >= count:
+            break
+        idx += 1
+        print(f"[run_daily] ({len(clips) + 1}/{count}, essai {attempt + 1}) [{cat}] {topic}", flush=True)
+        try:
+            script = write_script(cat, topic, model_id=model_id)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  -> SAUTÉ (script) : {exc}", flush=True)
+            continue
         uid = hashlib.sha1(f"{day_iso}:{cat}:{topic}".encode()).hexdigest()[:10]
         slug = _slugify(script["title"])
         clip_id = f"{uid}-{slug}"
         mp4_path = day_dir / f"{clip_id}.mp4"
         cover_path = day_dir / f"{clip_id}.jpg"
         vdir = Path(os.environ["KLIPE_VISUALS_DIR"]) / str(idx) if os.environ.get("KLIPE_VISUALS_DIR") else None
-        meta = render_clip(script, mp4_path, cover_path, voice_idx=idx, visuals_dir=vdir)
+        try:
+            meta = render_clip(script, mp4_path, cover_path, voice_idx=idx, visuals_dir=vdir)
+        except Exception as exc:  # noqa: BLE001
+            print(f"  -> SAUTÉ (rendu) : {exc}", flush=True)
+            continue
+        if not (25.0 <= float(meta["duration"]) <= 45.0):
+            print(f"  -> SAUTÉ (durée {meta['duration']}s hors 25–45 s)", flush=True)
+            for pth in (mp4_path, cover_path):
+                try:
+                    pth.unlink()
+                except FileNotFoundError:
+                    pass
+            continue
         full_caption = script["caption"] + "\n\n" + " ".join(script["hashtags"])
         x_text = _build_x_text(script["title"], script["caption"], script["hashtags"])
         clips.append({
@@ -161,7 +183,7 @@ def run_for_day(day_str: str | None = None, count: int = 3, force: bool = False,
     batch_meta = {
         "date": day_iso,
         "generated_at_paris": batch["generated_at_paris"],
-        "platforms": ["youtube_shorts", "pinterest", "dailymotion", "x", "instagram"],
+        "platforms": ["youtube_shorts", "tiktok", "pinterest", "dailymotion", "x", "instagram"],
         "clips": [
             {
                 "id": c["id"],
